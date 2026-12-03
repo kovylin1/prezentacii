@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пластмассы и окружающая среда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* VOICE: школьный научный доклад, честный и тревожный, но не мрачный.
+   IDEA: море и пластик. Глубокая морская вода против ярких «пластиковых» цветов: крышки, бутылки, гранулы.
+   PICTURE: живые схемы, которые можно трогать: цепочка полимера, коды переработки, бутылка, которая крошится, шкала лет.
+   COLOUR+TYPE: море #0B2A33, пена #EEF4F1, коралл #FF5D4A (акцент), жёлтая крышка #FFC83D (цифры); Unbounded (заголовки) + Manrope (текст).
+   LAYOUT: полноэкранные слайды, тёмные и светлые чередуются; слева мысль, справа то, что можно потрогать; на телефоне всё в одну колонку. */
+:root {
+  --sea: #0B2A33; --sea-2: #123A45; --deep: #061A20;
+  --foam: #EEF4F1; --foam-2: #DCE8E3;
+  --ink: #0E2329; --soft: #4A6168; --mist: #A9C3C4;
+  --coral: #FF5D4A; --cap: #FFC83D; --aqua: #4FC6C9;
+  --head: 'Unbounded', 'Arial Black', Arial, sans-serif;
+  --text: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  /* шкала размеров: заголовок / подзаголовок / текст / подпись / метка */
+  --s-h: clamp(26px, 3.4vw, 64px);
+  --s-sub: clamp(19px, 1.6vw, 30px);
+  --s-body: clamp(16px, 1.2vw, 23px);
+  --s-small: clamp(15px, 1vw, 19px);
+  --s-cap: clamp(13px, .85vw, 16px);
+  --s-num: clamp(40px, 5vw, 92px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--deep); color: var(--foam); font: 400 var(--s-body)/1.55 var(--text); overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cap); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--head); font-weight: 700; line-height: 1.08; text-wrap: balance; hyphens: manual; overflow-wrap: normal; word-break: normal; }
+h2 { font-size: var(--s-h); }
+h3 { font-size: var(--s-sub); font-weight: 500; line-height: 1.2; }
+p { margin: 0; }
+b { font-weight: 800; }
+sub { font-size: .7em; line-height: 0; }
+
+.deck { position: relative; height: 100%; }
+.slide { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; opacity: 0; visibility: hidden; transform: translateY(3%);
+  transition: opacity 600ms ease, transform 800ms cubic-bezier(.2,.7,.2,1), visibility 0s linear 800ms;
+  padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+.slide.past { transform: translateY(-3%); }
+.slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity 600ms ease, transform 800ms cubic-bezier(.2,.7,.2,1), visibility 0s; }
+.dark { background: var(--sea); color: var(--foam); }
+.light { background: var(--foam); color: var(--ink); }
+.wrap { min-height: 100%; max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2.6vh, 28px);
+  padding: clamp(28px, 6vh, 72px) max(18px, 4vw, env(safe-area-inset-right, 0px)) clamp(28px, 6vh, 72px) max(18px, 4vw, env(safe-area-inset-left, 0px)); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 60px); align-items: center; }
+.col { display: flex; flex-direction: column; gap: clamp(12px, 2vh, 20px); }
+.lead { font-size: var(--s-body); color: var(--soft); max-width: 58ch; }
+.dark .lead { color: var(--mist); }
+.lead b { color: var(--ink); }
+.dark .lead b { color: var(--foam); }
+.label { font-size: var(--s-cap); font-weight: 800; color: var(--coral); }
+.dark .label { color: var(--cap); }
+.src { font-size: var(--s-cap); color: var(--soft); }
+.dark .src { color: var(--mist); opacity: .8; }
+.btn { align-self: flex-start; min-height: 44px; padding: 10px 20px; border-radius: 999px; background: var(--coral); color: #fff; font-weight: 800; font-size: var(--s-small); transition: transform 200ms, background-color 200ms; }
+.btn:hover { transform: translateY(-2px); background: #ff4733; }
+.btn:disabled { opacity: .55; transform: none; cursor: default; }
+.btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.photo { position: relative; margin: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+
+/* появление */
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.slide.active .rv { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 110ms + 120ms); }
+
+/* 1. обложка */
+.cover { background: var(--deep); }
+.cover .bg { position: absolute; inset: 0; background: url('img/capeverde.jpg') center 60% / cover; }
+.cover .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(6,26,32,.94) 0%, rgba(6,26,32,.78) 45%, rgba(6,26,32,.2) 100%); }
+.cover .wrap { position: relative; justify-content: flex-end; }
+.cover h1 { font-size: clamp(30px, 5vw, 72px); max-width: 15ch; }
+.cover h1 span { color: var(--coral); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { padding: 6px 14px; border-radius: 999px; background: rgba(238,244,241,.12); font-size: var(--s-cap); font-weight: 600; }
+.authors { display: grid; gap: 4px; padding-left: 16px; border-left: 3px solid var(--cap); }
+.authors .label { color: var(--cap); }
+.authors p { font-family: var(--head); font-weight: 500; font-size: var(--s-sub); }
+.credit { position: absolute; right: max(18px, 4vw); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: rgba(238,244,241,.7); }
+
+/* 2. цепочка полимера */
+.lab { background: #fff; border-radius: 24px; padding: clamp(18px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 50px -32px rgba(11,42,51,.5); }
+.eq { font-family: var(--head); font-weight: 500; font-size: clamp(17px, 1.7vw, 24px); color: var(--ink); }
+.eq .ar { color: var(--coral); }
+.chain { display: flex; flex-wrap: wrap; gap: 0; align-items: center; min-height: 110px; padding: 14px; border-radius: 16px; background: var(--foam); font-family: var(--head); font-weight: 500; font-size: clamp(14px, 1.3vw, 18px); color: var(--ink); }
+.unit { display: inline-flex; align-items: center; padding: 6px 8px; margin: 4px 0; border-radius: 10px; background: var(--cap); white-space: nowrap; }
+.unit:nth-child(4n+3) { background: #ffd970; }
+.bond { width: 14px; height: 3px; background: var(--ink); }
+@keyframes snap { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.unit.new { animation: snap 380ms cubic-bezier(.3,1.6,.5,1) both; }
+.count { display: flex; align-items: baseline; gap: 10px; color: var(--soft); }
+.count b { font-family: var(--head); font-size: var(--s-num); color: var(--coral); line-height: 1; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* 3. коды переработки */
+.codes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); }
+.code { position: relative; aspect-ratio: 1; min-height: 44px; border-radius: 16px; background: var(--sea-2); display: grid; place-items: center; transition: transform 200ms, background-color 200ms; }
+.code svg { width: 72%; height: 72%; }
+.code span { position: absolute; font-family: var(--head); font-weight: 700; font-size: clamp(16px, 2vw, 28px); padding-top: 8%; }
+.code:hover { transform: translateY(-3px); }
+.code[aria-pressed="true"] { background: var(--coral); }
+.info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 28px; padding: clamp(18px, 2.4vw, 30px); border-radius: 22px; background: var(--sea-2); }
+.info h3 { grid-column: 1 / -1; }
+.info dl { margin: 0; display: grid; gap: 4px; }
+.info dt { font-size: var(--s-cap); font-weight: 800; color: var(--cap); }
+.info dd { margin: 0 0 8px; color: var(--foam); }
+.verdict { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: var(--s-cap); }
+.v-good { background: #2E8A5F; } .v-mid { background: #A86F0C; } .v-bad { background: #C2412F; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.swap > * { animation: pop 420ms ease both; }
+
+/* 4. получение */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.steps li { padding: 14px; border-radius: 16px; background: #fff; display: grid; gap: 4px; align-content: start; }
+.steps b { font-family: var(--head); font-weight: 500; font-size: var(--s-small); color: var(--ink); }
+.steps small { font-size: var(--s-cap); color: var(--soft); }
+.steps li:nth-child(4) { background: var(--cap); }
+.steps li:nth-child(4) small { color: var(--ink); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { min-height: 44px; padding: 8px 18px; border-radius: 999px; font-weight: 800; font-size: var(--s-small); box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--foam); }
+.panel { padding: 18px; border-radius: 18px; background: #fff; display: grid; gap: 10px; }
+
+/* 5. применение */
+.uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+.use { text-align: left; padding: clamp(16px, 1.8vw, 24px); border-radius: 20px; background: var(--sea-2); display: flex; flex-direction: column; gap: 10px; min-height: 200px; transition: background-color 250ms, transform 250ms; }
+.use:hover { transform: translateY(-3px); }
+.use .ic { width: 46px; height: 46px; color: var(--cap); }
+.use h3 { font-size: clamp(17px, 1.5vw, 21px); }
+.use .more { font-size: var(--s-small); color: var(--mist); }
+.use .tapme { margin-top: auto; font-size: var(--s-cap); font-weight: 800; color: var(--cap); }
+.use[aria-expanded="true"] { background: var(--foam); color: var(--ink); }
+.use[aria-expanded="true"] .ic { color: var(--coral); }
+.use[aria-expanded="true"] .more { color: var(--soft); }
+.use[aria-expanded="true"] .tapme { color: var(--coral); }
+.props { display: flex; flex-wrap: wrap; gap: 8px; }
+.props span { padding: 6px 14px; border-radius: 999px; background: rgba(255,200,61,.16); color: var(--cap); font-weight: 600; font-size: var(--s-small); }
+
+/* 6. цифры */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); }
+.stat { padding: clamp(16px, 2vw, 26px); border-radius: 20px; background: #fff; display: grid; gap: 6px; align-content: start; }
+.stat .n { font-family: var(--head); font-weight: 700; font-size: var(--s-num); line-height: 1; color: var(--ink); white-space: nowrap; }
+.stat .n small { font-size: .38em; font-weight: 500; }
+.stat:first-child .n { color: var(--coral); }
+.stat p { color: var(--soft); font-size: var(--s-small); }
+.bar { display: flex; height: 64px; border-radius: 14px; overflow: hidden; gap: 2px; background: var(--foam); }
+.bar div { display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: var(--s-small); width: 0; transition: width 1100ms cubic-bezier(.2,.7,.2,1); }
+.legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.legend div { display: grid; gap: 2px; font-size: var(--s-small); color: var(--soft); padding-left: 12px; border-left: 5px solid var(--c); }
+.legend b { color: var(--ink); font-family: var(--head); font-weight: 500; font-size: var(--s-sub); }
+
+/* 7. вред природе */
+.harm { display: grid; gap: 12px; }
+.harm > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.harm .dot { width: 40px; height: 40px; border-radius: 50%; background: var(--coral); display: grid; place-items: center; font-family: var(--head); font-weight: 700; color: #fff; font-size: 16px; }
+.harm h3 { font-size: clamp(17px, 1.5vw, 21px); margin-bottom: 2px; }
+.harm p { color: var(--mist); font-size: var(--s-small); }
+.breaker { display: grid; gap: 12px; padding: clamp(16px, 2vw, 24px); border-radius: 22px; background: var(--sea-2); }
+.stage { position: relative; height: clamp(190px, 30vh, 280px); border-radius: 16px; background: linear-gradient(#1d5664, #0d3440); overflow: hidden; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frag { transition: transform 1200ms cubic-bezier(.2,.7,.2,1); }
+.stagename { font-family: var(--head); font-weight: 500; font-size: var(--s-sub); }
+
+/* 8. разложение */
+.years { display: grid; gap: 10px; }
+.yr { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 5.5em; gap: 6px 12px; align-items: center; transition: opacity 400ms; }
+.yr .nm { font-weight: 600; color: var(--ink); }
+.yr .track { height: 18px; border-radius: 9px; background: var(--foam-2); overflow: hidden; }
+.yr .fill { display: block; height: 100%; background: var(--coral); border-radius: 9px; transition: width 300ms; }
+.yr .y { text-align: right; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.yr.gone { opacity: .5; }
+.slider { display: grid; gap: 8px; }
+.slider input { width: 100%; height: 44px; accent-color: var(--coral); }
+.now { font-family: var(--head); font-weight: 500; font-size: var(--s-sub); color: var(--ink); }
+.now b { color: var(--coral); font-weight: 700; }
+.burn { padding: clamp(18px, 2.2vw, 28px); border-radius: 22px; background: var(--sea); color: var(--foam); display: grid; gap: 10px; }
+.burn .label { color: var(--cap); }
+.burn .eq { color: var(--foam); font-size: clamp(15px, 1.4vw, 19px); }
+.burn p { color: var(--mist); font-size: var(--s-small); }
+.burn b { color: var(--foam); }
+
+/* 9. решения */
+.rr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.flip { perspective: 1200px; min-height: 92px; display: block; text-align: left; padding: 0; }
+.flip .card { position: relative; display: grid; height: 100%; transform-style: preserve-3d; transition: transform 800ms cubic-bezier(.3,.7,.2,1); }
+.flip[aria-pressed="true"] .card { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; background: var(--sea-2); }
+.face h3 { font-size: clamp(16px, 1.3vw, 19px); }
+.face.back { transform: rotateY(180deg); background: var(--foam); color: var(--ink); font-size: var(--s-small); }
+/* невидимую сторону прячем явно, иначе в Firefox она просвечивает зеркально */
+.flip .face { transition: visibility 0s linear 400ms; }
+.flip[aria-pressed="true"] .face.front { visibility: hidden; }
+.flip[aria-pressed="false"] .face.back { visibility: hidden; }
+.face .big { font-family: var(--head); font-weight: 700; font-size: var(--s-sub); color: var(--cap); line-height: 1; min-width: 6.2em; }
+.face .tapme { margin-left: auto; font-size: var(--s-cap); font-weight: 800; color: var(--aqua); }
+.kz { padding: 18px; border-radius: 18px; background: var(--foam); color: var(--ink); display: grid; gap: 8px; }
+.dark .kz .label { color: var(--coral); }
+.kz ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: var(--s-small); color: var(--soft); }
+.kz b { color: var(--ink); }
+
+/* 10. вывод */
+.final { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); counter-reset: f; }
+.final > div { padding: clamp(16px, 2vw, 26px); border-radius: 20px; background: #fff; display: grid; gap: 8px; align-content: start; }
+.final > div::before { counter-increment: f; content: counter(f); width: 40px; height: 40px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; font-family: var(--head); font-weight: 700; }
+.final p { color: var(--soft); }
+.thanks { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; justify-content: space-between; padding: clamp(18px, 2.4vw, 30px); border-radius: 22px; background: var(--sea); color: var(--foam); }
+.thanks h2 { font-size: clamp(24px, 3vw, 42px); }
+.thanks p { color: var(--mist); }
+.thanks .label { color: var(--cap); }
+
+/* навигация */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px max(14px, 3vw) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(6,26,32,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--foam); }
+.nav button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(238,244,241,.1); transition: background-color 200ms; }
+.nav button:hover:not(:disabled) { background: var(--coral); }
+.nav button:disabled { opacity: .3; cursor: default; }
+.nav svg { width: 20px; height: 20px; }
+.progress { flex: 1; height: 4px; border-radius: 2px; background: rgba(238,244,241,.15); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 10%; background: var(--cap); transition: width 500ms; }
+#count { font-weight: 800; font-size: var(--s-small); min-width: 4.2em; text-align: center; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo.tall { max-height: 34vh; }
+}
+@media (max-width: 600px) {
+  .stats, .final, .rr { grid-template-columns: minmax(0, 1fr); }
+  .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info { grid-template-columns: minmax(0, 1fr); }
+  .codes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .yr { grid-template-columns: minmax(0, 1fr) 5.5em; }
+  .yr .track { grid-column: 1 / -1; grid-row: 2; }
+  .use { min-height: 0; }
+  .bar div { font-size: 12px; }
+  .photo { max-height: 30vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide cover" aria-label="Титульный слайд">
+  <div class="bg" role="img" aria-label="Пляж, засыпанный пластиковым мусором, остров Санта-Лузия, Кабо-Верде"></div>
+  <div class="wrap">
+    <div class="chips rv" style="--d:0"><span class="chip">Химия</span><span class="chip">Тема 14</span></div>
+    <h1 class="rv" style="--d:1">Использование пластмасс и&nbsp;воздействие на&nbsp;<span>окружающую среду</span></h1>
+    <div class="authors rv" style="--d:2">
+      <span class="label">Выполнили</span>
+      <p>Ковылина Дарьяна</p>
+      <p>Голубкова Дарья</p>
+    </div>
+  </div>
+  <p class="credit">Фото: CaptainDarwin, CC BY-SA 4.0</p>
+</section>
+
+<!-- 2 -->
+<section class="slide light" aria-label="Что такое пластмасса">
+  <div class="wrap grid">
+    <div class="col">
+      <span class="label rv" style="--d:0">Что это такое</span>
+      <h2 class="rv" style="--d:1">Пластмасса — это очень длинные молекулы</h2>
+      <p class="lead rv" style="--d:2"><b>Пластмассы</b> — материалы на основе <b>полимеров</b>. Полимер собирается из маленьких одинаковых молекул — <b>мономеров</b>, как бусы из бусин.</p>
+      <p class="lead rv" style="--d:3">Например, <b>полиэтилен</b> состоит из тысяч звеньев этилена. При нагревании пластмассе можно придать любую форму, и после остывания она её сохраняет.</p>
+    </div>
+    <div class="lab rv" style="--d:2">
+      <p class="eq">n CH<sub>2</sub>=CH<sub>2</sub> <span class="ar">→</span> (–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub></p>
+      <div class="chain" id="chain" aria-live="polite"></div>
+      <div class="count"><b id="n">1</b><span id="nWord">мономер этилена</span></div>
+      <div class="row">
+        <button class="btn" id="addMono">+ Добавить этилен</button>
+        <button class="btn ghost" id="resetMono">Сначала</button>
+      </div>
+      <p class="src">В настоящей молекуле полиэтилена n — тысячи и даже сотни тысяч звеньев.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide dark" aria-label="Виды пластмасс">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Виды пластмасс</span>
+    <h2 class="rv" style="--d:1">Цифра в треугольнике — паспорт пластика</h2>
+    <p class="lead rv" style="--d:2">Такой значок есть на дне бутылок и коробок. Нажми на номер и узнай, что это за пластик.</p>
+    <div class="codes rv" style="--d:3" id="codes" role="group" aria-label="Коды переработки"></div>
+    <div class="info rv" style="--d:4" id="codeInfo" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide light" aria-label="Как получают пластмассы">
+  <div class="wrap grid">
+    <div class="col">
+      <span class="label rv" style="--d:0">Получение</span>
+      <h2 class="rv" style="--d:1">Почти весь пластик делают из нефти и газа</h2>
+      <ol class="steps rv" style="--d:2">
+        <li><b>Нефть, газ</b><small>сырьё</small></li>
+        <li><b>Крекинг</b><small>длинные молекулы расщепляют</small></li>
+        <li><b>Мономеры</b><small>этилен, пропилен</small></li>
+        <li><b>Гранулы</b><small>полимер для заводов</small></li>
+      </ol>
+      <div class="tabs rv" style="--d:3" role="tablist" aria-label="Тип реакции">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="rx" data-rx="0">Полимеризация</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="rx" data-rx="1">Поликонденсация</button>
+      </div>
+      <div class="panel rv" style="--d:4" id="rx" role="tabpanel" aria-live="polite"></div>
+    </div>
+    <figure class="photo tall rv" style="--d:2">
+      <img src="img/nurdles.jpg" alt="Горсть прозрачных пластиковых гранул в ладонях">
+      <figcaption>Пластиковые гранулы — сырьё для изделий. Фото: gentlemanrook, CC BY 2.0</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide dark" aria-label="Где используют пластмассы">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Применение</span>
+    <h2 class="rv" style="--d:1">Пластик повсюду, потому что он удобный</h2>
+    <div class="props rv" style="--d:2"><span>лёгкий</span><span>прочный</span><span>не ржавеет и не гниёт</span><span>не проводит ток</span><span>дешёвый</span></div>
+    <div class="uses rv" style="--d:3" id="uses"></div>
+    <p class="src rv" style="--d:4">Больше всего пластика уходит на упаковку, а её выбрасывают почти сразу.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide light" aria-label="Пластик в цифрах">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Масштаб</span>
+    <h2 class="rv" style="--d:1">Пластика всё больше, а&nbsp;перерабатывают меньше 10%</h2>
+    <div class="stats rv" style="--d:2">
+      <div class="stat"><span class="n"><span data-to="460">460</span> <small>млн т</small></span><p>пластика произвели в мире за 2019 год. В 2000 году — 234 млн т.</p></div>
+      <div class="stat"><span class="n"><span data-to="353">353</span> <small>млн т</small></span><p>пластиковых отходов появилось за 2019 год.</p></div>
+      <div class="stat"><span class="n"><span data-to="22">22</span> <small>млн т</small></span><p>пластика попало в природу за один 2019 год.</p></div>
+    </div>
+    <h3 class="rv" style="--d:3">Куда попадают пластиковые отходы</h3>
+    <div class="bar rv" style="--d:3" id="bar" role="img" aria-label="Переработано 9 процентов, сожжено 19, на полигонах 50, без контроля 22"></div>
+    <div class="legend rv" style="--d:4" id="legend"></div>
+    <p class="src rv" style="--d:5">Источник: ОЭСР, Global Plastics Outlook, 2022 (данные за 2019 год).</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide dark" aria-label="Вред природе">
+  <div class="wrap grid">
+    <div class="col">
+      <span class="label rv" style="--d:0">Вред природе</span>
+      <h2 class="rv" style="--d:1">Пластик не исчезает — он только крошится</h2>
+      <div class="harm rv" style="--d:2">
+        <div><span class="dot">1</span><div><h3>Океан и пляжи</h3><p>Мусор уносят реки и ветер. Он собирается на берегах и в огромных «мусорных пятнах» в океане.</p></div></div>
+        <div><span class="dot">2</span><div><h3>Животные</h3><p>Черепахи, птицы и рыбы принимают пластик за еду или запутываются в сетях и пакетах.</p></div></div>
+        <div><span class="dot">3</span><div><h3>Микропластик</h3><p>Частицы меньше 5 мм. Их находят в воде, почве, рыбе и даже в организме человека.</p></div></div>
+      </div>
+    </div>
+    <div class="breaker rv" style="--d:3">
+      <div class="stage">
+        <svg id="bottleSvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      </div>
+      <p class="stagename" id="stageName">Бутылка</p>
+      <p class="lead" id="stageText">Солнце, волны и песок не растворяют пластик, а дробят его.</p>
+      <button class="btn" id="breakBtn">Раздробить</button>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide light" aria-label="Разложение и сжигание">
+  <div class="wrap grid">
+    <div class="col">
+      <span class="label rv" style="--d:0">Разложение и сжигание</span>
+      <h2 class="rv" style="--d:1">Выбросить легко, а ждать — сотни лет</h2>
+      <div class="slider rv" style="--d:2">
+        <p class="now">Прошло <b id="yrs">0</b> <span id="yrsWord">лет</span> · на дворе <b id="yrNow">2026</b> год</p>
+        <input type="range" id="yrRange" min="0" max="600" step="5" value="0" aria-label="Сколько лет прошло">
+      </div>
+      <div class="years rv" style="--d:3" id="years"></div>
+      <p class="src rv" style="--d:4">Сроки примерные: это оценки учёных для морской среды (NOAA). Потяни ползунок.</p>
+    </div>
+    <div class="burn rv" style="--d:3">
+      <span class="label">А если сжечь?</span>
+      <p class="eq">CH<sub>2</sub>=CH<sub>2</sub> + 3O<sub>2</sub> → 2CO<sub>2</sub> + 2H<sub>2</sub>O</p>
+      <p>Так горит этилен, и так же сгорает полиэтилен: получается <b>углекислый газ</b>, а он усиливает парниковый эффект.</p>
+      <p>Если жечь мусор на свалке без фильтров, выделяются <b>сажа и угарный газ CO</b>.</p>
+      <p><b>ПВХ</b> при горении выделяет <b>хлороводород HCl</b> и ядовитые <b>диоксины</b>. Поэтому мусор нельзя жечь во дворе.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide dark" aria-label="Что делать">
+  <div class="wrap grid">
+    <div class="col">
+      <span class="label rv" style="--d:0">Решения</span>
+      <h2 class="rv" style="--d:1">Правило трёх R</h2>
+      <div class="rr rv" style="--d:2" id="rr"></div>
+      <div class="kz rv" style="--d:3">
+        <span class="label">Казахстан</span>
+        <ul>
+          <li>Пластик <b>запрещено захоранивать на полигонах</b> вместе с обычным мусором — его нужно сортировать.</li>
+          <li>Пакеты-«майки» в магазинах стали <b>платными</b>.</li>
+          <li>Экологический кодекс 2021 года предусматривает <b>постепенный отказ</b> от тонких пакетов.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="photo rv" style="--d:3">
+      <img src="img/bales.jpg" alt="Спрессованные тюки пластиковых бутылок для переработки">
+      <figcaption>Тюки ПЭТ-бутылок едут на переработку. Фото: Grendelkhan, CC BY-SA 4.0</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide light" aria-label="Вывод">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Вывод</span>
+    <h2 class="rv" style="--d:1">Пластик нужен, но обращаться с ним нужно с умом</h2>
+    <div class="final rv" style="--d:2">
+      <div><h3>Полезный материал</h3><p>Полимеры лёгкие, прочные и дешёвые, поэтому без них не обходятся медицина, техника и стройка.</p></div>
+      <div><h3>Опасный мусор</h3><p>Пластик разлагается сотни лет, дробится в микропластик и вредит животным и людям.</p></div>
+      <div><h3>Решение — в нас</h3><p>Брать меньше одноразового, использовать вещи повторно и сдавать пластик в переработку.</p></div>
+    </div>
+    <div class="thanks rv" style="--d:3">
+      <div><h2>Спасибо за внимание!</h2><p>Ковылина Дарьяна, Голубкова Дарья</p></div>
+      <p class="label">Готовы ответить на вопросы</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Листать слайды">
+  <button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="progress"><i id="fill"></i></div>
+  <span id="count">1 / 10</span>
+  <button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<script>
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+  const word = (n, f) => { const a = n % 100, b = n % 10; return (a > 10 && a < 20) ? f[2] : b === 1 ? f[0] : (b > 1 && b < 5) ? f[1] : f[2]; };
+  const replay = el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); };
+
+  /* 2. цепочка полимера */
+  const chain = document.getElementById('chain');
+  const addBtn = document.getElementById('addMono');
+  const MAX_UNITS = 12;
+  let units = 1;
+  function drawChain(animateLast) {
+    const parts = [];
+    for (let i = 0; i < units; i++) {
+      if (i > 0) parts.push('<span class="bond"></span>');
+      const cls = (animateLast && i === units - 1) ? 'unit new' : 'unit';
+      parts.push(units === 1 ? '<span class="' + cls + '">CH<sub>2</sub>=CH<sub>2</sub></span>' : '<span class="' + cls + '">CH<sub>2</sub>–CH<sub>2</sub></span>');
+    }
+    chain.innerHTML = parts.join('');
+    document.getElementById('n').textContent = units;
+    document.getElementById('nWord').textContent = units === 1 ? 'мономер этилена' : word(units, ['звено', 'звена', 'звеньев']) + ' в цепочке';
+    addBtn.disabled = units >= MAX_UNITS;
+    addBtn.textContent = units >= MAX_UNITS ? 'А дальше — тысячи…' : '+ Добавить этилен';
+  }
+  addBtn.addEventListener('click', () => { if (units < MAX_UNITS) { units += 1; drawChain(true); } });
+  document.getElementById('resetMono').addEventListener('click', () => { units = 1; drawChain(false); });
+  drawChain(false);
+
+  /* 3. коды переработки */
+  const CODES = [
+    { c: 1, ab: 'PET · ПЭТ', nm: 'Полиэтилентерефталат', where: 'Бутылки для воды и газировки, бутылки для масла, волокно для одежды и ковров', rec: 'good', rt: 'Хорошо перерабатывается' },
+    { c: 2, ab: 'HDPE · ПНД', nm: 'Полиэтилен низкого давления', where: 'Канистры, флаконы от шампуня и бытовой химии, крышки, трубы', rec: 'good', rt: 'Хорошо перерабатывается' },
+    { c: 3, ab: 'PVC · ПВХ', nm: 'Поливинилхлорид', where: 'Пластиковые окна, трубы, линолеум, изоляция проводов', rec: 'bad', rt: 'Почти не перерабатывается, при горении выделяет HCl' },
+    { c: 4, ab: 'LDPE · ПВД', nm: 'Полиэтилен высокого давления', where: 'Пакеты, пищевая плёнка, мягкие флаконы', rec: 'mid', rt: 'Перерабатывается, но плёнку собирают редко' },
+    { c: 5, ab: 'PP · ПП', nm: 'Полипропилен', where: 'Контейнеры для еды, стаканчики от йогурта, крышки, детали машин', rec: 'good', rt: 'Перерабатывается' },
+    { c: 6, ab: 'PS · ПС', nm: 'Полистирол', where: 'Одноразовая посуда, пенопласт, лотки для яиц и мяса', rec: 'bad', rt: 'Перерабатывается очень редко' },
+    { c: 7, ab: 'OTHER', nm: 'Другие пластики и смеси', where: 'Поликарбонат, многослойная упаковка (например, пачки от чипсов)', rec: 'bad', rt: 'Почти не перерабатывается' }
+  ];
+  const TRI = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 L88 78 L12 78 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-dasharray="58 10"/></svg>';
+  const codesEl = document.getElementById('codes');
+  codesEl.innerHTML = CODES.map((o, i) => '<button class="code" aria-pressed="' + (i === 0) + '" data-i="' + i + '" aria-label="Код ' + o.c + ', ' + o.nm + '">' + TRI + '<span>' + o.c + '</span></button>').join('');
+  const info = document.getElementById('codeInfo');
+  function showCode(i) {
+    const o = CODES[i];
+    codesEl.querySelectorAll('.code').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    info.innerHTML = '<h3>' + o.c + ' — ' + o.nm + '</h3>' +
+      '<dl><dt>Обозначение</dt><dd>' + o.ab + '</dd><dt>Переработка</dt><dd><span class="verdict v-' + o.rec + '">' + o.rt + '</span></dd></dl>' +
+      '<dl><dt>Где встречается</dt><dd>' + o.where + '</dd></dl>';
+    replay(info);
+  }
+  codesEl.addEventListener('click', e => { const b = e.target.closest('.code'); if (b) showCode(+b.dataset.i); });
+  showCode(0);
+
+  /* 4. реакции */
+  const RX = [
+    '<p class="eq">n CH<sub>2</sub>=CH<sub>2</sub> <span class="ar">→</span> (–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub></p><p class="lead">Мономеры с двойной связью соединяются в цепочку, и <b>ничего лишнего не выделяется</b>. Так получают полиэтилен, полипропилен, ПВХ, полистирол.</p>',
+    '<p class="eq">мономеры <span class="ar">→</span> полимер + H<sub>2</sub>O</p><p class="lead">Мономеры соединяются, и при этом <b>выделяется побочное вещество</b>, чаще всего вода. Так получают ПЭТ (бутылки) и капрон.</p>'
+  ];
+  const rx = document.getElementById('rx');
+  const tabs = document.querySelectorAll('.tab');
+  function showRx(i) {
+    tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === i)));
+    rx.innerHTML = RX[i];
+    replay(rx);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => showRx(+t.dataset.rx)));
+  showRx(0);
+
+  /* 5. применение */
+  const ICON = {
+    box: '<path d="M6 16l18-9 18 9v18l-18 9-18-9z M6 16l18 9 18-9 M24 25v18" />',
+    med: '<path d="M18 6h12v12h12v12H30v12H18V30H6V18h12z" />',
+    home: '<path d="M6 22L24 8l18 14 M11 19v21h26V19 M20 40V28h8v12" />',
+    tech: '<path d="M8 10h32v22H8z M18 40h12 M24 32v8" />'
+  };
+  const USES = [
+    { ic: 'box', h: 'Упаковка', m: 'Бутылки, пакеты, плёнка, коробки для еды. Самая большая часть всего пластика.' },
+    { ic: 'med', h: 'Медицина', m: 'Одноразовые шприцы, капельницы, перчатки, протезы. Пластик легко сделать стерильным.' },
+    { ic: 'home', h: 'Стройка и дом', m: 'Окна, трубы, утеплитель, линолеум, мебель. Не гниёт и не ржавеет.' },
+    { ic: 'tech', h: 'Техника и транспорт', m: 'Корпуса телефонов, изоляция проводов, детали машин. Лёгкий пластик экономит топливо.' }
+  ];
+  const usesEl = document.getElementById('uses');
+  usesEl.innerHTML = USES.map(u => '<button class="use" aria-expanded="false"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + ICON[u.ic] + '</svg><h3>' + u.h + '</h3><p class="more" hidden>' + u.m + '</p><span class="tapme">Нажми — примеры</span></button>').join('');
+  usesEl.querySelectorAll('.use').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.querySelector('.more').hidden = !open;
+    b.querySelector('.tapme').textContent = open ? 'Свернуть' : 'Нажми — примеры';
+  }));
+
+  /* 6. цифры */
+  const SHARES = [
+    { k: 'переработано', v: 9, c: '#2E8A5F' },
+    { k: 'сожжено', v: 19, c: '#A86F0C' },
+    { k: 'на полигонах', v: 50, c: '#4F666D' },
+    { k: 'без контроля: стихийные свалки, костры, природа', v: 22, c: '#C2412F' }
+  ];
+  const bar = document.getElementById('bar');
+  bar.innerHTML = SHARES.map(s => '<div style="background:' + s.c + ';width:' + s.v + '%" data-w="' + s.v + '">' + s.v + '%</div>').join('');
+  document.getElementById('legend').innerHTML = SHARES.map(s => '<div style="--c:' + s.c + '"><b>' + s.v + '%</b>' + s.k + '</div>').join('');
+  function playStats() {
+    if (reduce) return;
+    const segs = bar.querySelectorAll('div');
+    segs.forEach(d => { d.style.transition = 'none'; d.style.width = '0'; });
+    void bar.offsetWidth;
+    segs.forEach(d => { d.style.transition = ''; d.style.width = d.dataset.w + '%'; });
+    document.querySelectorAll('[data-to]').forEach(el => {
+      const to = +el.dataset.to;
+      const t0 = performance.now(), DUR = 1200;
+      const step = t => { const k = Math.min(1, (t - t0) / DUR); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* 7. бутылка крошится */
+  const svg = document.getElementById('bottleSvg');
+  const COLORS = ['#7FD3E8', '#9FE0EE', '#5FC0D8', '#FF5D4A', '#FFC83D', '#BFEAF2'];
+  const STAGES = [
+    { name: 'Бутылка', text: 'Солнце, волны и песок не растворяют пластик, а дробят его.', btn: 'Раздробить' },
+    { name: 'Обломки', text: 'Через годы бутылка трескается на куски. Химически это всё тот же полимер.', btn: 'Ещё мельче' },
+    { name: 'Микропластик — меньше 5 мм', text: 'Крошки разносятся по воде, их глотают планктон и рыбы. По пищевой цепи они доходят до человека.', btn: 'Вернуть бутылку' }
+  ];
+  let stage = 0;
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const BOTTLE = 'M182 40 h36 v18 c0 10 22 18 22 40 v120 c0 10 -8 16 -18 16 h-44 c-10 0 -18 -6 -18 -16 v-120 c0 -22 22 -30 22 -40 z';
+  function drawStage() {
+    const st = STAGES[stage];
+    document.getElementById('stageName').textContent = st.name;
+    document.getElementById('stageText').textContent = st.text;
+    document.getElementById('breakBtn').textContent = st.btn;
+    seed = 7;
+    if (stage === 0) {
+      svg.innerHTML = '<path d="' + BOTTLE + '" fill="rgba(159,224,238,.55)" stroke="#BFEAF2" stroke-width="3"/><rect x="180" y="26" width="40" height="16" rx="4" fill="#FF5D4A"/><rect x="164" y="120" width="72" height="44" rx="6" fill="#FFC83D" opacity=".9"/>';
+      return;
+    }
+    const count = stage === 1 ? 14 : 110;
+    const maxR = stage === 1 ? 22 : 4;
+    const shapes = [];
+    for (let i = 0; i < count; i++) {
+      const r = 2 + rnd() * maxR;
+      const x = 200 + (rnd() - .5) * (stage === 1 ? 160 : 380);
+      const y = 135 + (rnd() - .5) * (stage === 1 ? 180 : 240);
+      const pts = [0, 1, 2, 3].map(k => { const a = k * 1.57 + rnd() * .9; const rr = r * (.6 + rnd() * .6); return (x + Math.cos(a) * rr).toFixed(1) + ',' + (y + Math.sin(a) * rr).toFixed(1); }).join(' ');
+      const c = COLORS[Math.floor(rnd() * COLORS.length)];
+      const tx = ((200 - x) * .85).toFixed(1), ty = ((135 - y) * .85).toFixed(1);
+      shapes.push('<polygon class="frag" points="' + pts + '" fill="' + c + '" opacity=".9" style="transform:translate(' + tx + 'px,' + ty + 'px)"/>');
+    }
+    svg.innerHTML = shapes.join('');
+    void svg.getBoundingClientRect();
+    requestAnimationFrame(() => requestAnimationFrame(() => svg.querySelectorAll('.frag').forEach(f => { f.style.transform = 'none'; })));
+  }
+  document.getElementById('breakBtn').addEventListener('click', () => { stage = (stage + 1) % STAGES.length; drawStage(); });
+  drawStage();
+
+  /* 8. годы разложения */
+  const ITEMS = [
+    { nm: 'Пакет', y: 20 },
+    { nm: 'Стаканчик из пенопласта', y: 50 },
+    { nm: 'Пластиковая бутылка', y: 450 },
+    { nm: 'Рыболовная леска', y: 600 }
+  ];
+  const yearsEl = document.getElementById('years');
+  yearsEl.innerHTML = ITEMS.map(it => '<div class="yr"><span class="nm">' + it.nm + '</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="y"></span></div>').join('');
+  const THIS_YEAR = new Date().getFullYear();
+  const range = document.getElementById('yrRange');
+  function updateYears() {
+    const t = +range.value;
+    document.getElementById('yrs').textContent = t;
+    document.getElementById('yrsWord').textContent = word(t, ['год', 'года', 'лет']);
+    document.getElementById('yrNow').textContent = THIS_YEAR + t;
+    yearsEl.querySelectorAll('.yr').forEach((row, i) => {
+      const left = Math.max(0, 1 - t / ITEMS[i].y);
+      row.querySelector('.fill').style.width = (left * 100) + '%';
+      row.classList.toggle('gone', left === 0);
+      row.querySelector('.y').textContent = left === 0 ? 'исчез' : '~' + ITEMS[i].y + ' ' + word(ITEMS[i].y, ['год', 'года', 'лет']);
+    });
+  }
+  range.addEventListener('input', updateYears);
+  updateYears();
+
+  /* 9. три R */
+  const RR = [
+    { big: 'Reduce', h: 'Сокращать', back: 'Свой шопер вместо пакета, многоразовая бутылка вместо одноразовых.' },
+    { big: 'Reuse', h: 'Использовать повторно', back: 'Банки и контейнеры служат снова, вещи можно чинить и отдавать.' },
+    { big: 'Recycle', h: 'Перерабатывать', back: 'Сдавать чистый пластик в отдельный контейнер. Из ПЭТ-бутылок делают волокно для одежды.' }
+  ];
+  const rrEl = document.getElementById('rr');
+  rrEl.innerHTML = RR.map(r => '<button class="flip" aria-pressed="false"><span class="card"><span class="face front"><span class="big">' + r.big + '</span><h3>' + r.h + '</h3><span class="tapme">Нажми</span></span><span class="face back">' + r.back + '</span></span></button>').join('');
+  rrEl.querySelectorAll('.flip').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')));
+
+  /* листание */
+  function go(n, fromHash) {
+    n = Math.max(0, Math.min(total - 1, n));
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === n);
+      s.classList.toggle('past', i < n);
+      s.setAttribute('aria-hidden', i === n ? 'false' : 'true');
+      s.inert = i !== n;
+    });
+    const changed = n !== cur;
+    cur = n;
+    document.getElementById('count').textContent = (n + 1) + ' / ' + total;
+    document.getElementById('fill').style.width = ((n + 1) / total * 100) + '%';
+    document.getElementById('prev').disabled = n === 0;
+    document.getElementById('next').disabled = n === total - 1;
+    slides[n].scrollTop = 0;
+    if (n === 5 && (changed || fromHash)) playStats();
+    if (!fromHash) { try { history.replaceState(null, '', '#slide-' + (n + 1)); } catch (e) { /* адрес в этом окне не меняется — листание работает и так */ } }
+  }
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+  document.addEventListener('keydown', e => {
+    if (e.target.matches && e.target.matches('input')) return;
+    const onButton = e.target.closest && e.target.closest('button');
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !onButton)) { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(total - 1);
+  });
+  let sx = null, sy = null;
+  document.addEventListener('touchstart', e => { if (e.target.closest('input')) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    sx = sy = null;
+  });
+  const hashSlide = () => { const m = /^#slide-(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) - 1 : 0; };
+  window.addEventListener('hashchange', () => go(hashSlide(), true));
+  go(hashSlide(), true);
+}
+</script>
+</body>
+</html>
