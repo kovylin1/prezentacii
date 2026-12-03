@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ИИ и биоразлагаемые материалы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* VOICE: школьный научный проект, бодрый и понятный: «как ИИ помогает химикам».
+   IDEA: море и пластик (та же система, что в презентации «Пластмассы и окружающая среда»): глубокая вода против ярких цветов.
+   PICTURE: живые схемы: чип ИИ с импульсами, цепочки крахмала с глицерином, цикл поиска, игра «человек против ИИ».
+   COLOUR+TYPE: море #0B2A33, пена #EEF4F1, коралл #FF5D4A, жёлтый #FFC83D; игроки: человек #C8693C, ИИ #2F7DBF; Unbounded + Manrope.
+   LAYOUT: полноэкранные слайды, тёмные и светлые чередуются; на телефоне всё в одну колонку. */
+:root {
+  --sea: #0B2A33; --sea-2: #123A45; --deep: #061A20;
+  --foam: #EEF4F1; --foam-2: #DCE8E3;
+  --ink: #0E2329; --soft: #4A6168; --mist: #A9C3C4;
+  --coral: #FF5D4A; --cap: #FFC83D; --aqua: #4FC6C9;
+  --c-human: #C8693C; --c-ai: #2F7DBF; --c-draw: #2E8A5F;
+  --head: 'Unbounded', 'Arial Black', Arial, sans-serif;
+  --text: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  --s-h: clamp(26px, 3.4vw, 64px);
+  --s-sub: clamp(19px, 1.6vw, 30px);
+  --s-body: clamp(16px, 1.2vw, 23px);
+  --s-small: clamp(15px, 1vw, 19px);
+  --s-cap: clamp(13px, .85vw, 16px);
+  --s-num: clamp(40px, 5vw, 92px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--deep); color: var(--foam); font: 400 var(--s-body)/1.55 var(--text); overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cap); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--head); font-weight: 700; line-height: 1.08; text-wrap: balance; hyphens: manual; overflow-wrap: normal; word-break: normal; }
+h2 { font-size: var(--s-h); }
+h3 { font-size: var(--s-sub); font-weight: 500; line-height: 1.2; }
+p { margin: 0; }
+b { font-weight: 800; }
+a { color: inherit; }
+
+.deck { position: relative; height: 100%; }
+.slide { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; opacity: 0; visibility: hidden; transform: translateY(3%);
+  transition: opacity 600ms ease, transform 800ms cubic-bezier(.2,.7,.2,1), visibility 0s linear 800ms;
+  padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+.slide.past { transform: translateY(-3%); }
+.slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity 600ms ease, transform 800ms cubic-bezier(.2,.7,.2,1), visibility 0s; }
+.dark { background: var(--sea); color: var(--foam); }
+.light { background: var(--foam); color: var(--ink); }
+.wrap { min-height: 100%; max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2.6vh, 28px);
+  padding: clamp(28px, 6vh, 72px) max(18px, 4vw, env(safe-area-inset-right, 0px)) clamp(28px, 6vh, 72px) max(18px, 4vw, env(safe-area-inset-left, 0px)); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 60px); align-items: center; }
+.col { display: flex; flex-direction: column; gap: clamp(12px, 2vh, 20px); }
+.lead { font-size: var(--s-body); color: var(--soft); max-width: 60ch; }
+.dark .lead { color: var(--mist); }
+.lead b { color: var(--ink); }
+.dark .lead b { color: var(--foam); }
+.label { font-size: var(--s-cap); font-weight: 800; color: var(--coral); }
+.dark .label { color: var(--cap); }
+.src { font-size: var(--s-cap); color: var(--soft); }
+.dark .src { color: var(--mist); }
+.btn { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 44px; padding: 10px 20px; border-radius: 999px; background: var(--coral); color: #fff; font-weight: 800; font-size: var(--s-small); text-decoration: none; transition: transform 200ms, background-color 200ms; }
+.btn:hover { transform: translateY(-2px); }
+.btn:disabled { opacity: .5; transform: none; cursor: default; }
+.btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.human { background: var(--c-human); }
+.card { background: #fff; color: var(--ink); border-radius: 20px; padding: clamp(16px, 2vw, 26px); }
+.photo { position: relative; margin: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 200ms; }
+.photo figcaption, .photo .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 999px; box-shadow: inset 0 0 0 2px currentColor; align-self: flex-start; }
+.seg button { min-height: 40px; padding: 6px 16px; border-radius: 999px; font-weight: 800; font-size: var(--s-small); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--foam); }
+.dark .seg button[aria-pressed="true"] { background: var(--foam); color: var(--ink); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.slide.active .rv { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 110ms + 120ms); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* 1. обложка */
+.cover { background: var(--deep); }
+.cover .bg { position: absolute; inset: 0; background: url('img/seedling.jpg') 70% 50% / cover; }
+.cover .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(6,26,32,.95) 0%, rgba(6,26,32,.8) 50%, rgba(6,26,32,.25) 100%); }
+.cover .wrap { position: relative; justify-content: flex-end; }
+.cover h1 { font-size: clamp(28px, 4.3vw, 66px); max-width: 17ch; }
+.cover h1 span { color: var(--coral); }
+.cover .sub { font-size: var(--s-sub); color: var(--mist); max-width: 34ch; line-height: 1.35; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { padding: 6px 14px; border-radius: 999px; background: rgba(238,244,241,.12); font-size: var(--s-cap); font-weight: 600; }
+.authors { display: grid; gap: 4px; padding-left: 16px; border-left: 3px solid var(--cap); }
+.authors p { font-family: var(--head); font-weight: 500; font-size: var(--s-sub); }
+.credit { position: absolute; right: max(18px, 4vw); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: rgba(238,244,241,.7); }
+
+/* 2. актуальность */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat { display: grid; gap: 6px; align-content: start; }
+.stat .n { font-family: var(--head); font-weight: 700; font-size: clamp(36px, 3.4vw, 68px); line-height: 1; white-space: nowrap; }
+.stat .n small { font-size: .38em; font-weight: 500; }
+.stat:first-child .n { color: var(--coral); }
+.stat p { color: var(--soft); font-size: var(--s-small); }
+.decay { display: grid; gap: 12px; background: var(--sea); color: var(--foam); }
+.decay .top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+.decay .top b { font-family: var(--head); color: var(--cap); white-space: nowrap; }
+.decay input { width: 100%; height: 44px; accent-color: var(--coral); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.obj { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: center; font-size: var(--s-small); }
+.obj svg { width: 48px; height: 58px; transition: opacity 300ms; }
+.obj b { display: block; }
+.obj span { color: var(--mist); }
+.photo.wide { max-height: 34vh; }
+
+/* 3. цель и задачи */
+.goal { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; background: var(--foam); }
+.goal .ico { width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; }
+.goal .ico svg { width: 36px; height: 36px; }
+.goal h2 { font-size: clamp(20px, 2.2vw, 40px); }
+.tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+.task { position: relative; text-align: left; display: flex; flex-direction: column; gap: 8px; background: var(--sea-2); color: var(--foam); border-radius: 20px; padding: clamp(16px, 2vw, 26px); transition: background-color 250ms, transform 250ms; }
+.task:hover { transform: translateY(-3px); }
+.task .n { font-size: var(--s-cap); font-weight: 800; color: var(--cap); }
+.task p { color: var(--mist); font-size: var(--s-small); }
+.task .how { font-size: var(--s-small); font-weight: 600; animation: pop 400ms ease both; }
+.task .done { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--mist); color: transparent; font-weight: 800; }
+.task.on { background: var(--foam); color: var(--ink); }
+.task.on .n { color: var(--coral); }
+.task.on p { color: var(--soft); }
+.task.on .done { background: var(--c-draw); box-shadow: none; color: #fff; }
+.tprog { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; font-size: var(--s-small); color: var(--mist); }
+.tprog .tr { height: 8px; border-radius: 4px; background: rgba(238,244,241,.15); overflow: hidden; }
+.tprog .tr span { display: block; height: 100%; width: 0; background: var(--cap); transition: width 500ms; }
+.tprog b { font-family: var(--head); color: var(--foam); }
+
+/* 4. ИИ */
+.chipart { width: 100%; max-height: 52vh; }
+.chipart .trace { fill: none; stroke: #A9C3C4; stroke-width: 3; }
+.chipart .pulse { fill: none; stroke: var(--coral); stroke-width: 4; stroke-dasharray: 18 400; animation: flow 2.8s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+.feats { display: grid; gap: 12px; }
+.feat { text-align: left; display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; gap: 14px; align-items: start; background: #fff; color: var(--ink); border-radius: 20px; padding: 16px 18px; transition: transform 200ms, box-shadow 200ms; }
+.feat:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px rgba(11,42,51,.6); }
+.feat .ico { width: 52px; height: 52px; border-radius: 14px; background: var(--sea); color: var(--cap); display: grid; place-items: center; }
+.feat .ico svg { width: 28px; height: 28px; }
+.feat h3 { font-size: clamp(17px, 1.4vw, 24px); }
+.feat .sh { color: var(--soft); font-size: var(--s-small); }
+.feat .arrow { font-weight: 800; font-size: 22px; color: var(--coral); transition: transform 250ms; }
+.feat[aria-expanded="true"] .arrow { transform: rotate(90deg); }
+.feat .more { grid-column: 2 / -1; font-size: var(--s-small); color: var(--soft); animation: pop 400ms ease both; }
+.feat .more b { color: var(--ink); }
+
+/* 5. материалы */
+.mat { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); align-items: stretch; }
+.picks { display: grid; gap: 10px; align-content: start; }
+.pick { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; padding: 8px; border-radius: 16px; background: var(--sea-2); font-weight: 800; font-size: var(--s-small); transition: background-color 200ms; }
+.pick img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+.pick[aria-pressed="true"] { background: var(--coral); color: #fff; }
+.mat-info { display: grid; gap: 10px; align-content: start; background: var(--sea-2); border-radius: 20px; padding: clamp(16px, 2vw, 24px); }
+.mat-info .tag { font-size: var(--s-cap); font-weight: 800; color: var(--cap); }
+.mat-info p { color: var(--mist); font-size: var(--s-small); }
+.mat-info dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: var(--s-small); }
+.mat-info dt { font-weight: 800; color: var(--cap); }
+.mat-info dd { margin: 0; }
+.mat .photo { min-height: 240px; }
+.chains { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 32px); align-items: center; background: var(--foam); color: var(--ink); border-radius: 22px; padding: clamp(14px, 2vw, 24px); }
+.chains svg { width: 100%; max-height: 30vh; }
+.chains p { color: var(--soft); font-size: var(--s-small); }
+.chains h3 { font-size: clamp(17px, 1.4vw, 24px); }
+.verdict { font-family: var(--head); font-weight: 500; font-size: clamp(16px, 1.3vw, 22px); }
+.verdict em { font-style: normal; color: var(--coral); }
+
+/* 6. методология */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 8px; align-items: center; }
+.step { display: grid; justify-items: center; gap: 10px; padding: clamp(16px, 2vw, 26px) 10px; border-radius: 20px; background: #fff; color: var(--ink); transition: background-color 300ms, color 300ms, transform 300ms; }
+.step svg { width: 48px; height: 48px; color: var(--sea); }
+.step b { font-family: var(--head); font-weight: 500; font-size: clamp(14px, 1.2vw, 20px); text-align: center; }
+.step.on { background: var(--sea); color: var(--foam); transform: translateY(-6px); }
+.step.on svg { color: var(--cap); }
+.chev { text-align: center; font-weight: 800; font-size: 26px; color: var(--coral); }
+.step-text { min-height: 6.5em; display: grid; gap: 6px; align-content: start; }
+.step-text p { color: var(--soft); }
+
+/* 7. эксперимент */
+.exp .wrap { justify-content: flex-start; gap: 12px; padding-top: clamp(20px, 3.5vh, 44px); }
+.exp .pl { gap: 7px; }
+.exp .sl input { height: 28px; }
+.ebar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.arena-wrap { position: relative; }
+.arena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(10px, 1.4vw, 18px); align-items: start; }
+.pl { display: grid; gap: 10px; background: #fff; color: var(--ink); border-radius: 20px; padding: 16px; border-top: 6px solid var(--c-human); transition: box-shadow 300ms; }
+.pl.a { border-top-color: var(--c-ai); }
+.pl.win.h { box-shadow: 0 0 0 5px rgba(200,105,60,.45); }
+.pl.win.a { box-shadow: 0 0 0 5px rgba(47,125,191,.45); }
+.pl .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pl .name { display: inline-flex; gap: 8px; align-items: center; font-family: var(--head); font-weight: 700; font-size: clamp(16px, 1.3vw, 21px); }
+.pl .name i { width: 12px; height: 12px; border-radius: 50%; background: var(--c-human); }
+.pl.a .name i { background: var(--c-ai); }
+.pl .tries { font-size: var(--s-cap); color: var(--soft); }
+.fixed { display: flex; justify-content: space-between; font-size: var(--s-small); color: var(--soft); padding: 6px 10px; border-radius: 10px; background: var(--foam); }
+.sl { display: grid; gap: 2px; }
+.sl .lab { display: flex; justify-content: space-between; font-size: var(--s-small); font-weight: 600; }
+.sl input { width: 100%; height: 34px; accent-color: var(--c-human); }
+.ai-recipe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: var(--s-cap); color: var(--soft); }
+.ai-recipe div { display: grid; padding: 6px 8px; border-radius: 10px; background: var(--foam); }
+.ai-recipe b { font-family: var(--head); color: var(--ink); font-size: var(--s-small); }
+.think { display: flex; gap: 8px; font-size: var(--s-small); color: var(--soft); min-height: 3em; }
+.think::before { content: ""; width: 9px; height: 9px; margin-top: .55em; border-radius: 50%; background: var(--c-ai); flex: none; }
+.think.busy::before { animation: blink 600ms ease-in-out infinite alternate; }
+@keyframes blink { to { opacity: .2; } }
+.lab-row { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; align-items: center; }
+.pot { width: 70px; height: 62px; }
+.sample { width: 100%; height: 62px; }
+.score { display: flex; align-items: baseline; gap: 8px; }
+.score .v { font-family: var(--head); font-weight: 700; font-size: clamp(30px, 2.8vw, 48px); line-height: 1; }
+.score .of { font-size: var(--s-cap); color: var(--soft); }
+.meter { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 2.2em; gap: 8px; align-items: center; font-size: var(--s-cap); color: var(--soft); }
+.meter .tr { height: 8px; border-radius: 4px; background: var(--foam-2); overflow: hidden; }
+.meter .tr span { display: block; height: 100%; width: 0; transition: width 500ms; }
+.meter .num { text-align: right; font-weight: 800; color: var(--ink); }
+.diag { font-size: var(--s-small); font-weight: 600; min-height: 1.6em; }
+.diag.good { color: var(--c-draw); }
+.center { display: grid; gap: 10px; background: var(--sea-2); border-radius: 20px; padding: 14px; }
+.center h3 { font-size: clamp(16px, 1.3vw, 21px); }
+.center h3 span { display: block; font-family: var(--text); font-weight: 600; font-size: var(--s-cap); color: var(--mist); margin-top: 4px; }
+.mapbox canvas { display: block; width: 100%; height: auto; border-radius: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: var(--s-cap); color: var(--mist); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.legend .grad { display: inline-block; width: 60px; height: 8px; border-radius: 4px; margin: 0 6px; vertical-align: middle; background: linear-gradient(90deg, #DCE8E3, #7FC9C4, #0B5A64); }
+.log { display: grid; gap: 2px; max-height: 120px; overflow-y: auto; font-size: var(--s-cap); }
+.log div { display: grid; grid-template-columns: 2.2em 2.6em minmax(0, 1fr) 2.4em; gap: 6px; padding: 3px 6px; border-radius: 6px; background: rgba(238,244,241,.06); }
+.log .q { text-align: right; font-weight: 800; }
+.note { font-size: var(--s-cap); color: var(--mist); }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(6,26,32,.72); border-radius: 22px; padding: 16px; z-index: 3; }
+.win-card { max-width: 460px; display: grid; gap: 12px; background: #fff; color: var(--ink); border-radius: 22px; padding: 24px; animation: pop 400ms ease both; }
+.win-card .big { font-family: var(--head); font-weight: 700; font-size: clamp(26px, 2.6vw, 40px); color: var(--coral); }
+.win-card form { display: flex; flex-wrap: wrap; gap: 8px; }
+.win-card input { flex: 1 1 12em; min-height: 44px; padding: 8px 14px; font-size: 16px; border-radius: 12px; border: 2px solid var(--foam-2); color: var(--ink); }
+.win-card .row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 8. результаты */
+.res { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); align-items: stretch; }
+.res .card { display: grid; gap: 10px; align-content: start; }
+.res .sub { color: var(--soft); font-size: var(--s-small); }
+.hero-num { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.hero-num b { font-family: var(--head); font-size: var(--s-num); line-height: 1; color: var(--coral); }
+.hero-num span { color: var(--soft); font-size: var(--s-small); max-width: 26ch; }
+.chart svg { width: 100%; height: auto; font-family: var(--text); font-size: 13px; fill: var(--soft); }
+.chart .bar-r { fill: var(--sea); }
+.chart .bar-r:hover, .chart .bar-r.hl { fill: var(--coral); }
+.chart .val { fill: var(--ink); font-weight: 800; }
+details summary { cursor: pointer; font-weight: 600; font-size: var(--s-small); color: var(--soft); min-height: 32px; }
+table.data { border-collapse: collapse; font-size: var(--s-small); margin-top: 6px; }
+table.data th, table.data td { padding: 4px 12px; border-bottom: 1px solid var(--foam-2); text-align: right; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+.donut-wrap { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 16px; align-items: center; }
+.donut-wrap svg { width: 100%; height: auto; font-family: var(--text); }
+.lg { display: grid; gap: 8px; font-size: var(--s-small); }
+.lg div { display: flex; justify-content: space-between; gap: 10px; }
+.lg i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+.records h3 { font-size: clamp(16px, 1.2vw, 20px); }
+.records ol { margin: 6px 0 0; padding-left: 22px; font-size: var(--s-small); }
+.records .empty { color: var(--soft); font-size: var(--s-small); }
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; padding: 7px 10px; border-radius: 8px; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; }
+
+/* 9. практическая значимость */
+.prac { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+.pcard { display: grid; gap: 10px; align-content: start; background: var(--sea-2); border-radius: 20px; padding: clamp(16px, 2vw, 26px); }
+.pcard .ico { width: 52px; height: 52px; border-radius: 14px; background: var(--cap); color: var(--sea); display: grid; place-items: center; }
+.pcard .ico svg { width: 28px; height: 28px; }
+.pcard p { color: var(--mist); font-size: var(--s-small); }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: 14px 22px; align-items: end; background: var(--foam); color: var(--ink); border-radius: 22px; padding: clamp(16px, 2vw, 26px); }
+.calc label { display: grid; gap: 6px; font-weight: 600; font-size: var(--s-small); }
+.calc input { min-height: 48px; padding: 8px 14px; font-size: 18px; font-weight: 800; border-radius: 12px; border: 2px solid var(--foam-2); background: #fff; color: var(--ink); width: 100%; }
+.calc .out { display: grid; gap: 4px; }
+.calc .out b { font-family: var(--head); font-size: var(--s-num); line-height: 1; color: var(--coral); white-space: nowrap; }
+.calc .out span { color: var(--soft); font-size: var(--s-small); }
+
+/* 10. выводы */
+.concl-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 32px); align-items: start; }
+.concl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: c; }
+.concl li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; background: #fff; border-radius: 18px; padding: 14px 16px; font-size: var(--s-small); color: var(--soft); }
+.concl li b { color: var(--ink); }
+.concl li::before { counter-increment: c; content: counter(c); width: 40px; height: 40px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; font-family: var(--head); font-weight: 700; }
+.recipe { display: grid; gap: 10px; background: var(--sea); color: var(--foam); }
+.recipe h3 { font-size: clamp(17px, 1.4vw, 24px); }
+.recipe table { border-collapse: collapse; font-size: var(--s-small); }
+.recipe td { padding: 5px 0; border-bottom: 1px solid rgba(238,244,241,.15); }
+.recipe td:last-child { text-align: right; font-weight: 800; white-space: nowrap; padding-left: 12px; }
+.recipe ol { margin: 0; padding-left: 20px; font-size: var(--s-small); color: var(--mist); display: grid; gap: 4px; }
+.thanks { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; justify-content: space-between; padding: clamp(16px, 2vw, 24px); border-radius: 22px; background: var(--coral); color: #fff; }
+.thanks h2 { font-size: clamp(22px, 2.4vw, 38px); }
+.thanks span { font-weight: 800; }
+.sources { font-size: var(--s-cap); color: var(--soft); }
+.sources summary { font-size: var(--s-cap); }
+.sources ol { margin: 6px 0; padding-left: 20px; }
+
+/* навигация */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px max(14px, 3vw) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(6,26,32,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--foam); }
+.nav button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(238,244,241,.1); transition: background-color 200ms; }
+.nav button:hover:not(:disabled) { background: var(--coral); }
+.nav button:disabled { opacity: .3; cursor: default; }
+.nav svg { width: 20px; height: 20px; }
+.progress { flex: 1; height: 4px; border-radius: 2px; background: rgba(238,244,241,.15); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 10%; background: var(--cap); transition: width 500ms; }
+#count { font-weight: 800; font-size: var(--s-small); min-width: 4.2em; text-align: center; white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .arena { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .arena .center { grid-column: 1 / -1; grid-row: 2; }
+  .mat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mat .photo { grid-column: 1 / -1; max-height: 30vh; }
+}
+@media (max-width: 900px) {
+  .grid, .res, .concl-grid, .chains { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .flow .chev { display: none; }
+  .prac, .tasks { grid-template-columns: minmax(0, 1fr); }
+  .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .calc .out { grid-column: 1 / -1; }
+  .chipart { max-height: 30vh; }
+}
+@media (max-width: 600px) {
+  .arena, .mat, .stats, .pair { grid-template-columns: minmax(0, 1fr); }
+  .arena .center { grid-row: auto; }
+  .donut-wrap { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); }
+  .goal { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1. ТИТУЛ -->
+<section class="slide cover" aria-label="Титульный слайд">
+  <div class="bg" role="img" aria-label="Росток пробивается из земли"></div>
+  <div class="wrap">
+    <div class="chips rv" style="--d:0"><span class="chip">Химия</span><span class="chip">Проект</span></div>
+    <h1 class="rv" style="--d:1">Применение искусственного интеллекта в&nbsp;создании <span>биоразлагаемых материалов</span></h1>
+    <p class="sub rv" style="--d:2">Как ИИ помогает химикам быстрее находить пластик, который не вредит природе</p>
+    <div class="authors rv" style="--d:3">
+      <span class="label">Выполнила</span>
+      <p>Ковылина Дарьяна</p>
+    </div>
+  </div>
+  <p class="credit">Фото: Ksheera Piraati, CC BY 4.0</p>
+</section>
+
+<!-- 2. АКТУАЛЬНОСТЬ -->
+<section class="slide light" aria-label="Актуальность">
+  <div class="wrap grid">
+    <div class="col">
+      <span class="label rv" style="--d:0">Актуальность</span>
+      <h2 class="rv" style="--d:1">Обычный пластик живёт сотни лет</h2>
+      <p class="lead rv" style="--d:2">Его делают из нефти. Он почти не разлагается и годами копится в природе. Нужна замена, которая исчезает сама.</p>
+      <div class="stats rv" style="--d:3">
+        <div class="card stat"><span class="n"><span data-count="460">460</span> <small>млн т</small></span><p>пластика произвели в мире за 2019 год</p></div>
+        <div class="card stat"><span class="n"><span data-count="9">9</span><small>%</small></span><p>пластиковых отходов перерабатывается, остальное — на свалках и в природе</p></div>
+      </div>
+      <p class="src rv" style="--d:4">ОЭСР, Global Plastics Outlook, 2022 · NOAA (срок разложения бутылки)</p>
+    </div>
+    <div class="col">
+      <figure class="photo wide rv" style="--d:2">
+        <img src="img/beach-plastic.jpg" alt="Пластиковый мусор на берегу океана">
+        <figcaption>Тенерифе, мусор на пляже · Tupungato, CC BY 3.0</figcaption>
+      </figure>
+      <div class="card decay rv" style="--d:3">
+        <div class="top"><span>Сдвинь — сколько лет прошло?</span><b id="yrOut">0 лет</b></div>
+        <input type="range" id="yrRange" min="0" max="500" value="0" aria-label="Сколько лет прошло">
+        <div class="pair">
+          <div class="obj"><svg id="bottleSvg" viewBox="0 0 44 56" aria-hidden="true"><rect x="16" y="1" width="12" height="7" rx="2" fill="#FF5D4A"/><path d="M17 8h10v5c6 3 9 8 9 14v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V27c0-6 3-11 9-14Z" fill="#9FE0EE" stroke="#BFEAF2" stroke-width="2"/><rect x="8" y="30" width="28" height="10" fill="#FFC83D"/></svg><div><b>Бутылка</b><span id="bottleTxt">целая · разлагается ~450 лет</span></div></div>
+          <div class="obj"><svg id="bioSvg" viewBox="0 0 44 56" aria-hidden="true"><path d="M6 34 C12 18 32 18 38 30 C34 44 14 46 6 34Z" fill="#F2DFA8" stroke="#FFC83D" stroke-width="2"/><path d="M30 18 C32 10 40 8 42 4 C42 14 36 20 30 18Z" fill="#4FC6C9"/></svg><div><b>Биопластик</b><span id="bioTxt">целый · месяцы в компосте</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ЦЕЛЬ И ЗАДАЧИ -->
+<section class="slide dark" aria-label="Цель и задачи">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Цель и задачи</span>
+    <div class="card goal rv" style="--d:1">
+      <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg></span>
+      <div><span class="label">Цель</span><h2>Показать, как искусственный интеллект ускоряет поиск рецепта биоразлагаемого пластика</h2></div>
+    </div>
+    <div class="tasks rv" style="--d:2">
+      <button type="button" class="task" aria-pressed="false">
+        <span class="done" aria-hidden="true">✓</span>
+        <span class="n">Задача 1</span><h3>Изучить</h3><p>что такое биопластик и как ИИ используют в химии материалов</p>
+        <span class="how" hidden>Выполнено в разделах «ИИ в материаловедении» и «Материалы»</span>
+      </button>
+      <button type="button" class="task" aria-pressed="false">
+        <span class="done" aria-hidden="true">✓</span>
+        <span class="n">Задача 2</span><h3>Смоделировать</h3><p>подбор рецепта крахмального пластика: модель качества и «умный» алгоритм</p>
+        <span class="how" hidden>Выполнено в разделе «Методология»</span>
+      </button>
+      <button type="button" class="task" aria-pressed="false">
+        <span class="done" aria-hidden="true">✓</span>
+        <span class="n">Задача 3</span><h3>Сравнить</h3><p>кто быстрее найдёт лучший рецепт: человек или ИИ</p>
+        <span class="how" hidden>Выполнено в разделах «Эксперимент» и «Результаты»</span>
+      </button>
+    </div>
+    <div class="tprog rv" style="--d:3"><span>Нажми на задачу, чтобы отметить</span><span class="tr"><span id="taskBar"></span></span><b id="taskN">0 / 3</b></div>
+  </div>
+</section>
+
+<!-- 4. ИИ В МАТЕРИАЛОВЕДЕНИИ -->
+<section class="slide light" aria-label="ИИ в материаловедении">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">ИИ в материаловедении</span>
+    <h2 class="rv" style="--d:1">ИИ перебирает то, на что у химика ушли бы годы</h2>
+    <div class="grid">
+      <svg class="chipart rv" style="--d:2" viewBox="0 0 400 300" role="img" aria-label="Схема: чип ИИ с потоками данных">
+        <g id="traces"></g>
+        <rect x="140" y="90" width="120" height="120" rx="18" fill="#0B2A33"/>
+        <rect x="152" y="102" width="96" height="96" rx="12" fill="none" stroke="#FFC83D" stroke-width="2"/>
+        <text x="200" y="166" text-anchor="middle" font-family="Unbounded, Arial, sans-serif" font-weight="700" font-size="40" fill="#fff">AI</text>
+      </svg>
+      <div class="feats rv" style="--d:3">
+        <button type="button" class="feat" aria-expanded="false">
+          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M16 4 28 10 16 16 4 10Z"/><path d="M4 16l12 6 12-6M4 22l12 6 12-6"/></svg></span>
+          <span><h3>Анализ данных</h3><p class="sh">ИИ изучает тысячи известных веществ</p></span><span class="arrow" aria-hidden="true">›</span>
+          <span class="more" hidden>Программа <b>GNoME</b> (Google DeepMind) изучила базы известных кристаллов и предсказала <b>2,2 млн</b> новых, из них около <b>380 тыс.</b> устойчивых. <i>Nature, 2023</i></span>
+        </button>
+        <button type="button" class="feat" aria-expanded="false">
+          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="22" r="3.5"/><circle cx="16" cy="8" r="3.5"/><circle cx="25" cy="21" r="3.5"/><path d="M10 19l4-8M18 11l5 7M11.5 22h10"/></svg></span>
+          <span><h3>Поиск связей</h3><p class="sh">находит, как строение влияет на свойства</p></span><span class="arrow" aria-hidden="true">›</span>
+          <span class="more" hidden>Например, как <b>доля глицерина</b> в крахмальной плёнке связана с её гибкостью и прочностью. Человек видит пару таких связей, ИИ — десятки одновременно.</span>
+        </button>
+        <button type="button" class="feat" aria-expanded="false">
+          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 28h24"/><path d="M8 24v-6M14 24v-10M20 24v-8M26 24V8"/></svg></span>
+          <span><h3>Прогноз и опыты</h3><p class="sh">предлагает, какой опыт поставить следующим</p></span><span class="arrow" aria-hidden="true">›</span>
+          <span class="more" hidden>Робот-химик в Ливерпуле с ИИ за <b>8 дней</b> провёл <b>688 опытов</b> и нашёл катализатор в 6 раз активнее исходного. <i>Nature, 2020</i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. БИОРАЗЛАГАЕМЫЕ МАТЕРИАЛЫ -->
+<section class="slide dark" aria-label="Биоразлагаемые материалы">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Биоразлагаемые материалы</span>
+    <h2 class="rv" style="--d:1">Пластик из растений</h2>
+    <div class="mat rv" style="--d:2">
+      <div class="picks" role="group" aria-label="Выбери материал">
+        <button type="button" class="pick" data-m="0" aria-pressed="true"><img src="img/starch-foam.jpg" alt=""><span>Крахмал</span></button>
+        <button type="button" class="pick" data-m="1" aria-pressed="false"><img src="img/corn.jpg" alt=""><span>PLA из кукурузы</span></button>
+        <button type="button" class="pick" data-m="2" aria-pressed="false"><img src="img/cotton.jpg" alt=""><span>Целлюлоза</span></button>
+      </div>
+      <div class="mat-info" aria-live="polite">
+        <span class="tag" id="mTag">Материал 1 из 3</span>
+        <h3 id="mName">Крахмальный пластик</h3>
+        <p id="mText"></p>
+        <dl id="mDl"></dl>
+      </div>
+      <div class="photo"><img id="mImg" src="img/starch-foam.jpg" alt=""><span class="cap" id="mCap"></span></div>
+    </div>
+    <div class="chains rv" style="--d:3">
+      <svg id="chainSvg" viewBox="0 0 520 260" role="img" aria-label="Цепочки крахмала с глицерином и без"></svg>
+      <div class="col">
+        <h3>Почему крахмальный пластик гнётся?</h3>
+        <p>Крахмал — природный полимер: длинные цепочки из остатков глюкозы <b>(C₆H₁₀O₅)ₙ</b>. Глицерин — пластификатор: его молекулы встают между цепочками, и те могут скользить.</p>
+        <div class="seg" role="group" aria-label="Глицерин"><button type="button" id="glyNo" aria-pressed="true">Без глицерина</button><button type="button" id="glyYes" aria-pressed="false">С глицерином</button></div>
+        <p class="verdict" id="chainVerdict">Цепочки слиплись — плёнка <em>хрупкая</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. МЕТОДОЛОГИЯ -->
+<section class="slide light" aria-label="Методология">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Методология</span>
+    <h2 class="rv" style="--d:1">Четыре шага по кругу, пока материал не станет лучшим</h2>
+    <p class="lead rv" style="--d:2">Так работает поиск нового материала с ИИ — и так устроен наш эксперимент.</p>
+    <div class="flow rv" style="--d:3">
+      <button type="button" class="step" data-s="0"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="16" cy="7" rx="10" ry="4"/><path d="M6 7v18c0 2.2 4.5 4 10 4s10-1.8 10-4V7M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"/></svg><b>Данные</b></button>
+      <span class="chev" aria-hidden="true">›</span>
+      <button type="button" class="step" data-s="1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="16" height="16" rx="3"/><path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"/></svg><b>Модель ИИ</b></button>
+      <span class="chev" aria-hidden="true">›</span>
+      <button type="button" class="step" data-s="2"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 4h8M13 4v9L6 26a2 2 0 0 0 1.8 3h16.4a2 2 0 0 0 1.8-3l-7-13V4"/><path d="M9 21h14"/></svg><b>Эксперимент</b></button>
+      <span class="chev" aria-hidden="true">›</span>
+      <button type="button" class="step" data-s="3"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M27 5C14 5 6 12 6 21c0 2 .4 3.6 1.2 5M8 26c3-6 8-11 15-14"/></svg><b>Материал</b></button>
+    </div>
+    <div class="step-text rv" style="--d:4" aria-live="polite"><h3 id="stTitle">Нажми «Запустить цикл» или на любой шаг</h3><p id="stText">Четыре шага повторяются по кругу, пока не найден лучший материал.</p></div>
+    <button class="btn rv" style="--d:4" type="button" id="flowRun">Запустить цикл</button>
+  </div>
+</section>
+
+<!-- 7. ЭКСПЕРИМЕНТ -->
+<section class="slide dark exp" aria-label="Эксперимент">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Эксперимент</span>
+    <h2 class="rv" style="--d:1">Человек против ИИ</h2>
+    <p class="lead rv" style="--d:2">Цель — сварить крахмальный пластик на <b>90+ баллов</b>. Ходим по очереди. Кто найдёт рецепт за меньшее число попыток?</p>
+    <div class="ebar rv" style="--d:2">
+      <div class="seg" role="group" aria-label="Режим"><button type="button" id="modeDuel" aria-pressed="true">Дуэль</button><button type="button" id="modeSolo" aria-pressed="false">ИИ играет сам</button></div>
+      <button class="btn ghost" type="button" id="resetBtn">Новая игра</button>
+    </div>
+    <div class="arena-wrap rv" style="--d:3">
+      <div class="arena">
+        <div class="pl h" id="plH">
+          <div class="top"><span class="name"><i></i>Человек</span><span class="tries">попыток: <b id="hTries">0</b></span></div>
+          <div class="fixed"><span>Крахмал</span><b>10 г</b></div>
+          <div class="sl"><div class="lab"><label for="inW">Вода</label><b id="outW">40 мл</b></div><input type="range" id="inW" min="20" max="150" step="5" value="40"></div>
+          <div class="sl"><div class="lab"><label for="inG">Глицерин</label><b id="outG">1 мл</b></div><input type="range" id="inG" min="0" max="15" step="1" value="1"></div>
+          <div class="sl"><div class="lab"><label for="inV">Уксус</label><b id="outV">10 мл</b></div><input type="range" id="inV" min="0" max="15" step="1" value="10"></div>
+          <button class="btn human" type="button" id="brewBtn">Сварить</button>
+          <div class="lab-row"><svg class="pot" id="hPot" viewBox="0 0 96 84" aria-hidden="true"></svg><svg class="sample" id="hSample" viewBox="0 0 200 84" role="img" aria-label="Образец пластика человека"></svg></div>
+          <div class="score"><span class="v" id="hScore" style="color: var(--c-human)">—</span><span class="of">/ 100 · лучший <b id="hBest">—</b></span></div>
+          <div class="meter"><span>Прочность</span><span class="tr"><span id="hSt" style="background: var(--c-human)"></span></span><span class="num" id="hStN">—</span></div>
+          <div class="meter"><span>Гибкость</span><span class="tr"><span id="hFl" style="background: #E9A27F"></span></span><span class="num" id="hFlN">—</span></div>
+          <p class="diag" id="hDiag">Подвигай ползунки и нажми «Сварить»</p>
+        </div>
+        <div class="center">
+          <h3>Карта рецептов <span>открывается с каждой попыткой</span></h3>
+          <div class="mapbox"><canvas id="map" width="560" height="460" aria-label="Карта рецептов: глицерин по горизонтали, вода по вертикали"></canvas></div>
+          <div class="legend"><span><i style="background: var(--c-human)"></i>человек</span><span><i style="background: var(--c-ai)"></i>ИИ</span><span>плохо<span class="grad"></span>отлично</span></div>
+          <div class="log" id="log" aria-live="polite"></div>
+          <button class="btn ghost" type="button" id="revealBtn">Показать всю карту</button>
+        </div>
+        <div class="pl a" id="plA">
+          <div class="top"><span class="name"><i></i>ИИ</span><span class="tries">попыток: <b id="aTries">0</b></span></div>
+          <div class="fixed"><span>Крахмал</span><b>10 г</b></div>
+          <div class="ai-recipe"><div>Вода<b id="aW">—</b></div><div>Глицерин<b id="aG">—</b></div><div>Уксус<b id="aV">—</b></div></div>
+          <p class="think" id="aThink">Жду твой ход. Я не знаю химии — буду учиться на своих попытках.</p>
+          <div class="lab-row"><svg class="pot" id="aPot" viewBox="0 0 96 84" aria-hidden="true"></svg><svg class="sample" id="aSample" viewBox="0 0 200 84" role="img" aria-label="Образец пластика ИИ"></svg></div>
+          <div class="score"><span class="v" id="aScore" style="color: var(--c-ai)">—</span><span class="of">/ 100 · лучший <b id="aBest">—</b></span></div>
+          <div class="meter"><span>Прочность</span><span class="tr"><span id="aSt" style="background: var(--c-ai)"></span></span><span class="num" id="aStN">—</span></div>
+          <div class="meter"><span>Гибкость</span><span class="tr"><span id="aFl" style="background: #7FB3DC"></span></span><span class="num" id="aFlN">—</span></div>
+          <p class="diag" id="aDiag">&nbsp;</p>
+        </div>
+      </div>
+      <div class="overlay" id="over" hidden>
+        <div class="win-card">
+          <span class="big" id="wTitle">Победа!</span>
+          <p id="wText"></p>
+          <form id="wForm"><input type="text" id="wName" maxlength="24" placeholder="Имя для таблицы рекордов" aria-label="Имя для таблицы рекордов"><button class="btn human" type="submit">Сохранить</button></form>
+          <div class="row"><button class="btn" type="button" id="wAgain">Играть ещё</button><button class="btn ghost" type="button" id="wRes">К результатам</button></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Баллы считает упрощённая модель, похожая на настоящий опыт: учитывает соотношение воды, глицерина и уксуса к крахмалу. Это не измерение настоящего пластика.</p>
+  </div>
+</section>
+
+<!-- 8. РЕЗУЛЬТАТЫ -->
+<section class="slide light" aria-label="Результаты">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Результаты</span>
+    <h2 class="rv" style="--d:1">ИИ без знаний химии находит рецепт за десяток попыток</h2>
+    <div class="res rv" style="--d:2">
+      <div class="card">
+        <h3>Сколько попыток нужно ИИ</h3>
+        <p class="sub">Компьютер сыграл за ИИ <span id="simN">1000</span> партий прямо сейчас, в твоём браузере</p>
+        <div class="hero-num"><b id="simMed">—</b><span>попыток — медиана: в половине партий ИИ справился быстрее</span></div>
+        <div class="chart" id="hist"></div>
+        <details><summary>Показать таблицей</summary><table class="data" id="histTable"></table></details>
+      </div>
+      <div class="card">
+        <h3>Матчи в классе</h3>
+        <p class="sub">Обновляется после каждой дуэли</p>
+        <div class="donut-wrap">
+          <svg id="donut" viewBox="0 0 120 120" role="img" aria-label="Доля побед"></svg>
+          <div class="lg">
+            <div><span><i style="background: var(--c-human)"></i>Человек</span><b id="lgH">0</b></div>
+            <div><span><i style="background: var(--c-ai)"></i>ИИ</span><b id="lgA">0</b></div>
+            <div><span><i style="background: var(--c-draw)"></i>Ничья</span><b id="lgD">0</b></div>
+          </div>
+        </div>
+        <div class="records"><h3>Рекорды людей</h3><ol id="recH"></ol><p class="empty" id="recHEmpty">Пока никого — сыграй в эксперименте!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ПРАКТИЧЕСКАЯ ЗНАЧИМОСТЬ -->
+<section class="slide dark" aria-label="Практическая значимость">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Практическая значимость</span>
+    <h2 class="rv" style="--d:1">Зачем это нужно</h2>
+    <div class="prac rv" style="--d:2">
+      <div class="pcard"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M27 5C14 5 6 12 6 21c0 2 .4 3.6 1.2 5M8 26c3-6 8-11 15-14"/></svg></span><h3>Экология</h3><p>Упаковка и посуда из биопластика разлагаются в компосте за месяцы, а не за сотни лет.</p></div>
+      <div class="pcard"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3 7 18h8l-2 11 12-16h-8z"/></svg></span><h3>Быстрые открытия</h3><p>ИИ сокращает число опытов: химики сразу проверяют самые перспективные рецепты.</p></div>
+      <div class="pcard"><span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="16" cy="8" rx="9" ry="3.5"/><path d="M7 8v6c0 2 4 3.5 9 3.5s9-1.5 9-3.5V8M7 14v6c0 2 4 3.5 9 3.5s9-1.5 9-3.5v-6M7 20v4c0 2 4 3.5 9 3.5s9-1.5 9-3.5v-4"/></svg></span><h3>Экономия</h3><p>Меньше потраченных реактивов и времени лаборатории. Сырьё — кукуруза, картофель, отходы растений.</p></div>
+    </div>
+    <div class="calc rv" style="--d:3">
+      <label for="cPeople">Сколько человек<input type="number" id="cPeople" min="1" max="100000" value="25" inputmode="numeric"></label>
+      <label for="cDays">Сколько дней<input type="number" id="cDays" min="1" max="3650" value="180" inputmode="numeric"></label>
+      <div class="out"><b id="cOut">4 500</b><span>пластиковых стаканчиков не попадут на свалку, если каждый заменит один в день на биоразлагаемый</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. ВЫВОДЫ -->
+<section class="slide light" aria-label="Выводы">
+  <div class="wrap">
+    <span class="label rv" style="--d:0">Выводы</span>
+    <h2 class="rv" style="--d:1">Химик понимает, ИИ перебирает — вместе быстрее</h2>
+    <div class="concl-grid">
+      <ol class="concl rv" style="--d:2">
+        <li><span>Биоразлагаемые материалы — <b>замена обычному пластику</b>, которая не копится в природе.</span></li>
+        <li><span>ИИ не знает химии, но <b>быстро учится</b> на каждой попытке и сужает поиск.</span></li>
+        <li><span>В нашем эксперименте ИИ находит хороший рецепт в среднем за <b id="cMed">~12</b> попыток — без единой подсказки.</span></li>
+        <li><span>Лучший результат — когда работают <b>вместе</b>: химик понимает, ИИ перебирает.</span></li>
+      </ol>
+      <div class="col rv" style="--d:3">
+        <div class="card recipe">
+          <h3>Попробуй дома: крахмальный пластик</h3>
+          <table>
+            <tr><td>Крахмал</td><td>1 ст. л. (~10 г)</td></tr>
+            <tr><td>Вода</td><td>4 ст. л. (60 мл)</td></tr>
+            <tr><td>Глицерин (аптека)</td><td>1 ч. л. (5 мл)</td></tr>
+            <tr><td>Уксус 9%</td><td>1 ч. л. (5 мл)</td></tr>
+          </table>
+          <ol><li>Смешай, грей на слабом огне и мешай до густого прозрачного геля.</li><li>Вылей тонким слоем на пергамент, суши 1–2 дня. Аккуратно: смесь горячая.</li></ol>
+        </div>
+        <div class="thanks"><h2>Спасибо за внимание!</h2><span>Ковылина Дарьяна</span></div>
+      </div>
+    </div>
+    <details class="sources rv" style="--d:4">
+      <summary>Источники и фото</summary>
+      <ol>
+        <li>OECD. Global Plastics Outlook, 2022.</li>
+        <li>NOAA Marine Debris Program — сроки разложения мусора.</li>
+        <li>Merchant A. et al. Scaling deep learning for materials discovery. Nature, 2023.</li>
+        <li>Burger B. et al. A mobile robotic chemist. Nature, 2020.</li>
+      </ol>
+      <p>Фото: Wikimedia Commons — Ksheera Piraati (CC BY 4.0), Tupungato (CC BY 3.0), Christian Gahle / nova-Institut (CC BY-SA 3.0), Willis Lam (CC BY-SA 2.0), Alabama Extension (CC0).</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Листать слайды">
+  <button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="progress"><i id="fill"></i></div>
+  <span id="count">1 / 10</span>
+  <button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function $(id) { return document.getElementById(id); }
+  function plural(n, a, b, c) { var m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return a; if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return b; return c; }
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+  /* --- счётчики: запускаются при открытии слайда --- */
+  function countUp(scope) {
+    if (reduce) return;
+    scope.querySelectorAll('[data-count]').forEach(function (el) {
+      var to = +el.dataset.count, t0 = null;
+      function s(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1400); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(s); }
+      requestAnimationFrame(s);
+    });
+  }
+
+  /* --- 2. шкала лет --- */
+  (function () {
+    var r = $('yrRange');
+    function upd() {
+      var y = +r.value, b = Math.max(0, 1 - y / 450);
+      $('yrOut').textContent = y + ' ' + plural(y, 'год', 'года', 'лет');
+      $('bottleSvg').style.opacity = (.2 + .8 * b).toFixed(2);
+      $('bottleTxt').textContent = y === 0 ? 'целая · разлагается ~450 лет' : (y < 450 ? 'всё ещё лежит · осталось ~' + (450 - y) + ' ' + plural(450 - y, 'год', 'года', 'лет') : 'наконец разложилась');
+      $('bioSvg').style.opacity = y >= 1 ? '.12' : '1';
+      $('bioTxt').textContent = y >= 1 ? 'разложился ещё в первый год' : 'целый · месяцы в компосте';
+    }
+    r.addEventListener('input', upd); upd();
+  })();
+
+  /* --- 3. задачи --- */
+  (function () {
+    var tasks = Array.prototype.slice.call(document.querySelectorAll('.task'));
+    function upd() { var n = tasks.filter(function (t) { return t.classList.contains('on'); }).length; $('taskN').textContent = n + ' / 3'; $('taskBar').style.width = (n / 3 * 100) + '%'; }
+    tasks.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var on = t.classList.toggle('on'); t.setAttribute('aria-pressed', String(on)); t.querySelector('.how').hidden = !on; upd();
+      });
+    });
+  })();
+
+  /* --- 4. чип ИИ: дорожки и импульсы --- */
+  (function () {
+    var g = $('traces'), paths = [
+      'M140 110 H90 V60 H40', 'M140 150 H30', 'M140 190 H90 V240 H40', 'M260 110 H310 V60 H360', 'M260 150 H370', 'M260 190 H310 V240 H360',
+      'M180 90 V30', 'M220 90 V50 H260 V20', 'M180 210 V270', 'M220 210 V250 H260 V280'
+    ];
+    paths.forEach(function (d, i) {
+      var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'trace'); g.appendChild(p);
+      var q = document.createElementNS(SVGNS, 'path'); q.setAttribute('d', d); q.setAttribute('class', 'pulse'); q.style.animationDelay = (i * .27) + 's'; g.appendChild(q);
+      var x = 0, y = 0, tokens = d.match(/[MHV]\s*-?\d+(\s+-?\d+)?/g);
+      tokens.forEach(function (t) { var k = t[0], n = t.slice(1).trim().split(/\s+/).map(Number); if (k === 'M') { x = n[0]; y = n[1]; } else if (k === 'H') x = n[0]; else y = n[0]; });
+      var c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 7); c.setAttribute('fill', '#FFC83D'); c.setAttribute('stroke', '#0B2A33'); c.setAttribute('stroke-width', '2.4');
+      g.appendChild(c);
+    });
+    document.querySelectorAll('.feat').forEach(function (f) {
+      f.addEventListener('click', function () { var on = f.getAttribute('aria-expanded') !== 'true'; f.setAttribute('aria-expanded', String(on)); f.querySelector('.more').hidden = !on; });
+    });
+  })();
+
+  /* --- 5. материалы --- */
+  (function () {
+    var M = [
+      { name: 'Крахмальный пластик', img: 'img/starch-foam.jpg', cap: 'Упаковочный наполнитель из крахмала · Christian Gahle, nova-Institut, CC BY-SA 3.0',
+        text: 'Самый простой биопластик: крахмал, вода и глицерин. Из него делают наполнитель для коробок, одноразовую посуду и пакеты.',
+        dl: [['Сырьё', 'картофель, кукуруза, рис'], ['Полимер', 'крахмал — цепочки глюкозы'], ['Разлагается', 'в компосте за месяцы'], ['Минус', 'боится воды, размокает']] },
+      { name: 'PLA — полимолочная кислота', img: 'img/corn.jpg', cap: 'Кукуруза — сырьё для PLA · Willis Lam, CC BY-SA 2.0',
+        text: 'Сахар из кукурузы или сахарного тростника бактерии превращают в молочную кислоту, а из неё получают прочный прозрачный пластик.',
+        dl: [['Сырьё', 'кукуруза, сахарный тростник'], ['Где встречается', 'стаканчики, упаковка, нить для 3D-печати'], ['Разлагается', 'в промышленном компосте'], ['Минус', 'в обычной земле разлагается медленно']] },
+      { name: 'Целлюлоза', img: 'img/cotton.jpg', cap: 'Хлопок — почти чистая целлюлоза · Alabama Extension, CC0',
+        text: 'Самый распространённый природный полимер на Земле. Из неё делают бумагу, целлофан и прозрачные плёнки.',
+        dl: [['Сырьё', 'древесина, хлопок, солома'], ['Полимер', 'целлюлоза — тоже цепочки глюкозы'], ['Где встречается', 'целлофан, бумажная упаковка'], ['Плюс', 'сырья очень много']] }
+    ];
+    var picks = Array.prototype.slice.call(document.querySelectorAll('.pick'));
+    function show(i) {
+      var m = M[i];
+      picks.forEach(function (p, k) { p.setAttribute('aria-pressed', String(k === i)); });
+      $('mTag').textContent = 'Материал ' + (i + 1) + ' из 3'; $('mName').textContent = m.name; $('mText').textContent = m.text;
+      var dl = $('mDl'); dl.innerHTML = '';
+      m.dl.forEach(function (r) { var dt = document.createElement('dt'); dt.textContent = r[0]; var dd = document.createElement('dd'); dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+      var img = $('mImg'); img.style.opacity = '0';
+      setTimeout(function () { img.src = m.img; img.alt = m.name; img.style.opacity = '1'; }, reduce ? 0 : 200);
+      $('mCap').textContent = m.cap;
+    }
+    picks.forEach(function (p) { p.addEventListener('click', function () { show(+p.dataset.m); }); });
+    show(0);
+  })();
+
+  /* --- 5б. цепочки крахмала --- */
+  (function () {
+    var svg = $('chainSvg'), ROWS = 4, BEADS = 9, rows = [], glys = [], k = 0, target = 0, running = false;
+    for (var r = 0; r < ROWS; r++) {
+      var path = document.createElementNS(SVGNS, 'polyline'); path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#A9C3C4'); path.setAttribute('stroke-width', '4'); svg.appendChild(path);
+      var row = { path: path, b: [] };
+      for (var i = 0; i < BEADS; i++) { var h = document.createElementNS(SVGNS, 'polygon'); h.setAttribute('fill', '#0B2A33'); h.setAttribute('stroke', '#EEF4F1'); h.setAttribute('stroke-width', '2.5'); svg.appendChild(h); row.b.push(h); }
+      rows.push(row);
+    }
+    for (var g = 0; g < 15; g++) { var c = document.createElementNS(SVGNS, 'circle'); c.setAttribute('r', '8'); c.setAttribute('fill', '#FFC83D'); c.setAttribute('stroke', '#C98A12'); c.setAttribute('stroke-width', '2'); c.style.opacity = '0'; svg.appendChild(c); glys.push(c); }
+    function hex(cx, cy, s) { var p = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i + Math.PI / 6; p.push((cx + Math.cos(a) * s).toFixed(1) + ',' + (cy + Math.sin(a) * s).toFixed(1)); } return p.join(' '); }
+    function render(t) {
+      var gap = 40 + 22 * k, top = 130 - gap * (ROWS - 1) / 2;
+      rows.forEach(function (row, ri) {
+        var pts = [];
+        row.b.forEach(function (h, i) { var x = 40 + i * 55, y = top + ri * gap + Math.sin(i * .9 + ri) * 5 + (reduce ? 0 : Math.sin(t / 500 + i + ri) * 3 * k); h.setAttribute('points', hex(x, y, 14)); pts.push(x + ',' + y.toFixed(1)); });
+        row.path.setAttribute('points', pts.join(' '));
+      });
+      glys.forEach(function (c, i) { var ri = i % (ROWS - 1), col = Math.floor(i / (ROWS - 1)); c.setAttribute('cx', 66 + col * 100 + (ri % 2) * 50); c.setAttribute('cy', (top + ri * gap + gap / 2).toFixed(1)); c.style.opacity = k.toFixed(2); });
+    }
+    function loop(t) { k += (target - k) * (reduce ? 1 : .08); render(t); if (Math.abs(target - k) > .003 || (target === 1 && !reduce)) requestAnimationFrame(loop); else { k = target; render(t); running = false; } }
+    function set(on) {
+      target = on ? 1 : 0;
+      $('glyNo').setAttribute('aria-pressed', String(!on)); $('glyYes').setAttribute('aria-pressed', String(on));
+      $('chainVerdict').innerHTML = on ? 'Цепочки раздвинулись — плёнка <em>гибкая</em>' : 'Цепочки слиплись — плёнка <em>хрупкая</em>';
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }
+    $('glyNo').addEventListener('click', function () { set(false); });
+    $('glyYes').addEventListener('click', function () { set(true); });
+    render(0);
+  })();
+
+  /* --- 6. методология --- */
+  (function () {
+    var T = [
+      ['1. Данные', 'Собираем результаты прошлых опытов: сколько воды, глицерина и уксуса и какой получился пластик.'],
+      ['2. Модель ИИ', 'ИИ ищет закономерности и предлагает следующий рецепт: то исследует новое, то уточняет лучший.'],
+      ['3. Эксперимент', 'Варим предложенный рецепт и измеряем прочность и гибкость. В нашей игре это делает модель.'],
+      ['4. Материал', 'Результат попадает обратно в данные. Цикл повторяется, пока пластик не наберёт 90+ баллов.']
+    ];
+    var steps = Array.prototype.slice.call(document.querySelectorAll('.step')), timer = null, cur = -1;
+    function show(i) { cur = i; steps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); $('stTitle').textContent = T[i][0]; $('stText').textContent = T[i][1]; }
+    steps.forEach(function (s) { s.addEventListener('click', function () { stop(); show(+s.dataset.s); }); });
+    function stop() { clearInterval(timer); timer = null; $('flowRun').textContent = 'Запустить цикл'; }
+    $('flowRun').addEventListener('click', function () {
+      if (timer) { stop(); return; }
+      $('flowRun').textContent = 'Остановить'; show((cur + 1) % 4);
+      timer = setInterval(function () { show((cur + 1) % 4); }, reduce ? 2600 : 2200);
+    });
+  })();
+
+  /* ================= 7. ЭКСПЕРИМЕНТ ================= */
+  var S = 10, R = { w: [20, 150, 5], g: [0, 15, 1], v: [0, 15, 1] }, K = ['w', 'g', 'v'], GOAL = 90;
+  function evalR(r) {
+    var rw = r.w / S, rg = r.g / S, rv = r.v / S;
+    var fw = Math.exp(-Math.pow((rw - 6) / 3.4, 2)), fv = Math.exp(-Math.pow((rv - .5) / .45, 2));
+    var st = 100 * fw * (.8 + .2 * fv) * (rg <= .5 ? 1 : Math.exp(-Math.pow((rg - .5) / .45, 2)));
+    var fl = 100 * (rg >= .5 ? 1 : Math.exp(-Math.pow((rg - .5) / .3, 2))) * Math.sqrt(fw);
+    return { q: Math.sqrt(st * fl), st: st, fl: fl, rw: rw, rg: rg, rv: rv };
+  }
+  function diagnose(e) {
+    if (e.q >= GOAL) return { t: 'Идеально! Прозрачный, гнётся и не рвётся', kind: 'ok' };
+    var d = [
+      { v: (3.6 - e.rw) / 1.6, t: 'Комки: крахмал не разошёлся', kind: 'lumps' },
+      { v: (e.rw - 9.5) / 2.4, t: 'Жидкий: не застыл', kind: 'liquid' },
+      { v: (.32 - e.rg) / .14, t: 'Хрупкий: трескается при сгибе', kind: 'brittle' },
+      { v: (e.rg - .85) / .25, t: 'Липкий, как желе', kind: 'jelly' },
+      { v: (.15 - e.rv) / .15 - .3, t: 'Мутный и чуть слабее', kind: 'cloudy' },
+      { v: (e.rv - 1.1) / .4 - .3, t: 'Слишком мягкий, пахнет уксусом', kind: 'soft' }
+    ].sort(function (a, b) { return b.v - a.v; })[0];
+    if (d.v > 0) return d;
+    if (e.rg < .45) return { t: 'Почти! Но немного жёсткий', kind: 'near' };
+    if (e.rg > .6) return { t: 'Почти! Но слегка мягковат', kind: 'near' };
+    if (e.rw < 5) return { t: 'Почти! Но густоват', kind: 'near' };
+    if (e.rw > 7.5) return { t: 'Почти! Но тонковат', kind: 'near' };
+    return { t: 'Почти идеально, чуть-чуть доработать', kind: 'near' };
+  }
+  function snap(k, x) { var a = R[k][0], b = R[k][1], s = R[k][2]; x = Math.max(a, Math.min(b, x)); return Math.round((x - a) / s) * s + a; }
+  function toU(r) { var u = {}; K.forEach(function (k) { u[k] = (r[k] - R[k][0]) / (R[k][1] - R[k][0]); }); return u; }
+  function fromU(u) { var r = {}; K.forEach(function (k) { r[k] = snap(k, R[k][0] + Math.max(0, Math.min(1, u[k])) * (R[k][1] - R[k][0])); }); return r; }
+  function rndU() { return { w: Math.random(), g: Math.random(), v: Math.random() }; }
+  /* ИИ без знаний химии: 3 случайные разведки, затем поиск по шаблону с инерцией */
+  function makeAI() {
+    var best = null, bq = -1, step = .25, queue = [], n = 0, seen = {};
+    function key(r) { return r.w + '|' + r.g + '|' + r.v; }
+    function cand() { var c = []; K.forEach(function (k) { [1, -1].forEach(function (sg) { var u = { w: best.w, g: best.g, v: best.v }; u[k] = Math.max(0, Math.min(1, u[k] + sg * step)); c.push(u); }); }); return c.sort(function () { return Math.random() - .5; }); }
+    return {
+      next: function () {
+        n++;
+        if (n <= 3) return { r: fromU(rndU()), why: n === 1 ? 'Пробую наугад — я ещё ничего не знаю.' : 'Исследую новую область карты.' };
+        for (var guard = 0; guard < 40; guard++) {
+          if (!queue.length) { if (guard) step = Math.max(.03, step * .5); queue = cand(); }
+          var r = fromU(queue.shift());
+          if (!seen[key(r)]) return { r: r, why: step > .12 ? 'Шагаю от лучшего рецепта: вдруг рядом лучше?' : 'Уточняю лучший рецепт маленькими шагами.' };
+        }
+        return { r: fromU(rndU()), why: 'Застрял — пробую что-то совсем новое.' };
+      },
+      learn: function (r, q) {
+        seen[key(r)] = 1; var u = toU(r);
+        if (q > bq + .01) { var prev = best; bq = q; best = u; if (prev && n > 3) { var m = {}; K.forEach(function (k) { m[k] = Math.max(0, Math.min(1, u[k] + (u[k] - prev[k]))); }); queue = [m].concat(cand()); } else queue = []; }
+        else if (!queue.length) step = Math.max(.03, step * .5);
+      }
+    };
+  }
+
+  function potSVG(el, color, boiling) {
+    var bub = '';
+    if (boiling && !reduce) for (var i = 0; i < 5; i++) bub += '<circle cx="' + (28 + i * 10) + '" cy="40" r="' + (2 + i % 3) + '" fill="#fff"><animate attributeName="cy" values="44;26" dur="' + (.6 + i * .13) + 's" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="' + (.6 + i * .13) + 's" repeatCount="indefinite"/></circle>';
+    el.innerHTML = '<path d="M14 30h68v34a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12Z" fill="#DCE8E3" stroke="#4A6168" stroke-width="2"/><rect x="4" y="34" width="12" height="5" rx="2" fill="#4A6168"/><rect x="80" y="34" width="12" height="5" rx="2" fill="#4A6168"/><path d="M17 38h62v24a10 10 0 0 1-10 10H27a10 10 0 0 1-10-10Z" fill="' + color + '"/>' + bub + (boiling ? '<path d="M30 20c4-6-4-8 0-14M48 22c4-6-4-8 0-14M66 20c4-6-4-8 0-14" stroke="#A9C3C4" stroke-width="2" fill="none"/>' : '');
+  }
+  function sampleSVG(el, kind) {
+    var id = 'gl' + el.id, s = '<defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+    if (!kind) s += '<rect x="10" y="14" width="180" height="56" rx="10" fill="none" stroke="#A9C3C4" stroke-dasharray="6 6"/><text x="100" y="47" text-anchor="middle" fill="#4A6168" font-size="13" font-family="Manrope, sans-serif">образец появится здесь</text>';
+    else if (kind === 'liquid') s += '<ellipse cx="100" cy="56" rx="86" ry="18" fill="#EDE3C9"/><path d="M40 60c0 12 6 16 6 20M150 60c0 8-4 12-4 18" stroke="#EDE3C9" stroke-width="6" stroke-linecap="round"/>';
+    else if (kind === 'lumps') { s += '<rect x="12" y="20" width="176" height="48" rx="12" fill="#F0E6CC"/>'; for (var i = 0; i < 14; i++) s += '<circle cx="' + (24 + (i * 37) % 160) + '" cy="' + (30 + (i * 23) % 32) + '" r="' + (4 + i % 4) + '" fill="#D9C79A"/>'; }
+    else if (kind === 'brittle') s += '<rect x="12" y="18" width="80" height="50" rx="4" fill="#F2E7CA" stroke="#D9C79A" transform="rotate(-4 52 43)"/><rect x="104" y="20" width="84" height="48" rx="4" fill="#F2E7CA" stroke="#D9C79A" transform="rotate(5 146 44)"/><path d="M30 26l14 14-8 10 16 12M130 28l-10 16 12 8-6 12" stroke="#A88E55" stroke-width="2" fill="none"/>';
+    else if (kind === 'jelly') s += '<path d="M14 40c20-26 150-26 172 0 4 16-10 26-24 26-6 10-14 12-18 2-30 6-70 6-96 0-4 12-14 10-18 0-14 0-22-12-16-28Z" fill="#F4E3A1"/><ellipse cx="80" cy="36" rx="30" ry="6" fill="#fff" opacity=".6"/>';
+    else if (kind === 'cloudy' || kind === 'soft') s += '<path d="M14 30 Q100 ' + (kind === 'soft' ? 60 : 16) + ' 186 30 L186 62 Q100 ' + (kind === 'soft' ? 84 : 52) + ' 14 62Z" fill="' + (kind === 'cloudy' ? '#E3DBC6' : '#F1E4B4') + '"/>';
+    else { var b = kind === 'ok' ? 18 : 10, d = 'M14 ' + (36 - b / 2) + ' Q100 ' + (36 + b) + ' 186 ' + (36 - b / 2) + ' L186 ' + (62 - b / 2) + ' Q100 ' + (62 + b) + ' 14 ' + (62 - b / 2) + 'Z'; s += '<path d="' + d + '" fill="#F3E6BC" stroke="#D9C79A"/><path d="' + d + '" fill="url(#' + id + ')"/>' + (kind === 'ok' ? '<text x="100" y="18" text-anchor="middle" fill="#2E8A5F" font-size="14" font-weight="800" font-family="Manrope, sans-serif">★ 90+</text>' : ''); }
+    el.innerHTML = s;
+  }
+  function liquidColor(e) { var t = Math.min(1, e.q / 100); return 'rgb(' + Math.round(236 - 22 * t) + ',' + Math.round(226 - 6 * t) + ',' + Math.round(196 - 40 * t) + ')'; }
+
+  var map = $('map'), mctx = map.getContext('2d'), MW = map.width, MH = map.height, PAD = { l: 52, r: 14, t: 14, b: 42 };
+  var heat = document.createElement('canvas'); heat.width = MW; heat.height = MH;
+  (function () {
+    var hc = heat.getContext('2d'), img = hc.createImageData(MW, MH), c0 = [220, 232, 227], c1 = [127, 201, 196], c2 = [11, 90, 100];
+    for (var y = 0; y < MH; y++) for (var x = 0; x < MW; x++) {
+      var g = (x - PAD.l) / (MW - PAD.l - PAD.r) * 15, w = 150 - (y - PAD.t) / (MH - PAD.t - PAD.b) * 130, q = evalR({ w: w, g: g, v: 5 }).q / 100, i = (y * MW + x) * 4;
+      var c = q < .6 ? c0.map(function (v, j) { return v + (c1[j] - v) * (q / .6); }) : c1.map(function (v, j) { return v + (c2[j] - v) * ((q - .6) / .4); });
+      img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
+    }
+    hc.putImageData(img, 0, 0);
+  })();
+  function mx(g) { return PAD.l + g / 15 * (MW - PAD.l - PAD.r); }
+  function my(w) { return PAD.t + (150 - w) / 130 * (MH - PAD.t - PAD.b); }
+  var revealAll = false;
+  var game = { hist: [], h: { n: 0, best: 0 }, a: { n: 0, best: 0 }, ai: makeAI(), busy: false, over: false, mode: 'duel', soloTimer: null };
+  function drawMap() {
+    mctx.clearRect(0, 0, MW, MH); mctx.fillStyle = '#FFFFFF'; mctx.fillRect(0, 0, MW, MH);
+    mctx.fillStyle = '#EEF4F1'; mctx.fillRect(PAD.l, PAD.t, MW - PAD.l - PAD.r, MH - PAD.t - PAD.b);
+    mctx.save(); mctx.beginPath();
+    if (revealAll) mctx.rect(PAD.l, PAD.t, MW - PAD.l - PAD.r, MH - PAD.t - PAD.b);
+    else game.hist.forEach(function (h) { mctx.moveTo(mx(h.r.g) + 46, my(h.r.w)); mctx.arc(mx(h.r.g), my(h.r.w), 46, 0, 6.283); });
+    mctx.clip(); mctx.drawImage(heat, 0, 0); mctx.restore();
+    mctx.strokeStyle = '#A9C3C4'; mctx.lineWidth = 1; mctx.strokeRect(PAD.l, PAD.t, MW - PAD.l - PAD.r, MH - PAD.t - PAD.b);
+    mctx.fillStyle = '#4A6168'; mctx.font = '14px Manrope, sans-serif'; mctx.textAlign = 'center';
+    [0, 5, 10, 15].forEach(function (g) { mctx.fillText(g, mx(g), MH - PAD.b + 18); });
+    mctx.fillText('Глицерин, мл →', (PAD.l + MW - PAD.r) / 2, MH - 6);
+    mctx.textAlign = 'right'; [20, 60, 100, 150].forEach(function (w) { mctx.fillText(w, PAD.l - 8, my(w) + 4); });
+    mctx.save(); mctx.translate(14, (PAD.t + MH - PAD.b) / 2); mctx.rotate(-Math.PI / 2); mctx.textAlign = 'center'; mctx.fillText('Вода, мл →', 0, 0); mctx.restore();
+    game.hist.forEach(function (h) {
+      mctx.beginPath(); mctx.arc(mx(h.r.g) + (h.who === 'h' ? -4 : 4), my(h.r.w), h.q >= GOAL ? 10 : 7, 0, 6.283);
+      mctx.fillStyle = h.who === 'h' ? '#C8693C' : '#2F7DBF'; mctx.fill(); mctx.lineWidth = 2; mctx.strokeStyle = '#FFFFFF'; mctx.stroke();
+    });
+  }
+  function setPlayer(p, e, d) {
+    $(p + 'Score').textContent = Math.round(e.q);
+    $(p + 'St').style.width = e.st.toFixed(0) + '%'; $(p + 'StN').textContent = Math.round(e.st);
+    $(p + 'Fl').style.width = e.fl.toFixed(0) + '%'; $(p + 'FlN').textContent = Math.round(e.fl);
+    $(p + 'Diag').textContent = d.t; $(p + 'Diag').classList.toggle('good', d.kind === 'ok');
+    sampleSVG($(p + 'Sample'), d.kind);
+  }
+  function addLog(who, r, q) {
+    var row = document.createElement('div');
+    row.innerHTML = '<span style="color:' + (who === 'h' ? '#E9A27F' : '#7FB3DC') + ';font-weight:800">' + (who === 'h' ? 'Ч' : 'ИИ') + '</span><span>#' + game[who].n + '</span><span>' + r.w + ' · ' + r.g + ' · ' + r.v + ' мл</span><span class="q">' + Math.round(q) + '</span>';
+    $('log').insertBefore(row, $('log').firstChild);
+  }
+  function record(who, r) {
+    var e = evalR(r), d = diagnose(e);
+    game[who].n++; game[who].best = Math.max(game[who].best, e.q);
+    $(who + 'Tries').textContent = game[who].n; $(who + 'Best').textContent = Math.round(game[who].best);
+    game.hist.push({ who: who, r: r, q: e.q }); setPlayer(who, e, d); addLog(who, r, e.q); drawMap();
+    return e;
+  }
+  function wait(ms) { return new Promise(function (res) { setTimeout(res, reduce ? 0 : ms); }); }
+  function aiMove() {
+    var mv = game.ai.next();
+    $('aThink').textContent = mv.why; $('aThink').classList.add('busy');
+    $('aW').textContent = mv.r.w; $('aG').textContent = mv.r.g; $('aV').textContent = mv.r.v;
+    potSVG($('aPot'), '#EDE3C9', true);
+    return wait(850).then(function () { var e = record('a', mv.r); game.ai.learn(mv.r, e.q); potSVG($('aPot'), liquidColor(e), false); $('aThink').classList.remove('busy'); return e; });
+  }
+  function humanBrew() {
+    if (game.busy || game.over || game.mode !== 'duel') return;
+    game.busy = true; $('brewBtn').disabled = true;
+    var r = { w: +$('inW').value, g: +$('inG').value, v: +$('inV').value };
+    potSVG($('hPot'), '#EDE3C9', true); $('hDiag').textContent = 'Варится…'; $('hDiag').classList.remove('good');
+    wait(850).then(function () { var e = record('h', r); potSVG($('hPot'), liquidColor(e), false); return aiMove(); })
+      .then(function () { var hw = game.h.best >= GOAL, aw = game.a.best >= GOAL; if (hw || aw) finish(hw, aw); game.busy = false; $('brewBtn').disabled = game.over; });
+  }
+
+  /* --- счёт и рекорды --- */
+  var tally = { h: 0, a: 0, d: 0 }, RKEY = 'bioplastic-records-v1', memRec = [];
+  function loadRec() { try { var v = JSON.parse(localStorage.getItem(RKEY) || '[]'); return Array.isArray(v) ? v : memRec; } catch (e) { return memRec; } }
+  function showRec() {
+    var list = loadRec().slice().sort(function (a, b) { return a.n - b.n; }).slice(0, 5), ol = $('recH'); ol.innerHTML = '';
+    list.forEach(function (x) { var li = document.createElement('li'), b = document.createElement('b'); b.textContent = String(x.name).slice(0, 24); li.appendChild(b); li.appendChild(document.createTextNode(' — ' + x.n + ' ' + plural(x.n, 'попытка', 'попытки', 'попыток'))); ol.appendChild(li); });
+    $('recHEmpty').hidden = list.length > 0;
+  }
+  function finish(hw, aw) {
+    game.over = true; $('plH').classList.toggle('win', hw); $('plA').classList.toggle('win', aw);
+    var n = game.h.n, tw = function (k) { return k + ' ' + plural(k, 'попытку', 'попытки', 'попыток'); };
+    if (hw && aw) { $('wTitle').textContent = 'Ничья!'; $('wText').textContent = 'Человек и ИИ нашли рецепт одновременно — за ' + tw(n) + '.'; tally.d++; }
+    else if (hw) { $('wTitle').textContent = 'Человек победил!'; $('wText').textContent = 'Рецепт найден за ' + tw(n) + ' — помогло знание химии. ИИ пока на ' + Math.round(game.a.best) + ' баллах.'; tally.h++; }
+    else { $('wTitle').textContent = 'Победил ИИ!'; $('wText').textContent = 'ИИ нашёл рецепт за ' + tw(game.a.n) + ', не зная химии, — просто учился на каждой попытке. Лучший результат человека: ' + Math.round(game.h.best) + '.'; tally.a++; }
+    $('wForm').hidden = !hw; $('over').hidden = false; drawDonut();
+  }
+  $('wForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var list = loadRec().slice(); list.push({ name: $('wName').value.trim().slice(0, 24) || 'Без имени', n: game.h.n }); memRec = list;
+    try { localStorage.setItem(RKEY, JSON.stringify(list)); } catch (e) { /* хранилище недоступно — рекорды живут до перезагрузки */ }
+    $('wForm').hidden = true; $('wName').value = ''; showRec();
+  });
+
+  function reset() {
+    clearTimeout(game.soloTimer);
+    game.hist = []; game.h = { n: 0, best: 0 }; game.a = { n: 0, best: 0 }; game.ai = makeAI(); game.busy = false; game.over = false; revealAll = false;
+    ['h', 'a'].forEach(function (p) {
+      $(p + 'Tries').textContent = '0'; $(p + 'Best').textContent = '—'; $(p + 'Score').textContent = '—';
+      $(p + 'St').style.width = '0'; $(p + 'Fl').style.width = '0'; $(p + 'StN').textContent = '—'; $(p + 'FlN').textContent = '—';
+      $(p + 'Diag').textContent = ' '; $(p + 'Diag').classList.remove('good'); sampleSVG($(p + 'Sample'), null); potSVG($(p + 'Pot'), '#EEF4F1', false);
+    });
+    $('hDiag').textContent = game.mode === 'duel' ? 'Подвигай ползунки и нажми «Сварить»' : 'Сейчас играет только ИИ';
+    $('aThink').textContent = game.mode === 'duel' ? 'Жду твой ход. Я не знаю химии — буду учиться на своих попытках.' : 'Начинаю. Посмотрите, как я исследую карту.';
+    $('aW').textContent = '—'; $('aG').textContent = '—'; $('aV').textContent = '—';
+    $('plH').classList.remove('win'); $('plA').classList.remove('win'); $('log').innerHTML = ''; $('over').hidden = true; $('revealBtn').textContent = 'Показать всю карту';
+    $('brewBtn').disabled = game.mode !== 'duel'; ['inW', 'inG', 'inV'].forEach(function (id) { $(id).disabled = game.mode !== 'duel'; });
+    drawMap(); if (game.mode === 'solo') soloStep();
+  }
+  function soloStep() {
+    if (game.mode !== 'solo' || game.over) return;
+    aiMove().then(function () {
+      if (game.mode !== 'solo') return;
+      if (game.a.best >= GOAL) { game.over = true; $('plA').classList.add('win'); $('aThink').textContent = 'Нашёл рецепт на ' + Math.round(game.a.best) + ' баллов за ' + game.a.n + ' ' + plural(game.a.n, 'попытку', 'попытки', 'попыток') + '!'; return; }
+      game.soloTimer = setTimeout(soloStep, 300);
+    });
+  }
+  [['inW', 'outW'], ['inG', 'outG'], ['inV', 'outV']].forEach(function (p) { var i = $(p[0]), o = $(p[1]); function u() { o.textContent = i.value + ' мл'; } i.addEventListener('input', u); u(); });
+  $('brewBtn').addEventListener('click', humanBrew);
+  $('resetBtn').addEventListener('click', reset);
+  $('wAgain').addEventListener('click', reset);
+  $('revealBtn').addEventListener('click', function () { revealAll = !revealAll; $('revealBtn').textContent = revealAll ? 'Скрыть карту' : 'Показать всю карту'; drawMap(); });
+  function mode(m) { game.mode = m; $('modeDuel').setAttribute('aria-pressed', String(m === 'duel')); $('modeSolo').setAttribute('aria-pressed', String(m === 'solo')); reset(); }
+  $('modeDuel').addEventListener('click', function () { mode('duel'); });
+  $('modeSolo').addEventListener('click', function () { mode('solo'); });
+
+  /* ================= 8. РЕЗУЛЬТАТЫ ================= */
+  var tip = $('tip');
+  function showTip(ev, text) { tip.textContent = text; tip.hidden = false; tip.style.left = ev.clientX + 'px'; tip.style.top = ev.clientY + 'px'; }
+  function hideTip() { tip.hidden = true; }
+  (function simulate() {
+    var N = 1000, res = [];
+    for (var t = 0; t < N; t++) { var ai = makeAI(), i = 0; for (; i < 60; i++) { var mv = ai.next(), q = evalR(mv.r).q; ai.learn(mv.r, q); if (q >= GOAL) break; } res.push(i + 1); }
+    res.sort(function (a, b) { return a - b; });
+    var med = res[Math.floor(N / 2)];
+    $('simN').textContent = fmt(N); $('simMed').textContent = med; $('cMed').textContent = '~' + med;
+    var B = [[1, 5], [6, 10], [11, 15], [16, 20], [21, 25], [26, 60]], cnt = B.map(function (b) { return res.filter(function (x) { return x >= b[0] && x <= b[1]; }).length; });
+    var labels = B.map(function (b) { return b[1] === 60 ? '26+' : b[0] + '–' + b[1]; });
+    var W = 520, H = 230, L = 40, Rr = 8, T = 22, Bm = 40, maxV = Math.max.apply(null, cnt), top = Math.ceil(maxV / 100) * 100;
+    var cw = (W - L - Rr) / B.length, bw = cw - 14;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Распределение числа попыток ИИ">';
+    for (var g = 0; g <= 4; g++) { var v = top / 4 * g, y = H - Bm - (H - Bm - T) * v / top; svg += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y + '" y2="' + y + '" stroke="#DCE8E3" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>'; }
+    cnt.forEach(function (c, i) {
+      var h = (H - Bm - T) * c / top, x = L + i * cw + 7, y = H - Bm - h;
+      var d = h > 4 ? 'M' + x + ' ' + (H - Bm) + 'V' + (y + 4) + 'q0 -4 4 -4h' + (bw - 8) + 'q4 0 4 4V' + (H - Bm) + 'Z' : 'M' + x + ' ' + (H - Bm) + 'h' + bw + 'v-' + h + 'h-' + bw + 'Z';
+      svg += '<path class="bar-r" data-i="' + i + '" d="' + d + '"/>';
+      if (c === maxV) svg += '<text class="val" x="' + (x + bw / 2) + '" y="' + (y - 6) + '" text-anchor="middle">' + c + '</text>';
+      svg += '<text x="' + (x + bw / 2) + '" y="' + (H - Bm + 18) + '" text-anchor="middle">' + labels[i] + '</text>';
+      svg += '<rect x="' + (L + i * cw) + '" y="' + T + '" width="' + cw + '" height="' + (H - Bm - T) + '" fill="transparent" data-hit="' + i + '"/>';
+    });
+    svg += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + (H - Bm) + '" y2="' + (H - Bm) + '" stroke="#4A6168" stroke-width="1"/>';
+    svg += '<text x="' + ((L + W - Rr) / 2) + '" y="' + (H - 4) + '" text-anchor="middle">попыток до 90+ баллов</text></svg>';
+    var box = $('hist'); box.innerHTML = svg;
+    box.querySelectorAll('[data-hit]').forEach(function (r) {
+      var i = +r.getAttribute('data-hit'), bar = box.querySelector('[data-i="' + i + '"]');
+      r.addEventListener('mousemove', function (ev) { bar.classList.add('hl'); showTip(ev, labels[i] + ' попыток: ' + cnt[i] + ' партий из ' + N); });
+      r.addEventListener('mouseleave', function () { bar.classList.remove('hl'); hideTip(); });
+    });
+    var tb = '<tr><th>Попыток</th><th>Партий</th></tr>'; cnt.forEach(function (c, i) { tb += '<tr><td>' + labels[i] + '</td><td>' + c + '</td></tr>'; }); $('histTable').innerHTML = tb;
+  })();
+
+  function drawDonut() {
+    var vals = [tally.h, tally.a, tally.d], cols = ['#C8693C', '#2F7DBF', '#2E8A5F'], names = ['Человек', 'ИИ', 'Ничья'], sum = vals[0] + vals[1] + vals[2];
+    $('lgH').textContent = tally.h; $('lgA').textContent = tally.a; $('lgD').textContent = tally.d;
+    var s = '<circle cx="60" cy="60" r="44" fill="none" stroke="#DCE8E3" stroke-width="18"/>';
+    if (sum) {
+      var C = 2 * Math.PI * 44, off = 0, gapL = vals.filter(Boolean).length > 1 ? 2 : 0;
+      vals.forEach(function (v, i) {
+        if (!v) return; var len = C * v / sum;
+        s += '<circle cx="60" cy="60" r="44" fill="none" stroke="' + cols[i] + '" stroke-width="18" stroke-dasharray="' + Math.max(0, len - gapL) + ' ' + (C - Math.max(0, len - gapL)) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 60 60)" data-n="' + i + '"/>';
+        off += len;
+      });
+      s += '<text x="60" y="58" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="700" font-size="22" fill="#0E2329">' + sum + '</text><text x="60" y="74" text-anchor="middle" font-size="10" fill="#4A6168">' + plural(sum, 'матч', 'матча', 'матчей') + '</text>';
+    } else s += '<text x="60" y="64" text-anchor="middle" font-size="10" fill="#4A6168">ещё нет игр</text>';
+    var d = $('donut'); d.innerHTML = s;
+    d.querySelectorAll('[data-n]').forEach(function (c) { var i = +c.getAttribute('data-n'); c.addEventListener('mousemove', function (ev) { showTip(ev, names[i] + ': ' + vals[i] + ' из ' + sum); }); c.addEventListener('mouseleave', hideTip); });
+  }
+
+  /* ================= 9. калькулятор ================= */
+  function calc() {
+    var p = Math.max(0, Math.min(100000, +$('cPeople').value || 0)), d = Math.max(0, Math.min(3650, +$('cDays').value || 0));
+    $('cOut').textContent = fmt(p * d);
+  }
+  $('cPeople').addEventListener('input', calc); $('cDays').addEventListener('input', calc);
+
+  calc(); showRec(); drawDonut(); reset();
+
+  /* ================= листание ================= */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide')), total = slides.length, cur = -1;
+  function go(n, fromHash) {
+    n = Math.max(0, Math.min(total - 1, n));
+    var changed = n !== cur;
+    slides.forEach(function (s, i) {
+      s.classList.toggle('active', i === n);
+      s.classList.toggle('past', i < n);
+      s.setAttribute('aria-hidden', i === n ? 'false' : 'true');
+      s.inert = i !== n;
+    });
+    cur = n;
+    $('count').textContent = (n + 1) + ' / ' + total;
+    $('fill').style.width = ((n + 1) / total * 100) + '%';
+    $('prev').disabled = n === 0;
+    $('next').disabled = n === total - 1;
+    hideTip();
+    if (changed) { slides[n].scrollTop = 0; countUp(slides[n]); }
+    if (!fromHash) { try { history.replaceState(null, '', '#slide-' + (n + 1)); } catch (e) { /* адрес в этом окне не меняется — листание работает и так */ } }
+  }
+  $('wRes').addEventListener('click', function () { $('over').hidden = true; go(7); });
+  $('prev').addEventListener('click', function () { go(cur - 1); });
+  $('next').addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    var onButton = e.target.closest && e.target.closest('button, summary');
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !onButton)) { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(total - 1);
+  });
+  var sx = null, sy = null;
+  document.addEventListener('touchstart', function (e) { if (e.target.closest('input, canvas')) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    sx = sy = null;
+  });
+  function hashSlide() { var m = /^#slide-(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) - 1 : 0; }
+  window.addEventListener('hashchange', function () { go(hashSlide(), true); });
+  go(hashSlide(), true);
+})();
+</script>
+</body>
+</html>
