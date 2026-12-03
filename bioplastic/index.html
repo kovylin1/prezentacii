@@ -113,44 +113,6 @@ a { color: inherit; }
 .obj span { color: var(--mist); }
 .photo.wide { max-height: 34vh; }
 
-/* 3. цель и задачи */
-.goal { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; background: var(--foam); }
-.goal .ico { width: 64px; height: 64px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; }
-.goal .ico svg { width: 36px; height: 36px; }
-.goal h2 { font-size: clamp(20px, 2.2vw, 40px); }
-.tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
-.task { position: relative; text-align: left; display: flex; flex-direction: column; gap: 8px; background: var(--sea-2); color: var(--foam); border-radius: 20px; padding: clamp(16px, 2vw, 26px); transition: background-color 250ms, transform 250ms; }
-.task:hover { transform: translateY(-3px); }
-.task .n { font-size: var(--s-cap); font-weight: 800; color: var(--cap); }
-.task p { color: var(--mist); font-size: var(--s-small); }
-.task .how { font-size: var(--s-small); font-weight: 600; animation: pop 400ms ease both; }
-.task .done { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--mist); color: transparent; font-weight: 800; }
-.task.on { background: var(--foam); color: var(--ink); }
-.task.on .n { color: var(--coral); }
-.task.on p { color: var(--soft); }
-.task.on .done { background: var(--c-draw); box-shadow: none; color: #fff; }
-.tprog { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; font-size: var(--s-small); color: var(--mist); }
-.tprog .tr { height: 8px; border-radius: 4px; background: rgba(238,244,241,.15); overflow: hidden; }
-.tprog .tr span { display: block; height: 100%; width: 0; background: var(--cap); transition: width 500ms; }
-.tprog b { font-family: var(--head); color: var(--foam); }
-
-/* 4. ИИ */
-.chipart { width: 100%; max-height: 52vh; }
-.chipart .trace { fill: none; stroke: #A9C3C4; stroke-width: 3; }
-.chipart .pulse { fill: none; stroke: var(--coral); stroke-width: 4; stroke-dasharray: 18 400; animation: flow 2.8s linear infinite; }
-@keyframes flow { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
-.feats { display: grid; gap: 12px; }
-.feat { text-align: left; display: grid; grid-template-columns: 52px minmax(0, 1fr) 20px; gap: 14px; align-items: start; background: #fff; color: var(--ink); border-radius: 20px; padding: 16px 18px; transition: transform 200ms, box-shadow 200ms; }
-.feat:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px rgba(11,42,51,.6); }
-.feat .ico { width: 52px; height: 52px; border-radius: 14px; background: var(--sea); color: var(--cap); display: grid; place-items: center; }
-.feat .ico svg { width: 28px; height: 28px; }
-.feat h3 { font-size: clamp(17px, 1.4vw, 24px); }
-.feat .sh { color: var(--soft); font-size: var(--s-small); }
-.feat .arrow { font-weight: 800; font-size: 22px; color: var(--coral); transition: transform 250ms; }
-.feat[aria-expanded="true"] .arrow { transform: rotate(90deg); }
-.feat .more { grid-column: 2 / -1; font-size: var(--s-small); color: var(--soft); animation: pop 400ms ease both; }
-.feat .more b { color: var(--ink); }
-
 /* 5. материалы */
 .mat { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); align-items: stretch; }
 .picks { display: grid; gap: 10px; align-content: start; }
@@ -170,17 +132,6 @@ a { color: inherit; }
 .chains h3 { font-size: clamp(17px, 1.4vw, 24px); }
 .verdict { font-family: var(--head); font-weight: 500; font-size: clamp(16px, 1.3vw, 22px); }
 .verdict em { font-style: normal; color: var(--coral); }
-
-/* 6. методология */
-.flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 8px; align-items: center; }
-.step { display: grid; justify-items: center; gap: 10px; padding: clamp(16px, 2vw, 26px) 10px; border-radius: 20px; background: #fff; color: var(--ink); transition: background-color 300ms, color 300ms, transform 300ms; }
-.step svg { width: 48px; height: 48px; color: var(--sea); }
-.step b { font-family: var(--head); font-weight: 500; font-size: clamp(14px, 1.2vw, 20px); text-align: center; }
-.step.on { background: var(--sea); color: var(--foam); transform: translateY(-6px); }
-.step.on svg { color: var(--cap); }
-.chev { text-align: center; font-weight: 800; font-size: 26px; color: var(--coral); }
-.step-text { min-height: 6.5em; display: grid; gap: 6px; align-content: start; }
-.step-text p { color: var(--soft); }
 
 /* 7. эксперимент */
 .exp .wrap { justify-content: flex-start; gap: 12px; padding-top: clamp(20px, 3.5vh, 44px); }
@@ -239,30 +190,52 @@ a { color: inherit; }
 .win-card input { flex: 1 1 12em; min-height: 44px; padding: 8px 14px; font-size: 16px; border-radius: 12px; border: 2px solid var(--foam-2); color: var(--ink); }
 .win-card .row { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* 8. результаты */
-.res { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); align-items: stretch; }
-.res .card { display: grid; gap: 10px; align-content: start; }
-.res .sub { color: var(--soft); font-size: var(--s-small); }
-.hero-num { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.hero-num b { font-family: var(--head); font-size: var(--s-num); line-height: 1; color: var(--coral); }
-.hero-num span { color: var(--soft); font-size: var(--s-small); max-width: 26ch; }
-.chart svg { width: 100%; height: auto; font-family: var(--text); font-size: 13px; fill: var(--soft); }
-.chart .bar-r { fill: var(--sea); }
-.chart .bar-r:hover, .chart .bar-r.hl { fill: var(--coral); }
-.chart .val { fill: var(--ink); font-weight: 800; }
-details summary { cursor: pointer; font-weight: 600; font-size: var(--s-small); color: var(--soft); min-height: 32px; }
-table.data { border-collapse: collapse; font-size: var(--s-small); margin-top: 6px; }
-table.data th, table.data td { padding: 4px 12px; border-bottom: 1px solid var(--foam-2); text-align: right; }
-table.data th:first-child, table.data td:first-child { text-align: left; }
-.donut-wrap { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 16px; align-items: center; }
-.donut-wrap svg { width: 100%; height: auto; font-family: var(--text); }
-.lg { display: grid; gap: 8px; font-size: var(--s-small); }
-.lg div { display: flex; justify-content: space-between; gap: 10px; }
-.lg i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
-.records h3 { font-size: clamp(16px, 1.2vw, 20px); }
-.records ol { margin: 6px 0 0; padding-left: 22px; font-size: var(--s-small); }
-.records .empty { color: var(--soft); font-size: var(--s-small); }
-.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; padding: 7px 10px; border-radius: 8px; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; }
+/* 5. как делают полимеры */
+.poly { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 2.25fr); gap: clamp(12px, 2vw, 24px); align-items: start; }
+.ptabs { display: grid; gap: 8px; }
+.ptab { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; padding: 8px 12px 8px 8px; border-radius: 16px; background: #fff; color: var(--ink); transition: background-color 200ms, transform 200ms; }
+.ptab:hover { transform: translateX(3px); }
+.ptab b { display: block; font-family: var(--head); font-weight: 500; font-size: clamp(14px, 1.05vw, 19px); line-height: 1.2; }
+.ptab small { display: block; font-size: var(--s-cap); color: var(--soft); }
+.ptab[aria-pressed="true"] { background: var(--sea); color: var(--foam); }
+.ptab[aria-pressed="true"] small { color: var(--mist); }
+.ptab.bio { box-shadow: inset 0 0 0 2px var(--c-draw); }
+.rc svg { display: block; width: 46px; height: 46px; }
+.rc-hint { font-size: var(--s-cap); color: var(--soft); padding: 4px 4px 0; }
+.ppanel { display: grid; gap: 10px; align-content: start; }
+.phead { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.phead h3 { font-weight: 700; }
+.ptype { padding: 5px 14px; border-radius: 999px; background: var(--foam); font-size: var(--s-cap); font-weight: 800; color: var(--sea); }
+.ptype.cond { background: var(--sea); color: var(--cap); }
+.peq { font-family: var(--head); font-weight: 500; font-size: clamp(14px, 1.15vw, 20px); white-space: nowrap; overflow-x: auto; padding: 8px 12px; border-radius: 12px; background: var(--foam); }
+.pchain { width: 100%; height: auto; max-height: 15vh; }
+.peq sub { font-size: .65em; line-height: 0; }
+.pchain .bead { transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+.pchain .bond, .pchain .dots { opacity: 0; transition: opacity 400ms; }
+.pchain.joined .bond, .pchain.joined .dots { opacity: 1; }
+.pchain .water { opacity: 0; }
+.pchain.joined .water { animation: steam 1600ms ease-out both; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px); } }
+.pintro { display: grid; gap: 12px; color: var(--soft); }
+.pintro b { color: var(--ink); }
+.pways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pways div { display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--foam); font-size: var(--s-small); }
+.pinfo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(10px, 1.4vw, 18px); align-items: start; animation: pop 400ms ease both; }
+.pblock { display: grid; gap: 8px; align-content: start; font-size: var(--s-small); color: var(--soft); }
+.pblock ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.pblock ol b { color: var(--ink); }
+.pbar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: var(--foam-2); }
+.pbar span { height: 100%; width: 0; transition: width 700ms cubic-bezier(.2,.7,.2,1); }
+.plg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--s-cap); }
+.plg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+.plg b { color: var(--ink); }
+.pfact { display: grid; gap: 8px; align-content: start; padding: clamp(14px, 1.6vw, 20px); border-radius: 18px; background: var(--sea); color: var(--foam); font-size: var(--s-small); }
+.pfact .label { color: var(--cap); }
+.pwarn { color: var(--cap); font-weight: 600; }
+#pReplay { align-self: flex-start; justify-self: start; }
+@media (max-width: 1100px) { .pinfo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pfact { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .poly { grid-template-columns: minmax(0, 1fr); } .ptabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rc-hint { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .pinfo, .pways, .ptabs { grid-template-columns: minmax(0, 1fr); } .ptab { grid-template-columns: 36px minmax(0, 1fr); padding: 6px 12px 6px 6px; } .rc svg { width: 36px; height: 36px; } }
 
 /* 9. практическая значимость */
 .prac { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
@@ -277,22 +250,10 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 .calc .out b { font-family: var(--head); font-size: var(--s-num); line-height: 1; color: var(--coral); white-space: nowrap; }
 .calc .out span { color: var(--soft); font-size: var(--s-small); }
 
-/* 10. выводы */
-.concl-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 32px); align-items: start; }
-.concl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: c; }
-.concl li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; background: #fff; border-radius: 18px; padding: 14px 16px; font-size: var(--s-small); color: var(--soft); }
-.concl li b { color: var(--ink); }
-.concl li::before { counter-increment: c; content: counter(c); width: 40px; height: 40px; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; font-family: var(--head); font-weight: 700; }
-.recipe { display: grid; gap: 10px; background: var(--sea); color: var(--foam); }
-.recipe h3 { font-size: clamp(17px, 1.4vw, 24px); }
-.recipe table { border-collapse: collapse; font-size: var(--s-small); }
-.recipe td { padding: 5px 0; border-bottom: 1px solid rgba(238,244,241,.15); }
-.recipe td:last-child { text-align: right; font-weight: 800; white-space: nowrap; padding-left: 12px; }
-.recipe ol { margin: 0; padding-left: 20px; font-size: var(--s-small); color: var(--mist); display: grid; gap: 4px; }
 .thanks { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; justify-content: space-between; padding: clamp(16px, 2vw, 24px); border-radius: 22px; background: var(--coral); color: #fff; }
 .thanks h2 { font-size: clamp(22px, 2.4vw, 38px); }
 .thanks span { font-weight: 800; }
-.sources { font-size: var(--s-cap); color: var(--soft); }
+.sources { font-size: var(--s-cap); color: var(--mist); }
 .sources summary { font-size: var(--s-cap); }
 .sources ol { margin: 6px 0; padding-left: 20px; }
 
@@ -303,7 +264,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 .nav button:disabled { opacity: .3; cursor: default; }
 .nav svg { width: 20px; height: 20px; }
 .progress { flex: 1; height: 4px; border-radius: 2px; background: rgba(238,244,241,.15); overflow: hidden; }
-.progress i { display: block; height: 100%; width: 10%; background: var(--cap); transition: width 500ms; }
+.progress i { display: block; height: 100%; width: 16.7%; background: var(--cap); transition: width 500ms; }
 #count { font-weight: 800; font-size: var(--s-small); min-width: 4.2em; text-align: center; white-space: nowrap; }
 
 @media (max-width: 1100px) {
@@ -313,19 +274,14 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
   .mat .photo { grid-column: 1 / -1; max-height: 30vh; }
 }
 @media (max-width: 900px) {
-  .grid, .res, .concl-grid, .chains { grid-template-columns: minmax(0, 1fr); }
-  .flow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .flow .chev { display: none; }
-  .prac, .tasks { grid-template-columns: minmax(0, 1fr); }
+  .grid, .chains { grid-template-columns: minmax(0, 1fr); }
+  .prac { grid-template-columns: minmax(0, 1fr); }
   .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .calc .out { grid-column: 1 / -1; }
-  .chipart { max-height: 30vh; }
 }
 @media (max-width: 600px) {
   .arena, .mat, .stats, .pair { grid-template-columns: minmax(0, 1fr); }
   .arena .center { grid-row: auto; }
-  .donut-wrap { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); }
-  .goal { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -343,8 +299,9 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
     <h1 class="rv" style="--d:1">Применение искусственного интеллекта в&nbsp;создании <span>биоразлагаемых материалов</span></h1>
     <p class="sub rv" style="--d:2">Как ИИ помогает химикам быстрее находить пластик, который не вредит природе</p>
     <div class="authors rv" style="--d:3">
-      <span class="label">Выполнила</span>
+      <span class="label">Выполнили</span>
       <p>Ковылина Дарьяна</p>
+      <p>Голубкова Дарья</p>
     </div>
   </div>
   <p class="credit">Фото: Ksheera Piraati, CC BY 4.0</p>
@@ -380,68 +337,6 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
   </div>
 </section>
 
-<!-- 3. ЦЕЛЬ И ЗАДАЧИ -->
-<section class="slide dark" aria-label="Цель и задачи">
-  <div class="wrap">
-    <span class="label rv" style="--d:0">Цель и задачи</span>
-    <div class="card goal rv" style="--d:1">
-      <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg></span>
-      <div><span class="label">Цель</span><h2>Показать, как искусственный интеллект ускоряет поиск рецепта биоразлагаемого пластика</h2></div>
-    </div>
-    <div class="tasks rv" style="--d:2">
-      <button type="button" class="task" aria-pressed="false">
-        <span class="done" aria-hidden="true">✓</span>
-        <span class="n">Задача 1</span><h3>Изучить</h3><p>что такое биопластик и как ИИ используют в химии материалов</p>
-        <span class="how" hidden>Выполнено в разделах «ИИ в материаловедении» и «Материалы»</span>
-      </button>
-      <button type="button" class="task" aria-pressed="false">
-        <span class="done" aria-hidden="true">✓</span>
-        <span class="n">Задача 2</span><h3>Смоделировать</h3><p>подбор рецепта крахмального пластика: модель качества и «умный» алгоритм</p>
-        <span class="how" hidden>Выполнено в разделе «Методология»</span>
-      </button>
-      <button type="button" class="task" aria-pressed="false">
-        <span class="done" aria-hidden="true">✓</span>
-        <span class="n">Задача 3</span><h3>Сравнить</h3><p>кто быстрее найдёт лучший рецепт: человек или ИИ</p>
-        <span class="how" hidden>Выполнено в разделах «Эксперимент» и «Результаты»</span>
-      </button>
-    </div>
-    <div class="tprog rv" style="--d:3"><span>Нажми на задачу, чтобы отметить</span><span class="tr"><span id="taskBar"></span></span><b id="taskN">0 / 3</b></div>
-  </div>
-</section>
-
-<!-- 4. ИИ В МАТЕРИАЛОВЕДЕНИИ -->
-<section class="slide light" aria-label="ИИ в материаловедении">
-  <div class="wrap">
-    <span class="label rv" style="--d:0">ИИ в материаловедении</span>
-    <h2 class="rv" style="--d:1">ИИ перебирает то, на что у химика ушли бы годы</h2>
-    <div class="grid">
-      <svg class="chipart rv" style="--d:2" viewBox="0 0 400 300" role="img" aria-label="Схема: чип ИИ с потоками данных">
-        <g id="traces"></g>
-        <rect x="140" y="90" width="120" height="120" rx="18" fill="#0B2A33"/>
-        <rect x="152" y="102" width="96" height="96" rx="12" fill="none" stroke="#FFC83D" stroke-width="2"/>
-        <text x="200" y="166" text-anchor="middle" font-family="Unbounded, Arial, sans-serif" font-weight="700" font-size="40" fill="#fff">AI</text>
-      </svg>
-      <div class="feats rv" style="--d:3">
-        <button type="button" class="feat" aria-expanded="false">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M16 4 28 10 16 16 4 10Z"/><path d="M4 16l12 6 12-6M4 22l12 6 12-6"/></svg></span>
-          <span><h3>Анализ данных</h3><p class="sh">ИИ изучает тысячи известных веществ</p></span><span class="arrow" aria-hidden="true">›</span>
-          <span class="more" hidden>Программа <b>GNoME</b> (Google DeepMind) изучила базы известных кристаллов и предсказала <b>2,2 млн</b> новых, из них около <b>380 тыс.</b> устойчивых. <i>Nature, 2023</i></span>
-        </button>
-        <button type="button" class="feat" aria-expanded="false">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="22" r="3.5"/><circle cx="16" cy="8" r="3.5"/><circle cx="25" cy="21" r="3.5"/><path d="M10 19l4-8M18 11l5 7M11.5 22h10"/></svg></span>
-          <span><h3>Поиск связей</h3><p class="sh">находит, как строение влияет на свойства</p></span><span class="arrow" aria-hidden="true">›</span>
-          <span class="more" hidden>Например, как <b>доля глицерина</b> в крахмальной плёнке связана с её гибкостью и прочностью. Человек видит пару таких связей, ИИ — десятки одновременно.</span>
-        </button>
-        <button type="button" class="feat" aria-expanded="false">
-          <span class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 28h24"/><path d="M8 24v-6M14 24v-10M20 24v-8M26 24V8"/></svg></span>
-          <span><h3>Прогноз и опыты</h3><p class="sh">предлагает, какой опыт поставить следующим</p></span><span class="arrow" aria-hidden="true">›</span>
-          <span class="more" hidden>Робот-химик в Ливерпуле с ИИ за <b>8 дней</b> провёл <b>688 опытов</b> и нашёл катализатор в 6 раз активнее исходного. <i>Nature, 2020</i></span>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 5. БИОРАЗЛАГАЕМЫЕ МАТЕРИАЛЫ -->
 <section class="slide dark" aria-label="Биоразлагаемые материалы">
   <div class="wrap">
@@ -470,26 +365,6 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
         <p class="verdict" id="chainVerdict">Цепочки слиплись — плёнка <em>хрупкая</em></p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- 6. МЕТОДОЛОГИЯ -->
-<section class="slide light" aria-label="Методология">
-  <div class="wrap">
-    <span class="label rv" style="--d:0">Методология</span>
-    <h2 class="rv" style="--d:1">Четыре шага по кругу, пока материал не станет лучшим</h2>
-    <p class="lead rv" style="--d:2">Так работает поиск нового материала с ИИ — и так устроен наш эксперимент.</p>
-    <div class="flow rv" style="--d:3">
-      <button type="button" class="step" data-s="0"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="16" cy="7" rx="10" ry="4"/><path d="M6 7v18c0 2.2 4.5 4 10 4s10-1.8 10-4V7M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"/></svg><b>Данные</b></button>
-      <span class="chev" aria-hidden="true">›</span>
-      <button type="button" class="step" data-s="1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="16" height="16" rx="3"/><path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"/></svg><b>Модель ИИ</b></button>
-      <span class="chev" aria-hidden="true">›</span>
-      <button type="button" class="step" data-s="2"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 4h8M13 4v9L6 26a2 2 0 0 0 1.8 3h16.4a2 2 0 0 0 1.8-3l-7-13V4"/><path d="M9 21h14"/></svg><b>Эксперимент</b></button>
-      <span class="chev" aria-hidden="true">›</span>
-      <button type="button" class="step" data-s="3"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M27 5C14 5 6 12 6 21c0 2 .4 3.6 1.2 5M8 26c3-6 8-11 15-14"/></svg><b>Материал</b></button>
-    </div>
-    <div class="step-text rv" style="--d:4" aria-live="polite"><h3 id="stTitle">Нажми «Запустить цикл» или на любой шаг</h3><p id="stText">Четыре шага повторяются по кругу, пока не найден лучший материал.</p></div>
-    <button class="btn rv" style="--d:4" type="button" id="flowRun">Запустить цикл</button>
   </div>
 </section>
 
@@ -541,8 +416,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
         <div class="win-card">
           <span class="big" id="wTitle">Победа!</span>
           <p id="wText"></p>
-          <form id="wForm"><input type="text" id="wName" maxlength="24" placeholder="Имя для таблицы рекордов" aria-label="Имя для таблицы рекордов"><button class="btn human" type="submit">Сохранить</button></form>
-          <div class="row"><button class="btn" type="button" id="wAgain">Играть ещё</button><button class="btn ghost" type="button" id="wRes">К результатам</button></div>
+          <div class="row"><button class="btn" type="button" id="wAgain">Играть ещё</button><button class="btn ghost" type="button" id="wRes">Дальше: как делают пластик</button></div>
         </div>
       </div>
     </div>
@@ -550,31 +424,41 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
   </div>
 </section>
 
-<!-- 8. РЕЗУЛЬТАТЫ -->
-<section class="slide light" aria-label="Результаты">
+<!-- 5. КАК ДЕЛАЮТ ПОЛИМЕРЫ -->
+<section class="slide light" aria-label="Как делают полимеры">
   <div class="wrap">
-    <span class="label rv" style="--d:0">Результаты</span>
-    <h2 class="rv" style="--d:1">ИИ без знаний химии находит рецепт за десяток попыток</h2>
-    <div class="res rv" style="--d:2">
-      <div class="card">
-        <h3>Сколько попыток нужно ИИ</h3>
-        <p class="sub">Компьютер сыграл за ИИ <span id="simN">1000</span> партий прямо сейчас, в твоём браузере</p>
-        <div class="hero-num"><b id="simMed">—</b><span>попыток — медиана: в половине партий ИИ справился быстрее</span></div>
-        <div class="chart" id="hist"></div>
-        <details><summary>Показать таблицей</summary><table class="data" id="histTable"></table></details>
+    <span class="label rv" style="--d:0">Как делают пластик</span>
+    <h2 class="rv" style="--d:1">Из маленьких молекул — длинные цепочки</h2>
+    <div class="poly rv" style="--d:2">
+      <div class="ptabs" role="group" aria-label="Выбери пластик">
+        <button type="button" class="ptab" data-p="0" aria-pressed="false"><span class="rc" data-c="2"></span><span><b>Полиэтилен</b><small>ПЭ · пакеты</small></span></button>
+        <button type="button" class="ptab" data-p="1" aria-pressed="false"><span class="rc" data-c="3"></span><span><b>ПВХ</b><small>трубы, окна</small></span></button>
+        <button type="button" class="ptab" data-p="2" aria-pressed="false"><span class="rc" data-c="5"></span><span><b>Полипропилен</b><small>ПП · контейнеры</small></span></button>
+        <button type="button" class="ptab" data-p="3" aria-pressed="false"><span class="rc" data-c="1"></span><span><b>ПЭТ</b><small>бутылки</small></span></button>
+        <button type="button" class="ptab" data-p="4" aria-pressed="false"><span class="rc" data-c="6"></span><span><b>Полистирол</b><small>ПС · пенопласт</small></span></button>
+        <button type="button" class="ptab bio" data-p="5" aria-pressed="false"><span class="rc" data-c="7"></span><span><b>PLA</b><small>биопластик</small></span></button>
+        <p class="rc-hint">Цифра в треугольнике — код пластика. Найди её на дне бутылки или контейнера.</p>
       </div>
-      <div class="card">
-        <h3>Матчи в классе</h3>
-        <p class="sub">Обновляется после каждой дуэли</p>
-        <div class="donut-wrap">
-          <svg id="donut" viewBox="0 0 120 120" role="img" aria-label="Доля побед"></svg>
-          <div class="lg">
-            <div><span><i style="background: var(--c-human)"></i>Человек</span><b id="lgH">0</b></div>
-            <div><span><i style="background: var(--c-ai)"></i>ИИ</span><b id="lgA">0</b></div>
-            <div><span><i style="background: var(--c-draw)"></i>Ничья</span><b id="lgD">0</b></div>
+      <div class="ppanel card" aria-live="polite">
+        <div class="phead">
+          <h3 id="pName">Что такое полимер?</h3>
+          <span class="ptype" id="pType">Нажми на пластик слева</span>
+        </div>
+        <p class="peq" id="pEq">мономер + мономер + мономер + … → полимер</p>
+        <svg class="pchain" id="pChain" viewBox="0 25 560 115" role="img" aria-label="Молекулы соединяются в цепочку"></svg>
+        <div class="pintro" id="pIntro">
+          <p>Любой пластик — это <b>полимер</b>: тысячи одинаковых маленьких молекул (<b>мономеров</b>), сцепленных в длинную цепочку. Сцепляются они двумя способами:</p>
+          <div class="pways">
+            <div><b>Полимеризация</b><span>двойная связь раскрывается, звенья сцепляются, ничего лишнего не выделяется</span></div>
+            <div><b>Поликонденсация</b><span>при каждой сцепке отрывается маленькая молекула — обычно вода</span></div>
           </div>
         </div>
-        <div class="records"><h3>Рекорды людей</h3><ol id="recH"></ol><p class="empty" id="recHEmpty">Пока никого — сыграй в эксперименте!</p></div>
+        <div class="pinfo" id="pInfo" hidden>
+          <div class="pblock"><span class="label">Как делают</span><ol id="pHow"></ol></div>
+          <div class="pblock"><span class="label">Состав по массе</span><div class="pbar" id="pBar"></div><div class="plg" id="pLg"></div><span class="label">Где встречается</span><p id="pUse"></p></div>
+          <div class="pfact"><span class="label">Интересно</span><p id="pFact"></p><p class="pwarn" id="pWarn" hidden></p></div>
+        </div>
+        <button class="btn ghost" type="button" id="pReplay">Соединить ещё раз</button>
       </div>
     </div>
   </div>
@@ -595,42 +479,12 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
       <label for="cDays">Сколько дней<input type="number" id="cDays" min="1" max="3650" value="180" inputmode="numeric"></label>
       <div class="out"><b id="cOut">4 500</b><span>пластиковых стаканчиков не попадут на свалку, если каждый заменит один в день на биоразлагаемый</span></div>
     </div>
-  </div>
-</section>
-
-<!-- 10. ВЫВОДЫ -->
-<section class="slide light" aria-label="Выводы">
-  <div class="wrap">
-    <span class="label rv" style="--d:0">Выводы</span>
-    <h2 class="rv" style="--d:1">Химик понимает, ИИ перебирает — вместе быстрее</h2>
-    <div class="concl-grid">
-      <ol class="concl rv" style="--d:2">
-        <li><span>Биоразлагаемые материалы — <b>замена обычному пластику</b>, которая не копится в природе.</span></li>
-        <li><span>ИИ не знает химии, но <b>быстро учится</b> на каждой попытке и сужает поиск.</span></li>
-        <li><span>В нашем эксперименте ИИ находит хороший рецепт в среднем за <b id="cMed">~12</b> попыток — без единой подсказки.</span></li>
-        <li><span>Лучший результат — когда работают <b>вместе</b>: химик понимает, ИИ перебирает.</span></li>
-      </ol>
-      <div class="col rv" style="--d:3">
-        <div class="card recipe">
-          <h3>Попробуй дома: крахмальный пластик</h3>
-          <table>
-            <tr><td>Крахмал</td><td>1 ст. л. (~10 г)</td></tr>
-            <tr><td>Вода</td><td>4 ст. л. (60 мл)</td></tr>
-            <tr><td>Глицерин (аптека)</td><td>1 ч. л. (5 мл)</td></tr>
-            <tr><td>Уксус 9%</td><td>1 ч. л. (5 мл)</td></tr>
-          </table>
-          <ol><li>Смешай, грей на слабом огне и мешай до густого прозрачного геля.</li><li>Вылей тонким слоем на пергамент, суши 1–2 дня. Аккуратно: смесь горячая.</li></ol>
-        </div>
-        <div class="thanks"><h2>Спасибо за внимание!</h2><span>Ковылина Дарьяна</span></div>
-      </div>
-    </div>
+    <div class="thanks rv" style="--d:4"><h2>Спасибо за внимание!</h2><span>Ковылина Дарьяна · Голубкова Дарья</span></div>
     <details class="sources rv" style="--d:4">
       <summary>Источники и фото</summary>
       <ol>
         <li>OECD. Global Plastics Outlook, 2022.</li>
         <li>NOAA Marine Debris Program — сроки разложения мусора.</li>
-        <li>Merchant A. et al. Scaling deep learning for materials discovery. Nature, 2023.</li>
-        <li>Burger B. et al. A mobile robotic chemist. Nature, 2020.</li>
       </ol>
       <p>Фото: Wikimedia Commons — Ksheera Piraati (CC BY 4.0), Tupungato (CC BY 3.0), Christian Gahle / nova-Institut (CC BY-SA 3.0), Willis Lam (CC BY-SA 2.0), Alabama Extension (CC0).</p>
     </details>
@@ -642,10 +496,9 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
 <nav class="nav" aria-label="Листать слайды">
   <button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="progress"><i id="fill"></i></div>
-  <span id="count">1 / 10</span>
+  <span id="count">1 / 6</span>
   <button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </nav>
-<div class="tip" id="tip" hidden></div>
 
 <script>
 (function () {
@@ -678,37 +531,6 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
       $('bioTxt').textContent = y >= 1 ? 'разложился ещё в первый год' : 'целый · месяцы в компосте';
     }
     r.addEventListener('input', upd); upd();
-  })();
-
-  /* --- 3. задачи --- */
-  (function () {
-    var tasks = Array.prototype.slice.call(document.querySelectorAll('.task'));
-    function upd() { var n = tasks.filter(function (t) { return t.classList.contains('on'); }).length; $('taskN').textContent = n + ' / 3'; $('taskBar').style.width = (n / 3 * 100) + '%'; }
-    tasks.forEach(function (t) {
-      t.addEventListener('click', function () {
-        var on = t.classList.toggle('on'); t.setAttribute('aria-pressed', String(on)); t.querySelector('.how').hidden = !on; upd();
-      });
-    });
-  })();
-
-  /* --- 4. чип ИИ: дорожки и импульсы --- */
-  (function () {
-    var g = $('traces'), paths = [
-      'M140 110 H90 V60 H40', 'M140 150 H30', 'M140 190 H90 V240 H40', 'M260 110 H310 V60 H360', 'M260 150 H370', 'M260 190 H310 V240 H360',
-      'M180 90 V30', 'M220 90 V50 H260 V20', 'M180 210 V270', 'M220 210 V250 H260 V280'
-    ];
-    paths.forEach(function (d, i) {
-      var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'trace'); g.appendChild(p);
-      var q = document.createElementNS(SVGNS, 'path'); q.setAttribute('d', d); q.setAttribute('class', 'pulse'); q.style.animationDelay = (i * .27) + 's'; g.appendChild(q);
-      var x = 0, y = 0, tokens = d.match(/[MHV]\s*-?\d+(\s+-?\d+)?/g);
-      tokens.forEach(function (t) { var k = t[0], n = t.slice(1).trim().split(/\s+/).map(Number); if (k === 'M') { x = n[0]; y = n[1]; } else if (k === 'H') x = n[0]; else y = n[0]; });
-      var c = document.createElementNS(SVGNS, 'circle');
-      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 7); c.setAttribute('fill', '#FFC83D'); c.setAttribute('stroke', '#0B2A33'); c.setAttribute('stroke-width', '2.4');
-      g.appendChild(c);
-    });
-    document.querySelectorAll('.feat').forEach(function (f) {
-      f.addEventListener('click', function () { var on = f.getAttribute('aria-expanded') !== 'true'; f.setAttribute('aria-expanded', String(on)); f.querySelector('.more').hidden = !on; });
-    });
   })();
 
   /* --- 5. материалы --- */
@@ -769,25 +591,6 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
     $('glyNo').addEventListener('click', function () { set(false); });
     $('glyYes').addEventListener('click', function () { set(true); });
     render(0);
-  })();
-
-  /* --- 6. методология --- */
-  (function () {
-    var T = [
-      ['1. Данные', 'Собираем результаты прошлых опытов: сколько воды, глицерина и уксуса и какой получился пластик.'],
-      ['2. Модель ИИ', 'ИИ ищет закономерности и предлагает следующий рецепт: то исследует новое, то уточняет лучший.'],
-      ['3. Эксперимент', 'Варим предложенный рецепт и измеряем прочность и гибкость. В нашей игре это делает модель.'],
-      ['4. Материал', 'Результат попадает обратно в данные. Цикл повторяется, пока пластик не наберёт 90+ баллов.']
-    ];
-    var steps = Array.prototype.slice.call(document.querySelectorAll('.step')), timer = null, cur = -1;
-    function show(i) { cur = i; steps.forEach(function (s, k) { s.classList.toggle('on', k === i); }); $('stTitle').textContent = T[i][0]; $('stText').textContent = T[i][1]; }
-    steps.forEach(function (s) { s.addEventListener('click', function () { stop(); show(+s.dataset.s); }); });
-    function stop() { clearInterval(timer); timer = null; $('flowRun').textContent = 'Запустить цикл'; }
-    $('flowRun').addEventListener('click', function () {
-      if (timer) { stop(); return; }
-      $('flowRun').textContent = 'Остановить'; show((cur + 1) % 4);
-      timer = setInterval(function () { show((cur + 1) % 4); }, reduce ? 2600 : 2200);
-    });
   })();
 
   /* ================= 7. ЭКСПЕРИМЕНТ ================= */
@@ -931,28 +734,14 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
       .then(function () { var hw = game.h.best >= GOAL, aw = game.a.best >= GOAL; if (hw || aw) finish(hw, aw); game.busy = false; $('brewBtn').disabled = game.over; });
   }
 
-  /* --- счёт и рекорды --- */
-  var tally = { h: 0, a: 0, d: 0 }, RKEY = 'bioplastic-records-v1', memRec = [];
-  function loadRec() { try { var v = JSON.parse(localStorage.getItem(RKEY) || '[]'); return Array.isArray(v) ? v : memRec; } catch (e) { return memRec; } }
-  function showRec() {
-    var list = loadRec().slice().sort(function (a, b) { return a.n - b.n; }).slice(0, 5), ol = $('recH'); ol.innerHTML = '';
-    list.forEach(function (x) { var li = document.createElement('li'), b = document.createElement('b'); b.textContent = String(x.name).slice(0, 24); li.appendChild(b); li.appendChild(document.createTextNode(' — ' + x.n + ' ' + plural(x.n, 'попытка', 'попытки', 'попыток'))); ol.appendChild(li); });
-    $('recHEmpty').hidden = list.length > 0;
-  }
   function finish(hw, aw) {
     game.over = true; $('plH').classList.toggle('win', hw); $('plA').classList.toggle('win', aw);
     var n = game.h.n, tw = function (k) { return k + ' ' + plural(k, 'попытку', 'попытки', 'попыток'); };
-    if (hw && aw) { $('wTitle').textContent = 'Ничья!'; $('wText').textContent = 'Человек и ИИ нашли рецепт одновременно — за ' + tw(n) + '.'; tally.d++; }
-    else if (hw) { $('wTitle').textContent = 'Человек победил!'; $('wText').textContent = 'Рецепт найден за ' + tw(n) + ' — помогло знание химии. ИИ пока на ' + Math.round(game.a.best) + ' баллах.'; tally.h++; }
-    else { $('wTitle').textContent = 'Победил ИИ!'; $('wText').textContent = 'ИИ нашёл рецепт за ' + tw(game.a.n) + ', не зная химии, — просто учился на каждой попытке. Лучший результат человека: ' + Math.round(game.h.best) + '.'; tally.a++; }
-    $('wForm').hidden = !hw; $('over').hidden = false; drawDonut();
+    if (hw && aw) { $('wTitle').textContent = 'Ничья!'; $('wText').textContent = 'Человек и ИИ нашли рецепт одновременно — за ' + tw(n) + '.'; }
+    else if (hw) { $('wTitle').textContent = 'Человек победил!'; $('wText').textContent = 'Рецепт найден за ' + tw(n) + ' — помогло знание химии. ИИ пока на ' + Math.round(game.a.best) + ' баллах.'; }
+    else { $('wTitle').textContent = 'Победил ИИ!'; $('wText').textContent = 'ИИ нашёл рецепт за ' + tw(game.a.n) + ', не зная химии, — просто учился на каждой попытке. Лучший результат человека: ' + Math.round(game.h.best) + '.'; }
+    $('over').hidden = false;
   }
-  $('wForm').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var list = loadRec().slice(); list.push({ name: $('wName').value.trim().slice(0, 24) || 'Без имени', n: game.h.n }); memRec = list;
-    try { localStorage.setItem(RKEY, JSON.stringify(list)); } catch (e) { /* хранилище недоступно — рекорды живут до перезагрузки */ }
-    $('wForm').hidden = true; $('wName').value = ''; showRec();
-  });
 
   function reset() {
     clearTimeout(game.soloTimer);
@@ -986,57 +775,105 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
   $('modeDuel').addEventListener('click', function () { mode('duel'); });
   $('modeSolo').addEventListener('click', function () { mode('solo'); });
 
-  /* ================= 8. РЕЗУЛЬТАТЫ ================= */
-  var tip = $('tip');
-  function showTip(ev, text) { tip.textContent = text; tip.hidden = false; tip.style.left = ev.clientX + 'px'; tip.style.top = ev.clientY + 'px'; }
-  function hideTip() { tip.hidden = true; }
-  (function simulate() {
-    var N = 1000, res = [];
-    for (var t = 0; t < N; t++) { var ai = makeAI(), i = 0; for (; i < 60; i++) { var mv = ai.next(), q = evalR(mv.r).q; ai.learn(mv.r, q); if (q >= GOAL) break; } res.push(i + 1); }
-    res.sort(function (a, b) { return a - b; });
-    var med = res[Math.floor(N / 2)];
-    $('simN').textContent = fmt(N); $('simMed').textContent = med; $('cMed').textContent = '~' + med;
-    var B = [[1, 5], [6, 10], [11, 15], [16, 20], [21, 25], [26, 60]], cnt = B.map(function (b) { return res.filter(function (x) { return x >= b[0] && x <= b[1]; }).length; });
-    var labels = B.map(function (b) { return b[1] === 60 ? '26+' : b[0] + '–' + b[1]; });
-    var W = 520, H = 230, L = 40, Rr = 8, T = 22, Bm = 40, maxV = Math.max.apply(null, cnt), top = Math.ceil(maxV / 100) * 100;
-    var cw = (W - L - Rr) / B.length, bw = cw - 14;
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Распределение числа попыток ИИ">';
-    for (var g = 0; g <= 4; g++) { var v = top / 4 * g, y = H - Bm - (H - Bm - T) * v / top; svg += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y + '" y2="' + y + '" stroke="#DCE8E3" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + '</text>'; }
-    cnt.forEach(function (c, i) {
-      var h = (H - Bm - T) * c / top, x = L + i * cw + 7, y = H - Bm - h;
-      var d = h > 4 ? 'M' + x + ' ' + (H - Bm) + 'V' + (y + 4) + 'q0 -4 4 -4h' + (bw - 8) + 'q4 0 4 4V' + (H - Bm) + 'Z' : 'M' + x + ' ' + (H - Bm) + 'h' + bw + 'v-' + h + 'h-' + bw + 'Z';
-      svg += '<path class="bar-r" data-i="' + i + '" d="' + d + '"/>';
-      if (c === maxV) svg += '<text class="val" x="' + (x + bw / 2) + '" y="' + (y - 6) + '" text-anchor="middle">' + c + '</text>';
-      svg += '<text x="' + (x + bw / 2) + '" y="' + (H - Bm + 18) + '" text-anchor="middle">' + labels[i] + '</text>';
-      svg += '<rect x="' + (L + i * cw) + '" y="' + T + '" width="' + cw + '" height="' + (H - Bm - T) + '" fill="transparent" data-hit="' + i + '"/>';
+  /* ================= 5. как делают полимеры ================= */
+  (function () {
+    var EL = { C: ['углерод', '#0B2A33'], H: ['водород', '#A9C3C4'], O: ['кислород', '#FF5D4A'], Cl: ['хлор', '#2E8A5F'] };
+    var P = [
+      { name: 'Полиэтилен (ПЭ)', cond: false, col: '#4FC6C9', units: ['C₂H₄'],
+        eq: 'n CH₂=CH₂ → (–CH₂–CH₂–)ₙ',
+        how: [['Сырьё:', 'нефть и природный газ'], ['Мономер:', 'при крекинге нефти получают газ этилен'], ['Цепочка:', 'под давлением и с катализатором двойные связи раскрываются, и тысячи молекул этилена сцепляются']],
+        comp: [['C', 85.7], ['H', 14.3]], use: 'Пакеты, плёнка, бутылки для молока и шампуня, игрушки. Код 2 — твёрдый, код 4 — мягкий.',
+        fact: 'Открыт случайно в 1933 году в Англии: химики нашли в реакторе белый порошок, похожий на воск. Сейчас это самый массовый пластик в мире.' },
+      { name: 'Поливинилхлорид (ПВХ)', cond: false, col: '#FF5D4A', units: ['C₂H₃Cl'],
+        eq: 'n CH₂=CHCl → (–CH₂–CHCl–)ₙ',
+        how: [['Сырьё:', 'поваренная соль и нефть'], ['Мономер:', 'из соли получают хлор, из нефти — этилен; вместе они дают винилхлорид'], ['Цепочка:', 'молекулы винилхлорида сцепляются, как у полиэтилена']],
+        comp: [['C', 38.4], ['H', 4.8], ['Cl', 56.8]], use: 'Трубы, пластиковые окна, линолеум, изоляция проводов. Код 3.',
+        fact: 'Больше половины массы ПВХ — хлор из обычной соли. Сам ПВХ жёсткий, мягким его делают пластификаторы — как глицерин в нашем крахмальном пластике.',
+        warn: 'Сжигать нельзя: выделяется едкий хлороводород.' },
+      { name: 'Полипропилен (ПП)', cond: false, col: '#FFC83D', units: ['C₃H₆'],
+        eq: 'n CH₂=CH–CH₃ → (–CH₂–CH(CH₃)–)ₙ',
+        how: [['Сырьё:', 'нефть и природный газ'], ['Мономер:', 'при крекинге получают газ пропилен'], ['Цепочка:', 'особый катализатор выстраивает звенья ровно, одно к одному']],
+        comp: [['C', 85.7], ['H', 14.3]], use: 'Контейнеры для еды, крышки, шприцы, медицинские маски. Код 5.',
+        fact: 'Выдерживает кипяток, поэтому из него делают посуду для микроволновки. За катализаторы для таких пластиков Циглер и Натта получили Нобелевскую премию в 1963 году.' },
+      { name: 'Полиэтилентерефталат (ПЭТ)', cond: true, col: '#8FB8E8', units: ['ЭГ', 'ТФК'],
+        eq: 'этиленгликоль + терефталевая кислота → ПЭТ + вода',
+        how: [['Сырьё:', 'нефть'], ['Мономеры:', 'из неё получают два вещества — этиленгликоль (ЭГ) и терефталевую кислоту (ТФК)'], ['Цепочка:', 'при нагреве молекулы сцепляются по очереди, и при каждой сцепке выделяется вода']],
+        comp: [['C', 62.5], ['H', 4.2], ['O', 33.3]], use: 'Бутылки для воды и газировки, ткань полиэстер. Код 1.',
+        fact: 'Из переработанных ПЭТ-бутылок делают волокно для флиски, синтепона и рюкзаков. Бутылка может стать кофтой.' },
+      { name: 'Полистирол (ПС)', cond: false, col: '#C9B6E8', units: ['C₈H₈'],
+        eq: 'n CH₂=CH–C₆H₅ → (–CH₂–CH(C₆H₅)–)ₙ',
+        how: [['Сырьё:', 'нефть'], ['Мономер:', 'из бензола и этилена получают стирол'], ['Цепочка:', 'молекулы стирола сцепляются. Если вспенить газом — получится пенопласт']],
+        comp: [['C', 92.3], ['H', 7.7]], use: 'Пенопласт, одноразовые стаканчики и вилки, коробки для дисков. Код 6.',
+        fact: 'Пенопласт примерно на 98% состоит из воздуха. Поэтому он такой лёгкий — и так легко разлетается по пляжам и морю.' },
+      { name: 'Полимолочная кислота (PLA)', cond: true, col: '#6FCF97', units: ['МК'],
+        eq: 'n молочная кислота → PLA + вода',
+        how: [['Сырьё:', 'кукуруза или сахарный тростник'], ['Мономер:', 'бактерии сбраживают сахар в молочную кислоту — как в кефире'], ['Цепочка:', 'молекулы кислоты сцепляются, и при каждой сцепке выделяется вода']],
+        comp: [['C', 50], ['H', 5.6], ['O', 44.4]], use: 'Стаканчики, упаковка, нить для 3D-принтера. Код 7 — «другие».',
+        fact: 'Единственный пластик здесь, который делают не из нефти, а из растений. В промышленном компосте разлагается за несколько месяцев.' }
+    ];
+    /* значки «код пластика»: треугольник с цифрой */
+    document.querySelectorAll('.rc').forEach(function (s) {
+      s.innerHTML = '<svg viewBox="0 0 46 46" aria-hidden="true"><path d="M23 6 40 36H6Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><text x="23" y="32" text-anchor="middle" font-family="Unbounded, Arial, sans-serif" font-weight="700" font-size="14" fill="currentColor">' + s.dataset.c + '</text></svg>';
     });
-    svg += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + (H - Bm) + '" y2="' + (H - Bm) + '" stroke="#4A6168" stroke-width="1"/>';
-    svg += '<text x="' + ((L + W - Rr) / 2) + '" y="' + (H - 4) + '" text-anchor="middle">попыток до 90+ баллов</text></svg>';
-    var box = $('hist'); box.innerHTML = svg;
-    box.querySelectorAll('[data-hit]').forEach(function (r) {
-      var i = +r.getAttribute('data-hit'), bar = box.querySelector('[data-i="' + i + '"]');
-      r.addEventListener('mousemove', function (ev) { bar.classList.add('hl'); showTip(ev, labels[i] + ' попыток: ' + cnt[i] + ' партий из ' + N); });
-      r.addEventListener('mouseleave', function () { bar.classList.remove('hl'); hideTip(); });
-    });
-    var tb = '<tr><th>Попыток</th><th>Партий</th></tr>'; cnt.forEach(function (c, i) { tb += '<tr><td>' + labels[i] + '</td><td>' + c + '</td></tr>'; }); $('histTable').innerHTML = tb;
-  })();
-
-  function drawDonut() {
-    var vals = [tally.h, tally.a, tally.d], cols = ['#C8693C', '#2F7DBF', '#2E8A5F'], names = ['Человек', 'ИИ', 'Ничья'], sum = vals[0] + vals[1] + vals[2];
-    $('lgH').textContent = tally.h; $('lgA').textContent = tally.a; $('lgD').textContent = tally.d;
-    var s = '<circle cx="60" cy="60" r="44" fill="none" stroke="#DCE8E3" stroke-width="18"/>';
-    if (sum) {
-      var C = 2 * Math.PI * 44, off = 0, gapL = vals.filter(Boolean).length > 1 ? 2 : 0;
-      vals.forEach(function (v, i) {
-        if (!v) return; var len = C * v / sum;
-        s += '<circle cx="60" cy="60" r="44" fill="none" stroke="' + cols[i] + '" stroke-width="18" stroke-dasharray="' + Math.max(0, len - gapL) + ' ' + (C - Math.max(0, len - gapL)) + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 60 60)" data-n="' + i + '"/>';
-        off += len;
+    var SUBS = '₀₁₂₃₄₅₆₇₈₉ₙ', SUBN = '0123456789n';
+    function subHTML(t) { return t.replace(/[<>&]/g, '').replace(/[₀-₉ₙ]+/g, function (m) { return '<sub>' + m.split('').map(function (c) { return SUBN[SUBS.indexOf(c)]; }).join('') + '</sub>'; }); }
+    var svg = $('pChain'), tabs = Array.prototype.slice.call(document.querySelectorAll('.ptab')), N = 6, curP = -1, tm = [];
+    function el(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    function buildChain(p) {
+      tm.forEach(clearTimeout); tm = [];
+      svg.classList.remove('joined'); svg.innerHTML = '';
+      var units = p ? p.units : ['М'], col = p ? p.col : '#A9C3C4', step = 82, x0 = 75, y = 82, beads = [];
+      svg.appendChild(el('text', { 'class': 'dots', x: 22, y: y + 6, 'text-anchor': 'middle', 'font-size': 22, fill: '#4A6168' })).textContent = '…';
+      svg.appendChild(el('text', { 'class': 'dots', x: 538, y: y + 6, 'text-anchor': 'middle', 'font-size': 22, fill: '#4A6168' })).textContent = '…';
+      for (var i = 0; i < N - 1; i++) svg.appendChild(el('line', { 'class': 'bond', x1: x0 + i * step + 30, x2: x0 + (i + 1) * step - 30, y1: y, y2: y, stroke: '#0B2A33', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+      for (i = 0; i < N; i++) {
+        var lab = units[i % units.length], g = el('g', { 'class': 'bead' });
+        g.appendChild(el('circle', { r: 31, fill: units.length > 1 && i % 2 ? '#fff' : col, stroke: '#0B2A33', 'stroke-width': 2.5 }));
+        var tx = g.appendChild(el('text', { y: 5, 'text-anchor': 'middle', 'font-family': 'Manrope, sans-serif', 'font-weight': 800, 'font-size': lab.length > 5 ? 12.5 : 16, fill: '#0E2329' }));
+        lab.replace(/([₀-₉]+)|([^₀-₉]+)/g, function (m, d, t) { var ts = el('tspan', d ? { 'font-size': '.72em', dy: '.3em' } : { dy: '-.3em' }); if (!d) ts.setAttribute('dy', tx.childNodes.length ? '-.3em' : '0'); ts.textContent = d ? d.split('').map(function (c) { return SUBN[SUBS.indexOf(c)]; }).join('') : t; tx.appendChild(ts); return m; });
+        svg.appendChild(g); beads.push({ g: g, x: x0 + i * step });
+      }
+      if (p && p.cond) for (i = 0; i < N - 1; i++) {
+        var w = svg.appendChild(el('text', { 'class': 'water', x: x0 + i * step + step / 2, y: y - 22, 'text-anchor': 'middle', 'font-family': 'Manrope, sans-serif', 'font-weight': 800, 'font-size': 14, fill: '#2F7DBF' }));
+        w.textContent = 'H₂O'; w.innerHTML = '';
+        w.appendChild(el('tspan', {})).textContent = 'H'; w.appendChild(el('tspan', { 'font-size': '.72em', dy: '.3em' })).textContent = '2'; w.appendChild(el('tspan', { dy: '-.3em' })).textContent = 'O'; w.style.animationDelay = (900 + i * 120) + 'ms';
+      }
+      beads.forEach(function (b, k) {
+        var dx = reduce ? 0 : (k % 2 ? 1 : -1) * (14 + (k * 29) % 40), dy = reduce ? 0 : ((k * 37) % 70) - 35;
+        b.g.style.transition = 'none'; b.g.style.transform = 'translate(' + (b.x + dx) + 'px,' + (y + dy) + 'px)';
       });
-      s += '<text x="60" y="58" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="700" font-size="22" fill="#0E2329">' + sum + '</text><text x="60" y="74" text-anchor="middle" font-size="10" fill="#4A6168">' + plural(sum, 'матч', 'матча', 'матчей') + '</text>';
-    } else s += '<text x="60" y="64" text-anchor="middle" font-size="10" fill="#4A6168">ещё нет игр</text>';
-    var d = $('donut'); d.innerHTML = s;
-    d.querySelectorAll('[data-n]').forEach(function (c) { var i = +c.getAttribute('data-n'); c.addEventListener('mousemove', function (ev) { showTip(ev, names[i] + ': ' + vals[i] + ' из ' + sum); }); c.addEventListener('mouseleave', hideTip); });
-  }
+      void svg.getBoundingClientRect();
+      tm.push(setTimeout(function () {
+        beads.forEach(function (b) { b.g.style.transition = ''; b.g.style.transform = 'translate(' + b.x + 'px,' + y + 'px)'; });
+        tm.push(setTimeout(function () { svg.classList.add('joined'); }, reduce ? 0 : 800));
+      }, reduce ? 0 : 400));
+    }
+    function show(i) {
+      var p = P[i]; curP = i;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-pressed', String(k === i)); });
+      $('pName').textContent = p.name;
+      $('pType').textContent = p.cond ? 'Поликонденсация: выделяется вода' : 'Полимеризация';
+      $('pType').classList.toggle('cond', p.cond);
+      $('pEq').innerHTML = subHTML(p.eq);
+      $('pIntro').hidden = true; $('pInfo').hidden = false;
+      var ol = $('pHow'); ol.innerHTML = '';
+      p.how.forEach(function (h) { var li = document.createElement('li'), b = document.createElement('b'); b.textContent = h[0] + ' '; li.appendChild(b); li.appendChild(document.createTextNode(h[1])); ol.appendChild(li); });
+      var bar = $('pBar'), lg = $('pLg'); bar.innerHTML = ''; lg.innerHTML = '';
+      p.comp.forEach(function (c) {
+        var s = document.createElement('span'); s.style.background = EL[c[0]][1]; bar.appendChild(s);
+        setTimeout(function () { s.style.width = c[1] + '%'; }, 30);
+        var d = document.createElement('span'), dot = document.createElement('i'), b = document.createElement('b');
+        dot.style.background = EL[c[0]][1]; b.textContent = String(c[1]).replace('.', ',') + '%';
+        d.appendChild(dot); d.appendChild(document.createTextNode(c[0] + ' — ' + EL[c[0]][0] + ' ')); d.appendChild(b); lg.appendChild(d);
+      });
+      $('pUse').textContent = p.use; $('pFact').textContent = p.fact;
+      $('pWarn').hidden = !p.warn; $('pWarn').textContent = p.warn || '';
+      buildChain(p);
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(+t.dataset.p); }); });
+    $('pReplay').addEventListener('click', function () { buildChain(curP < 0 ? null : P[curP]); });
+    buildChain(null);
+  })();
 
   /* ================= 9. калькулятор ================= */
   function calc() {
@@ -1045,7 +882,7 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
   }
   $('cPeople').addEventListener('input', calc); $('cDays').addEventListener('input', calc);
 
-  calc(); showRec(); drawDonut(); reset();
+  calc(); reset();
 
   /* ================= листание ================= */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide')), total = slides.length, cur = -1;
@@ -1063,11 +900,10 @@ table.data th:first-child, table.data td:first-child { text-align: left; }
     $('fill').style.width = ((n + 1) / total * 100) + '%';
     $('prev').disabled = n === 0;
     $('next').disabled = n === total - 1;
-    hideTip();
     if (changed) { slides[n].scrollTop = 0; countUp(slides[n]); }
     if (!fromHash) { try { history.replaceState(null, '', '#slide-' + (n + 1)); } catch (e) { /* адрес в этом окне не меняется — листание работает и так */ } }
   }
-  $('wRes').addEventListener('click', function () { $('over').hidden = true; go(7); });
+  $('wRes').addEventListener('click', function () { $('over').hidden = true; go(4); });
   $('prev').addEventListener('click', function () { go(cur - 1); });
   $('next').addEventListener('click', function () { go(cur + 1); });
   document.addEventListener('keydown', function (e) {
