@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Экономическое районирование</title>
+<meta name="claude:search" content="Презентация из восьми слайдов по географии об экономико-географическом районировании. Листается стрелками или свайпом: определение, принципы, история, пять экономических районов Казахстана с фотографиями, факторы специализации и вывод. Тёмные фотографии на весь экран, бирюзовые и солнечно-жёлтые акценты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный учебный рассказ, как хороший географический журнал
+   IDEA: страна, разрезанная на районы, — у каждого своё лицо и своё дело
+   PICTURE: настоящие фото районов на весь экран + схема «компас» из 5 районов
+   COLOUR and TYPE: ночь #071a22, бирюза неба #00afca, солнце #fec50c; Unbounded + Golos Text
+   LAYOUT: горизонтальная листалка, один слайд = один экран, на телефоне всё в столбик */
+:root{--bg:#071a22;--ink:#eef6f8;--mute:#a9c3ca;--sky:#00afca;--sun:#fec50c;--card:#0e2a35;
+--h1:clamp(30px,6.2vw,76px);--h2:clamp(26px,3.6vw,46px);--t:clamp(16px,1.35vw,19px);--s:14px;
+--hf:"Unbounded","Arial Black",sans-serif;--bf:"Golos Text","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:var(--t)/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);margin:0;line-height:1.08;text-wrap:balance;hyphens:manual;overflow-wrap:normal;word-break:normal}
+h1{font-size:var(--h1);font-weight:800}h2{font-size:var(--h2);font-weight:800}h3{font-size:clamp(17px,1.5vw,21px);font-weight:600}
+p{margin:0}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow-y:auto;overflow-x:hidden;
+padding:clamp(28px,5vw,72px) max(6vw,20px) 96px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.5vw,32px)}
+.photo{background:var(--bg) center/cover no-repeat}
+.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,26,34,.92) 0%,rgba(7,26,34,.7) 45%,rgba(7,26,34,.15) 100%);pointer-events:none}
+.photo>*{position:relative;max-width:640px}
+.kicker{color:var(--sun);font-weight:600;font-size:var(--s)}
+.lead{color:var(--mute);max-width:56ch}
+.credit{position:absolute;right:max(6vw,20px);bottom:70px;font-size:12px;color:rgba(238,246,248,.6);max-width:60%;text-align:right}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1px solid rgba(0,175,202,.25);border-radius:16px;padding:20px 22px;display:grid;gap:8px}
+.card p{color:var(--mute);font-size:16px}
+.num{font-family:var(--hf);color:var(--sky);font-size:28px;font-weight:800;line-height:1}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.split img{width:100%;height:clamp(240px,52vh,520px);object-fit:cover;border-radius:20px}
+.def{border-left:4px solid var(--sun);padding:6px 0 6px 20px;font-size:clamp(18px,1.8vw,24px);max-width:40ch}
+.tl{display:grid;gap:0;max-width:820px}
+.tl div{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:16px 0;border-top:1px solid rgba(0,175,202,.25)}
+.tl b{font-family:var(--hf);color:var(--sun);font-size:22px;white-space:nowrap}
+.tl p{color:var(--mute)}.tl strong{color:var(--ink)}
+.map{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". n ." "w c e" ". s .";max-width:900px;width:100%}
+.r{border-radius:16px;padding:16px 18px;display:grid;gap:4px;align-content:start;min-height:118px}
+.r h3{font-size:clamp(15px,1.4vw,19px)}.r p{font-size:14px;line-height:1.4}
+.r.n{grid-area:n;background:#f2d05a;color:#2a2200}.r.w{grid-area:w;background:#1f6b78}.r.c{grid-area:c;background:#00afca;color:#032029}
+.r.e{grid-area:e;background:#355f45}.r.s{grid-area:s;background:#c9613f}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.g{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4.4;background:var(--card)}
+.g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.g:hover img{transform:scale(1.05)}
+.g div{position:absolute;inset:auto 0 0;padding:14px;background:linear-gradient(0deg,rgba(4,16,22,.95),rgba(4,16,22,0));display:grid;gap:4px}
+.g h3{font-size:16px}.g p{font-size:13px;color:#cfe3e8;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:rgba(7,26,34,.75);border:1px solid var(--sky);border-radius:999px;padding:9px 16px;font-size:16px}
+.end{align-items:flex-start}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;z-index:5;pointer-events:none}
+.nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,175,202,.5);background:rgba(7,26,34,.8);color:var(--ink);font-size:20px;cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.dots{display:flex;gap:7px;pointer-events:auto}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(238,246,248,.3)}.dots i.on{background:var(--sun);width:22px;border-radius:4px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.g:last-child{grid-column:1/-1;aspect-ratio:16/9}}
+@media(max-width:700px){.split{grid-template-columns:1fr}.split img{height:220px}.slide{justify-content:flex-start;padding-top:36px}
+.photo::before{background:linear-gradient(0deg,rgba(7,26,34,.95) 0%,rgba(7,26,34,.75) 60%,rgba(7,26,34,.35) 100%)}.photo{justify-content:flex-end}
+.map{grid-template-columns:1fr 1fr;grid-template-areas:"n n" "w e" "c c" "s s"}.r{min-height:0}.credit{bottom:66px;max-width:90%}}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.g img{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<section class="slide photo" id="slide-1" style="background-image:url(img/ile-alatau.jpg)">
+  <p class="kicker">География · презентация</p>
+  <h1>Экономико-географическое районирование</h1>
+  <p class="lead">Как страну делят на районы и почему у каждого района своё «дело»</p>
+  <p class="credit">Горы Иле-Алатау под Алматы. Фото: Wikimedia Commons</p>
+</section>
+
+<section class="slide" id="slide-2">
+  <div class="split">
+    <div style="display:grid;gap:24px">
+      <p class="kicker">Что это такое</p>
+      <h2>Районирование — деление страны на экономические районы</h2>
+      <p class="def">Экономический район — часть территории страны со своей <b>специализацией</b>, своим <b>центром</b> и прочными <b>хозяйственными связями</b>.</p>
+      <p class="lead">Район не просто кусок карты: он производит то, что у него получается лучше всего, и обменивается этим с другими районами.</p>
+    </div>
+    <img src="img/harvest.jpg" alt="Поля Казахстана из космоса: мозаика участков">
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <p class="kicker">Основа</p>
+  <h2>Принципы районирования</h2>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>Экономический</h3><p>Район — часть хозяйства страны со своей специализацией и связями с другими районами.</p></div>
+    <div class="card"><span class="num">2</span><h3>Национальный</h3><p>Учитываются места проживания народов, их культура и хозяйственные традиции.</p></div>
+    <div class="card"><span class="num">3</span><h3>Административный</h3><p>Границы районов совпадают с границами областей — так удобнее управлять.</p></div>
+    <div class="card"><span class="num">4</span><h3>Перспективности</h3><p>Учитывается не только сегодняшний день, но и будущее развитие территории.</p></div>
+  </div>
+</section>
+
+<section class="slide photo" id="slide-4" style="background-image:url(img/train.jpg)">
+  <p class="kicker">Немного истории</p>
+  <h2>Как появилось районирование</h2>
+  <div class="tl">
+    <div><b>1920</b><p><strong>План ГОЭЛРО.</strong> Первое научное деление страны на 8 экономических районов — под строительство электростанций.</p></div>
+    <div><b>1921</b><p><strong>Госплан</strong> предложил более подробную сетку — 21 экономический район.</p></div>
+    <div><b>Сегодня</b><p>В <strong>Казахстане</strong> обычно выделяют 5 экономических районов.</p></div>
+  </div>
+  <p class="credit">Поезд «Тулпар-Тальго», вокзал Шымкента. Фото: Wikimedia Commons</p>
+</section>
+
+<section class="slide" id="slide-5">
+  <p class="kicker">Казахстан</p>
+  <h2>Пять экономических районов</h2>
+  <div class="map" aria-label="Схема расположения районов">
+    <div class="r n"><h3>Северный</h3><p>Костанай, Петропавловск, Кокшетау, Павлодар</p></div>
+    <div class="r w"><h3>Западный</h3><p>Атырау, Актау, Уральск, Актобе</p></div>
+    <div class="r c"><h3>Центральный</h3><p>Караганда, Жезказган</p></div>
+    <div class="r e"><h3>Восточный</h3><p>Усть-Каменогорск, Семей</p></div>
+    <div class="r s"><h3>Южный</h3><p>Алматы, Шымкент, Тараз, Кызылорда</p></div>
+  </div>
+  <p class="lead" style="font-size:14px">Схема показывает, где район находится относительно других, а не точные границы.</p>
+</section>
+
+<section class="slide" id="slide-6">
+  <p class="kicker">У каждого района своё дело</p>
+  <h2>Специализация районов</h2>
+  <div class="gal">
+    <div class="g"><img src="img/temirtau.jpg" alt="Металлургический комбинат в Темиртау"><div><h3>Центральный</h3><p>Уголь Караганды, сталь Темиртау, медь</p></div></div>
+    <div class="g"><img src="img/east1.jpg" alt="Усть-Каменогорск сверху"><div><h3>Восточный</h3><p>Цветные металлы, ГЭС на Иртыше</p></div></div>
+    <div class="g"><img src="img/oil.jpg" alt="Нефтяные качалки в Мангистау"><div><h3>Западный</h3><p>Нефть и газ: Тенгиз, Кашаган, Карачаганак</p></div></div>
+    <div class="g"><img src="img/harvest.jpg" alt="Поля пшеницы из космоса"><div><h3>Северный</h3><p>Пшеница, железная руда, уголь Экибастуза</p></div></div>
+    <div class="g"><img src="img/ile-alatau.jpg" alt="Горы Иле-Алатау"><div><h3>Южный</h3><p>Хлопок, рис, сады, крупнейший город — Алматы</p></div></div>
+  </div>
+</section>
+
+<section class="slide photo" id="slide-7" style="background-image:url(img/east2.jpg)">
+  <p class="kicker">Почему именно так</p>
+  <h2>Что определяет специализацию района</h2>
+  <div class="chips">
+    <span>Природные ресурсы</span><span>Географическое положение</span><span>Население и рабочие руки</span><span>Транспорт</span><span>История освоения</span>
+  </div>
+  <p class="lead">Есть нефть — район добывает нефть. Есть чернозём и ровная степь — растит пшеницу. Есть быстрая река — строит ГЭС.</p>
+  <p class="credit">Иртыш, Усть-Каменогорск. Фото: Wikimedia Commons</p>
+</section>
+
+<section class="slide photo end" id="slide-8" style="background-image:url(img/almaty-night.jpg)">
+  <p class="kicker">Вывод</p>
+  <h2>Зачем это нужно</h2>
+  <div class="chips">
+    <span>Правильно размещать заводы и фермы</span><span>Планировать развитие регионов</span><span>Сокращать разрыв между районами</span>
+  </div>
+  <p class="lead">Районирование помогает стране работать как одна система, где каждый район делает свой вклад.</p>
+  <h3 style="color:var(--sun)">Спасибо за внимание!</h3>
+  <p class="credit">Огни Алматы из космоса. Фото: NASA, МКС</p>
+</section>
+
+</main>
+<nav class="nav"><button id="prev" aria-label="Назад">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Вперёд">›</button></nav>
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+dots.innerHTML=slides.map(()=>'<i></i>').join('');
+const marks=[...dots.children];
+let cur=0;
+const go=(i,now)=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({inline:'start',block:'nearest',behavior:now?'instant':'smooth'});};
+const mark=i=>{cur=i;marks.forEach((m,k)=>m.classList.toggle('on',k===i));const h='#slide-'+(i+1);if(location.hash!==h)history.replaceState(null,'',h);};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(slides.indexOf(e.target));});},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+const fromHash=()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m)go(+m[1]-1,true);};
+window.addEventListener('hashchange',fromHash);
+fromHash();mark(slides.indexOf(slides.find(s=>'#'+s.id===location.hash)||slides[0]));
+}
+</script>
+</body>
+</html>
