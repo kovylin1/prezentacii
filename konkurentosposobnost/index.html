@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конкурентоспособность Казахстана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA: мировое табло — страны соревнуются, как спортсмены; у каждой своё место
+   COLOUR: ночь #0b1020, небо флага #1fb6e8, золото #f5c542
+   TYPE: Montserrat 800 (заголовки, цифры мест) + Inter (текст)
+   SCALE: --h1 / --h2 / --t / --s / --rank */
+:root{--bg:#0b1020;--card:#141b31;--line:rgba(31,182,232,.28);--ink:#eef2fa;--mute:#aab4c8;--sky:#1fb6e8;--gold:#f5c542;
+--h1:clamp(30px,6vw,74px);--h2:clamp(25px,3.5vw,44px);--t:clamp(16px,1.3vw,19px);--s:14px;--rank:clamp(40px,5vw,64px);
+--hf:"Montserrat","Arial Black",sans-serif;--bf:"Inter","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:var(--t)/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);margin:0;line-height:1.1;text-wrap:balance;hyphens:manual;overflow-wrap:normal;word-break:normal}
+h1{font-size:var(--h1);font-weight:800}h2{font-size:var(--h2);font-weight:800}h3{font-size:clamp(17px,1.45vw,21px);font-weight:700}
+p{margin:0}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow-y:auto;overflow-x:hidden;
+padding:clamp(28px,5vw,70px) max(6vw,20px) 96px;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.4vw,30px)}
+.photo{background:var(--bg) center/cover no-repeat}
+.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,16,32,.94) 0%,rgba(11,16,32,.72) 48%,rgba(11,16,32,.2) 100%);pointer-events:none}
+.photo>*{position:relative;max-width:660px}
+.kicker{color:var(--gold);font-weight:600;font-size:var(--s);letter-spacing:.08em;text-transform:uppercase}
+.lead{color:var(--mute);max-width:58ch}
+.credit{position:absolute;right:max(6vw,20px);bottom:70px;font-size:12px;color:rgba(238,242,250,.6);max-width:60%;text-align:right}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;gap:8px;align-content:start}
+.card p{color:var(--mute);font-size:16px}
+.ic{font-family:var(--hf);font-weight:800;color:var(--sky);font-size:28px;line-height:1}
+.def{border-left:4px solid var(--gold);padding:6px 0 6px 20px;font-size:clamp(18px,1.8vw,24px);max-width:42ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:980px}
+.tag{display:inline-block;justify-self:start;font-size:12px;font-weight:600;color:var(--bg);background:var(--sky);border-radius:999px;padding:3px 10px}
+.tag.g{background:var(--gold)}
+.acc{display:grid;gap:10px;max-width:640px}
+.acc button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:rgba(20,27,49,.86);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.acc button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.acc b{font-family:var(--hf);color:var(--gold);font-size:22px}
+.acc span.pl{font-size:22px;color:var(--sky);transition:transform .3s}
+.acc button[aria-expanded=true] span.pl{transform:rotate(45deg)}
+.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.acc .ans>p{overflow:hidden;color:var(--mute);padding:0 18px;font-size:16px}
+.acc button[aria-expanded=true]+.ans{grid-template-rows:1fr}
+.acc button[aria-expanded=true]+.ans>p{padding:4px 18px 8px}
+.lead5{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.c{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4.3;background:var(--card)}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.c:hover img{transform:scale(1.05)}
+.c .rk{position:absolute;top:10px;left:12px;font-family:var(--hf);font-weight:800;font-size:var(--rank);line-height:1;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.c div{position:absolute;inset:auto 0 0;padding:14px;background:linear-gradient(0deg,rgba(6,10,22,.95),rgba(6,10,22,0));display:grid;gap:3px}
+.c h3{font-size:17px}.c p{font-size:13px;color:#d3dbea;line-height:1.35}
+.kz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.years{display:flex;gap:10px;flex-wrap:wrap}
+.years button{font:600 16px var(--bf);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
+.years button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.years button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big b{font-family:var(--hf);font-weight:800;font-size:clamp(72px,11vw,150px);line-height:.9;color:var(--gold)}
+.big span{color:var(--mute);font-size:clamp(18px,1.8vw,24px)}
+.track{position:relative;height:56px;border-radius:12px;background:linear-gradient(90deg,rgba(31,182,232,.55),rgba(31,182,232,.08));border:1px solid var(--line)}
+.track i{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(245,197,66,.25);transition:left .6s cubic-bezier(.3,.8,.3,1)}
+.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+.note{color:var(--mute);font-size:15px}
+.st{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.st .c{aspect-ratio:4/3.4}
+.work{display:flex;flex-wrap:wrap;gap:10px}
+.work span{border:1px solid var(--gold);border-radius:999px;padding:8px 15px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:rgba(11,16,32,.75);border:1px solid var(--sky);border-radius:999px;padding:9px 16px;font-size:16px}
+.src{font-size:12px;color:rgba(238,242,250,.6);max-width:640px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;z-index:5;pointer-events:none}
+.nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(31,182,232,.5);background:rgba(11,16,32,.85);color:var(--ink);font-size:20px;cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dots{display:flex;gap:7px;pointer-events:auto}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(238,242,250,.3)}.dots i.on{background:var(--gold);width:22px;border-radius:4px}
+@media(max-width:900px){.lead5{grid-template-columns:repeat(2,minmax(0,1fr))}.lead5 .c:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.kz{grid-template-columns:1fr}.st{grid-template-columns:1fr}.st .c{aspect-ratio:16/8}}
+@media(max-width:700px){.slide{justify-content:flex-start;padding-top:36px}.two{grid-template-columns:1fr}
+.photo::before{background:linear-gradient(0deg,rgba(11,16,32,.96) 0%,rgba(11,16,32,.78) 60%,rgba(11,16,32,.4) 100%)}
+.photo{justify-content:flex-end}.credit{bottom:66px;max-width:90%}}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.c img,.track i,.acc .ans,.acc span.pl{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<section class="slide photo" id="slide-1" style="background-image:url(img/astana.jpg)">
+  <p class="kicker">География · тема 6.4</p>
+  <h1>Сравнение стран мира</h1>
+  <p class="lead" style="font-size:clamp(18px,1.8vw,24px);color:var(--ink)">Рейтинг конкурентоспособности Казахстана</p>
+  <p class="credit">Астана, вид изнутри башни Байтерек. Фото: Ken and Nyetta, CC BY 2.0</p>
+</section>
+
+<section class="slide" id="slide-2">
+  <p class="kicker">Как сравнивают страны</p>
+  <h2>По каким показателям сравнивают страны</h2>
+  <div class="grid">
+    <div class="card"><span class="ic">ВВП</span><h3>Размер экономики</h3><p>Стоимость всех товаров и услуг, которые страна произвела за год.</p></div>
+    <div class="card"><span class="ic">$/чел</span><h3>ВВП на душу населения</h3><p>ВВП, поделённый на число жителей. Показывает, насколько богато живут люди.</p></div>
+    <div class="card"><span class="ic">ИЧР</span><h3>Индекс человеческого развития</h3><p>Считает ООН: здоровье и продолжительность жизни, образование, доходы.</p></div>
+    <div class="card"><span class="ic">ТОП</span><h3>Конкурентоспособность</h3><p>Насколько страна умеет выгодно работать и привлекать бизнес. Об этом — дальше.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="slide-3">
+  <p class="kicker">Главное понятие</p>
+  <h2>Что такое конкурентоспособность страны</h2>
+  <p class="def">Это способность страны создавать условия, при которых экономика растёт, бизнес развивается, а жизнь людей становится лучше.</p>
+  <div class="two">
+    <div class="card"><span class="tag">сейчас главный</span><h3>Рейтинг IMD</h3><p>Составляет бизнес-школа IMD в Швейцарии, каждый год с 1989 года. В 2026 году в нём 70 стран.</p></div>
+    <div class="card"><span class="tag g">до 2019 года</span><h3>Индекс ВЭФ</h3><p>Всемирный экономический форум (Давос). В последнем выпуске 2019 года Казахстан был 55-м из 141 страны.</p></div>
+  </div>
+</section>
+
+<section class="slide photo" id="slide-4" style="background-image:url(img/train.jpg)">
+  <p class="kicker">Из чего складывается место</p>
+  <h2>Четыре группы факторов IMD</h2>
+  <div class="acc" id="acc">
+    <button aria-expanded="false"><b>1</b><h3>Экономика</h3><span class="pl">+</span></button>
+    <div class="ans"><p>Рост ВВП, торговля с другими странами, инвестиции, цены и занятость.</p></div>
+    <button aria-expanded="false"><b>2</b><h3>Работа государства</h3><span class="pl">+</span></button>
+    <div class="ans"><p>Бюджет, налоги, законы и то, насколько государство помогает бизнесу.</p></div>
+    <button aria-expanded="false"><b>3</b><h3>Работа бизнеса</h3><span class="pl">+</span></button>
+    <div class="ans"><p>Производительность, банки и финансы, умение компаний управлять и меняться.</p></div>
+    <button aria-expanded="false"><b>4</b><h3>Инфраструктура</h3><span class="pl">+</span></button>
+    <div class="ans"><p>Дороги и связь, наука и технологии, здравоохранение, образование, экология.</p></div>
+  </div>
+  <p class="credit">Поезд на вокзале Шымкента. Фото: Wikimedia Commons</p>
+</section>
+
+<section class="slide" id="slide-5">
+  <p class="kicker">Рейтинг IMD 2026</p>
+  <h2>Пятёрка самых конкурентоспособных</h2>
+  <div class="lead5">
+    <div class="c"><img src="img/singapore.jpg" alt="Сингапур, залив Марина-Бэй вечером"><span class="rk">1</span><div><h3>Сингапур</h3><p>Финансы, порт, техника</p></div></div>
+    <div class="c"><img src="img/hongkong.jpg" alt="Гонконг ночью с горы"><span class="rk">2</span><div><h3>Гонконг</h3><p>Банки и торговля</p></div></div>
+    <div class="c"><img src="img/zurich.jpg" alt="Цюрих, река Лиммат"><span class="rk">3</span><div><h3>Швейцария</h3><p>Банки, лекарства, часы</p></div></div>
+    <div class="c"><img src="img/taipei.jpg" alt="Тайбэй с высоты небоскрёба"><span class="rk">4</span><div><h3>Тайвань</h3><p>Микросхемы и электроника</p></div></div>
+    <div class="c"><img src="img/dubai.jpg" alt="Дубай и башня Бурдж-Халифа с моря"><span class="rk">5</span><div><h3>ОАЭ</h3><p>Нефть, транзит, туризм</p></div></div>
+  </div>
+  <p class="src">Фото: Basile Morin (CC BY-SA 4.0), Benh Lieu Song (CC BY-SA 4.0), Schuetze75 (CC BY-SA 4.0), othree (CC BY 2.0), Jpbowen (CC BY-SA 4.0)</p>
+</section>
+
+<section class="slide" id="slide-6">
+  <p class="kicker">Казахстан в рейтинге IMD</p>
+  <div class="kz">
+    <div style="display:grid;gap:22px">
+      <h2>Место Казахстана по годам</h2>
+      <div class="years" id="years" role="group" aria-label="Год рейтинга">
+        <button aria-pressed="false">2024</button><button aria-pressed="false">2025</button><button aria-pressed="true">2026</button>
+      </div>
+      <p class="note" id="ynote">Единственная страна СНГ в рейтинге. Балл — 65,4 из 100.</p>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="big"><b id="place">38</b><span id="of">место из 70 стран</span></div>
+      <div><div class="track" aria-hidden="true"><i id="dot"></i></div><div class="scale"><span>1 — лучшие</span><span id="last">70</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide-7">
+  <p class="kicker">Сильные стороны и задачи</p>
+  <h2>Что помогает Казахстану</h2>
+  <div class="st">
+    <div class="c"><img src="img/oil.jpg" alt="Нефтяные качалки в Мангистау"><div><h3>Природные богатства</h3><p>Нефть, газ, металлы; первое место в мире по добыче урана</p></div></div>
+    <div class="c"><img src="img/train.jpg" alt="Пассажирский поезд у вокзала"><div><h3>Транзит</h3><p>Пути между Китаем, Европой и Ближним Востоком</p></div></div>
+    <div class="c"><img src="img/harvest.jpg" alt="Поля Казахстана из космоса"><div><h3>Огромная территория</h3><p>9-я страна мира по площади, зерно на экспорт</p></div></div>
+  </div>
+  <h3>Над чем работать</h3>
+  <div class="work"><span>Меньше зависеть от нефти</span><span>Делать больше своей продукции</span><span>Повышать производительность</span><span>Развивать технологии</span></div>
+</section>
+
+<section class="slide photo" id="slide-8" style="background-image:url(img/almaty-night.jpg)">
+  <p class="kicker">Вывод</p>
+  <h2>Казахстан — в первой половине мирового рейтинга</h2>
+  <div class="chips"><span>34–38 место из ~70</span><span>Лидеры — Сингапур, Гонконг, Швейцария</span><span>Путь вверх — новые отрасли</span></div>
+  <p class="lead">Чтобы подняться выше, стране нужно меньше полагаться на сырьё и больше вкладывать в людей, технологии и бизнес.</p>
+  <h3 style="color:var(--gold)">Спасибо за внимание!</h3>
+  <p class="src">Источники: IMD World Competitiveness Ranking 2024–2026; WEF Global Competitiveness Report 2019; zakon.kz, informburo.kz. Фото: огни Алматы с МКС, NASA.</p>
+</section>
+
+</main>
+<nav class="nav"><button id="prev" aria-label="Назад">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Вперёд">›</button></nav>
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+dots.innerHTML=slides.map(()=>'<i></i>').join('');
+const marks=[...dots.children];
+let cur=0;
+const go=(i,now)=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({inline:'start',block:'nearest',behavior:now?'instant':'smooth'});};
+const mark=i=>{cur=i;marks.forEach((m,k)=>m.classList.toggle('on',k===i));const h='#slide-'+(i+1);if(location.hash!==h)history.replaceState(null,'',h);};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(slides.indexOf(e.target));});},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+const fromHash=()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m)go(+m[1]-1,true);};
+window.addEventListener('hashchange',fromHash);
+fromHash();mark(slides.indexOf(slides.find(s=>'#'+s.id===location.hash)||slides[0]));
+
+document.querySelectorAll('#acc button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')));
+
+const DATA=[
+  {place:35,of:67,note:'Рейтинг 2024 года: 67 стран.'},
+  {place:34,of:69,note:'Лучший результат за эти годы: Казахстан обошёл, например, Японию.'},
+  {place:38,of:70,note:'Единственная страна СНГ в рейтинге. Балл — 65,4 из 100.'}];
+const yb=[...document.querySelectorAll('#years button')];
+const show=k=>{const d=DATA[k];
+  document.getElementById('place').textContent=d.place;
+  document.getElementById('of').textContent='место из '+d.of+' стран';
+  document.getElementById('last').textContent=d.of;
+  document.getElementById('ynote').textContent=d.note;
+  document.getElementById('dot').style.left=(4+92*(d.place-1)/(d.of-1))+'%';
+  yb.forEach((b,i)=>b.setAttribute('aria-pressed',i===k?'true':'false'));};
+yb.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+show(2);
+}
+</script>
+</body>
+</html>
