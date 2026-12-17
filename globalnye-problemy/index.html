@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мировой опыт в решении глобальных проблем</title>
+<meta name="claude:search" content="Презентация из восьми слайдов по географии: мировой опыт в решении глобальных проблем человечества. Климат и озон, голод, болезни, мир и ядерная угроза, опыт Казахстана, Нидерландов и Испании, вывод. Большие настоящие фотографии, тёмный космический фон, крупные годы-решения.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный журнальный рассказ о том, как люди уже справлялись с большими бедами
+   IDEA: у каждой глобальной проблемы есть «год-решение» — дата, когда мир договорился и победил
+   PICTURE: настоящие фото на весь экран; на каждом слайде-кейсе крупный год шрифтом с засечками
+   COLOUR and TYPE: космос #070b14, текст #f1ede4, приглушённый #b3b9c6, океан #6cc4ff, рассвет #f0b46a;
+                    Playfair Display (заголовки, годы) + IBM Plex Sans (текст)
+   LAYOUT: горизонтальная листалка; фото-слайд = фото на весь экран + текст слева; кейс = фото + карточки с годами;
+           на телефоне всё в столбик */
+:root{--bg:#070b14;--ink:#f1ede4;--mute:#b3b9c6;--sea:#6cc4ff;--dawn:#f0b46a;--card:rgba(13,20,36,.82);--line:rgba(108,196,255,.28);
+--h1:clamp(34px,6vw,84px);--h2:clamp(28px,3.8vw,52px);--year:clamp(40px,4.6vw,64px);--t:clamp(16px,1.3vw,19px);--s:14px;
+--hf:"Playfair Display",Georgia,"Times New Roman",serif;--bf:"IBM Plex Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:var(--t)/1.55 var(--bf)}
+h1,h2,h3{font-family:var(--hf);margin:0;line-height:1.08;text-wrap:balance;hyphens:manual;overflow-wrap:normal;word-break:normal}
+h1{font-size:var(--h1);font-weight:800}h2{font-size:var(--h2);font-weight:800}
+h3{font-family:var(--bf);font-size:clamp(17px,1.45vw,20px);font-weight:600;line-height:1.25}
+p{margin:0}b{color:var(--ink)}
+em{font-style:italic;color:var(--dawn)}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow-y:auto;overflow-x:hidden;
+padding:clamp(28px,5vw,72px) max(6vw,20px) 96px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.4vw,30px)}
+.kicker{color:var(--dawn);font-weight:600;font-size:var(--s);letter-spacing:.14em;text-transform:uppercase}
+.lead{color:var(--mute);max-width:54ch}
+.credit{position:absolute;right:max(6vw,20px);bottom:72px;font-size:12px;color:rgba(241,237,228,.55);max-width:60%;text-align:right}
+/* фото на весь экран */
+.photo{background:var(--bg) center/cover no-repeat}
+.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,20,.94) 0%,rgba(7,11,20,.78) 42%,rgba(7,11,20,.2) 100%);pointer-events:none}
+.photo>*{position:relative;max-width:660px}
+.photo>.credit{position:absolute;top:26px;bottom:auto}
+/* обложка и финал: круглая Земля справа */
+.cover{background:#000}
+.globe{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);width:min(62vw,96vh);aspect-ratio:1;object-fit:cover}
+.cover>*:not(.globe):not(.credit){position:relative;max-width:min(640px,52vw)}
+/* год-решение */
+.year{font-family:var(--hf);font-size:var(--year);font-weight:800;line-height:1;color:var(--sea)}
+.year.warm{color:var(--dawn)}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:grid;gap:10px;align-content:start;backdrop-filter:blur(6px)}
+.card p{color:var(--mute);font-size:17px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,4vw,60px);align-items:center}
+.split>img,.frame img{width:100%;height:clamp(260px,62vh,600px);object-fit:cover;border-radius:22px}
+.stack{display:grid;gap:clamp(16px,2vw,24px)}
+/* список проблем */
+.problems{display:grid;max-width:760px}
+.problems div{display:grid;grid-template-columns:3.2rem 1fr;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.problems div:last-child{border-bottom:1px solid var(--line)}
+.problems span{font-family:var(--hf);font-size:30px;font-weight:800;color:var(--sea);line-height:1}
+.problems p{color:var(--mute);font-size:var(--t)}
+/* портрет-вставка */
+.person{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
+.person img{width:120px;height:150px;object-fit:cover;object-position:50% 20%;border-radius:14px;border:1px solid var(--line)}
+/* фото-карточки стран */
+.trio{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.place{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr}
+.place img{width:100%;height:clamp(170px,30vh,300px);object-fit:cover;display:block}
+.place div{padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
+.place .year{font-size:clamp(30px,2.8vw,40px)}
+.place p{color:var(--mute);font-size:15px;line-height:1.45}
+.place small{font-size:12px;color:rgba(241,237,228,.5)}
+/* вывод: мозаика фото всех кейсов */
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:720px;justify-self:end;width:100%}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
+.lessons{display:grid;gap:12px;max-width:640px}
+.lessons div{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline}
+.lessons span{font-family:var(--hf);font-size:26px;font-weight:800;color:var(--dawn)}
+.thanks{font-family:var(--hf);font-style:italic;font-size:clamp(24px,2.4vw,34px);color:var(--sea)}
+/* навигация */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;z-index:5;pointer-events:none}
+.nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,20,.8);color:var(--ink);font-size:20px;cursor:pointer}
+.nav button:focus-visible{outline:2px solid var(--dawn);outline-offset:2px}
+.dots{display:flex;gap:7px;pointer-events:auto}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(241,237,228,.3)}.dots i.on{background:var(--dawn);width:22px;border-radius:4px}
+@media(max-width:900px){.trio{grid-template-columns:1fr}.place{grid-template-columns:42% 1fr;grid-template-rows:none}.place img{height:100%;min-height:170px}}
+@media(max-width:700px){
+.slide{justify-content:flex-start;padding-top:36px}
+.split{grid-template-columns:1fr}.split>img,.frame img{height:230px}
+.photo::before{background:linear-gradient(0deg,rgba(7,11,20,.96) 0%,rgba(7,11,20,.82) 65%,rgba(7,11,20,.45) 100%)}
+.photo{justify-content:flex-start}.photo>:first-child{margin-top:auto}.photo>.credit{position:static}
+.globe{position:relative;right:auto;top:auto;transform:none;width:min(78vw,320px);margin:0 auto;order:-1}
+.cover>*:not(.globe):not(.credit){max-width:100%}
+.cover{justify-content:flex-start}
+.place{grid-template-columns:1fr}.place img{height:170px}
+.end{grid-template-columns:1fr}
+.credit{position:static;text-align:left;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<section class="slide cover" id="slide-1">
+  <img class="globe" src="img/earth.jpg" alt="Земля из космоса: Африка, Аравия и Антарктида">
+  <p class="kicker">География</p>
+  <h1>Мировой опыт в решении глобальных проблем человечества</h1>
+  <p class="lead">Как страны вместе справлялись с бедами, которые одной стране не под силу</p>
+  <p class="credit">«Голубой мрамор», снимок экипажа «Аполлона-17», 1972. Фото: NASA</p>
+</section>
+
+<section class="slide photo" id="slide-2" style="background-image:url(img/earthrise-wide.jpg);background-color:#000;background-position:right center">
+  <p class="kicker">Что это такое</p>
+  <h2>Глобальные проблемы касаются всей планеты</h2>
+  <p class="lead">Их нельзя решить в одиночку: загрязнённый воздух и болезни не знают границ.</p>
+  <div class="problems">
+    <div><span>1</span><p><b>Экология и климат</b> — потепление, озоновая дыра, загрязнение</p></div>
+    <div><span>2</span><p><b>Продовольствие</b> — голод в бедных странах</p></div>
+    <div><span>3</span><p><b>Здоровье</b> — эпидемии опасных болезней</p></div>
+    <div><span>4</span><p><b>Мир</b> — войны и угроза ядерного оружия</p></div>
+    <div><span>5</span><p><b>Ресурсы</b> — нехватка пресной воды, энергии</p></div>
+  </div>
+  <p class="credit">«Восход Земли» над Луной, снимок «Аполлона-8», 1968. Фото: NASA</p>
+</section>
+
+<section class="slide photo" id="slide-3" style="background-image:url(img/cop21.jpg);background-position:70% center">
+  <p class="kicker">Экология и климат</p>
+  <h2>Мир договорился беречь атмосферу</h2>
+  <div class="facts">
+    <div class="card"><span class="year">1987</span><h3>Монреальский протокол</h3><p>Страны запретили вещества, которые разрушают озоновый слой. Дыра над Антарктидой уменьшается и, по оценкам учёных, затянется к 2060-м годам.</p></div>
+    <div class="card"><span class="year">2015</span><h3>Парижское соглашение</h3><p>Почти все страны мира обещали сокращать выбросы, чтобы потепление осталось ниже 2 °C.</p></div>
+  </div>
+  <p class="credit">Главы делегаций на климатической конференции в Париже, 2015. Фото: Wikimedia Commons</p>
+</section>
+
+<section class="slide photo" id="slide-4" style="background-image:url(img/wheat.jpg)">
+  <p class="kicker">Продовольствие</p>
+  <h2>«Зелёная революция» против голода</h2>
+  <div class="card person">
+    <img src="img/borlaug.jpg" alt="Норман Борлоуг, 2004 год">
+    <div class="stack" style="gap:8px"><h3>Норман Борлоуг</h3><p>Учёный вывел урожайные сорта пшеницы. В Мексике, Индии и Пакистане урожаи выросли в разы.</p></div>
+  </div>
+  <div class="facts">
+    <div class="card"><span class="year warm">1970</span><p>Борлоуг получил Нобелевскую премию мира: его работа спасла от голода миллионы людей.</p></div>
+    <div class="card"><span class="year warm">2020</span><p>Нобелевскую премию мира получила Всемирная продовольственная программа ООН, которая кормит людей в зонах голода.</p></div>
+  </div>
+  <p class="credit">Пшеничное поле. Портрет: Ben Zinner, USAID. Фото: Wikimedia Commons</p>
+</section>
+
+<section class="slide" id="slide-5">
+  <div class="split">
+    <div class="stack">
+      <p class="kicker">Здоровье</p>
+      <h2>Вакцины победили страшные болезни</h2>
+      <div class="card"><span class="year">1980</span><h3>Оспа побеждена</h3><p>ВОЗ объявила, что оспы на Земле больше нет. Это первая болезнь, которую человечество уничтожило полностью.</p></div>
+      <div class="card"><span class="year">−99%</span><h3>Полиомиелит почти исчез</h3><p>С 1988 года число заболевших в мире сократилось больше чем на 99% благодаря массовой вакцинации детей.</p></div>
+    </div>
+    <div class="frame"><img src="img/polio.jpg" alt="Врач делает прививку мальчику в больнице Могадишо"><p class="credit" style="position:static;text-align:left;max-width:none;margin-top:10px">Прививка от полиомиелита, Сомали. Фото: армия США, Wikimedia Commons</p></div>
+  </div>
+</section>
+
+<section class="slide photo" id="slide-6" style="background-image:url(img/ga.jpg)">
+  <p class="kicker">Мир и безопасность</p>
+  <h2>Как мир защищается от войны</h2>
+  <div class="facts">
+    <div class="card"><span class="year">1945</span><h3>Создана ООН</h3><p>Организация, где страны решают споры переговорами. Сегодня в ней 193 государства.</p></div>
+    <div class="card"><span class="year">1968</span><h3>Договор о нераспространении</h3><p>Страны договорились не распространять ядерное оружие.</p></div>
+  </div>
+  <div class="card person">
+    <img src="img/crater.jpg" alt="Воронка с водой на бывшем Семипалатинском полигоне" style="object-position:center">
+    <div class="stack" style="gap:8px"><h3><em>1991</em> — Казахстан закрыл Семипалатинский полигон</h3><p>По инициативе Казахстана ООН объявила 29 августа Международным днём действий против ядерных испытаний.</p></div>
+  </div>
+  <p class="credit">Зал Генеральной Ассамблеи ООН, Нью-Йорк. Фото: Patrick Gruban. Воронка на полигоне: CTBTO</p>
+</section>
+
+<section class="slide" id="slide-7">
+  <p class="kicker">Опыт разных стран</p>
+  <h2>Как страны решают свои проблемы</h2>
+  <div class="trio">
+    <div class="place"><img src="img/kokaral.jpg" alt="Плотина Кокарал отделяет Северный Арал, снимок со спутника">
+      <div><span class="year">2005</span><h3>Казахстан спас Малый Арал</h3><p>Плотина Кокарал задержала воду Сырдарьи. Море стало глубже, вернулась рыба и рыбаки.</p><small>Снимок: Sentinel-2, ESA</small></div></div>
+    <div class="place"><img src="img/ooster.jpg" alt="Штормовой барьер Остерсхелдекеринг в Нидерландах">
+      <div><span class="year">1986</span><h3>Нидерланды защитились от моря</h3><p>После наводнения 1953 года построили «Дельта-проект» — дамбы и штормовые ворота.</p><small>Барьер Остерсхелдекеринг. Фото: Wikimedia Commons</small></div></div>
+    <div class="place"><img src="img/ro.jpg" alt="Трубы опреснительного завода Эль-Прат под Барселоной">
+      <div><span class="year">2009</span><h3>Испания делает воду из моря</h3><p>Завод Эль-Прат опресняет морскую воду для Барселоны. Так же решают проблему Израиль и ОАЭ.</p><small>Фото: James Grellier, Wikimedia Commons</small></div></div>
+  </div>
+</section>
+
+<section class="slide" id="slide-8">
+  <div class="end">
+    <div class="stack">
+      <p class="kicker">Вывод</p>
+      <h2>Глобальные проблемы можно решить</h2>
+      <div class="lessons">
+        <div><span>1</span><p><b>Договариваться.</b> Озон и оспу победили, когда страны действовали вместе.</p></div>
+        <div><span>2</span><p><b>Опираться на науку.</b> Новые сорта, вакцины и технологии меняют жизнь миллионов.</p></div>
+        <div><span>3</span><p><b>Начинать с себя.</b> Беречь воду и энергию, сортировать мусор, делать прививки.</p></div>
+      </div>
+      <p class="thanks">Спасибо за внимание!</p>
+    </div>
+    <div class="mosaic" aria-hidden="true">
+      <img src="img/wheat.jpg" alt=""><img src="img/cop21.jpg" alt=""><img src="img/polio.jpg" alt="">
+      <img src="img/ga.jpg" alt=""><img src="img/kokaral.jpg" alt=""><img src="img/ooster.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="nav"><button id="prev" aria-label="Назад">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Вперёд">›</button></nav>
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+dots.innerHTML=slides.map(()=>'<i></i>').join('');
+const marks=[...dots.children];
+let cur=0;
+const go=(i,now)=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({inline:'start',block:'nearest',behavior:now?'instant':'smooth'});};
+const mark=i=>{cur=i;marks.forEach((m,k)=>m.classList.toggle('on',k===i));const h='#slide-'+(i+1);if(location.hash!==h)history.replaceState(null,'',h);};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(slides.indexOf(e.target));});},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+const fromHash=()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m)go(+m[1]-1,true);};
+window.addEventListener('hashchange',fromHash);
+fromHash();mark(slides.indexOf(slides.find(s=>'#'+s.id===location.hash)||slides[0]));
+}
+</script>
+</body>
+</html>
