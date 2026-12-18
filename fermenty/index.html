@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роль и применение ферментов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Дизайн-система «лабораторный журнал»
+   шрифты: Prata — заголовки, Golos Text — текст
+   палитра: бумага #f3eee2, чернила #1c2b29, фермент #1f7a5c, субстрат #d98e2b, денатурация #c4533a
+   блоки: карточки с тонкой рамкой 1px, скругление 14px, без теней; схемы — линейные SVG */
+:root{
+  --paper:#f3eee2;--ink:#1c2b29;--muted:#5f6b66;--line:#d3c9b3;
+  --green:#1f7a5c;--green-l:#d6e9df;--amber:#d98e2b;--amber-l:#f6e2c2;--red:#c4533a;
+  --t-hero:clamp(2.3rem,5.6vw,5rem);
+  --t-h2:clamp(1.6rem,3.3vw,3.4rem);
+  --t-h3:clamp(1.02rem,1.45vw,1.45rem);
+  --t-body:clamp(.93rem,1.1vw,1.25rem);
+  --t-cap:clamp(.72rem,.8vw,.92rem);
+  --pad:clamp(1.2rem,4.5vw,4.5rem);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper);color:var(--ink)}
+body{font:400 var(--t-body)/1.55 "Golos Text",system-ui,sans-serif;overflow:hidden;hyphens:manual;overflow-wrap:normal;word-break:normal}
+h1,h2{font-family:"Prata",Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:var(--t-hero)}
+h2{font-size:var(--t-h2);margin-bottom:.35em}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.3;text-wrap:balance}
+.cap{font-size:var(--t-cap);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+b,strong{font-weight:600}
+.g{color:var(--green)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+
+#deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100vw;height:100dvh;scroll-snap-align:start;overflow-y:auto;padding:var(--pad);padding-bottom:calc(var(--pad) + 3rem);position:relative;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:34px 34px;background-position:-1px -1px}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(243,238,226,.9),rgba(243,238,226,.97) 70%);pointer-events:none}
+.inner{position:relative;max-width:1500px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(1rem,2.2vw,2rem)}
+.num{font-family:"Prata",serif;color:var(--green);font-size:var(--t-h3);margin-bottom:.3rem}
+.lead{max-width:62ch;color:#33433f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,3rem);align-items:center}
+.card{background:#fbf8f1;border:1px solid var(--line);border-radius:var(--r);padding:clamp(.9rem,1.6vw,1.4rem)}
+.chip{display:inline-flex;align-items:center;gap:.4em;padding:.45em .95em;border:1px solid var(--line);border-radius:99px;background:#fbf8f1;font-weight:500;transition:.25s}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip:focus-visible,.flip:focus-visible,.tl button:focus-visible,.opt:focus-visible,.subs button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* навигация */
+.nav{position:fixed;bottom:clamp(.8rem,2vw,1.4rem);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;background:rgba(251,248,241,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:.35rem .5rem;z-index:5}
+.nav button{width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;color:var(--green)}
+.nav button:hover{background:var(--green-l)}
+#dots{display:flex;gap:.4rem}
+#dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.3s}
+#dots i.on{background:var(--green);width:22px;border-radius:4px}
+
+/* 1 обложка */
+.cover .inner{display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
+.cover h1 em{font-style:normal;color:var(--green)}
+.cover .lead{margin-top:1.2rem;font-size:var(--t-h3)}
+.cover svg{width:100%;max-height:70vh}
+.spin{transform-origin:center;transform-box:fill-box;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+.sub-in{animation:dock 5s ease-in-out infinite}
+@keyframes dock{0%,15%{transform:translate(120px,-90px);opacity:0}30%{opacity:1}45%,60%{transform:translate(0,0)}85%,100%{transform:translate(120px,-90px);opacity:0}}
+
+/* 2 энергия */
+.facts{display:grid;gap:.9rem}
+.fact{display:grid;grid-template-columns:clamp(4.6rem,7vw,7.6rem) 1fr;gap:.9rem;align-items:start}
+.fact .big{font-family:"Prata",serif;font-size:var(--t-h2);color:var(--green);line-height:1}
+.toggle{display:flex;gap:.5rem;margin-bottom:.8rem;flex-wrap:wrap}
+#energy{width:100%}
+#energy path.curve{fill:none;stroke-width:3.5;stroke-linecap:round;transition:opacity .5s}
+#energy .bar{transition:all .6s cubic-bezier(.6,0,.3,1)}
+
+/* 3 ключ и замок */
+.lk{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1rem,3vw,3rem);align-items:center}
+#lock{width:100%;max-height:52vh}
+.subs{display:flex;gap:.8rem;flex-wrap:wrap}
+.subs button{width:3.6rem;height:3.6rem;border-radius:12px;border:1px solid var(--line);background:#fbf8f1;display:grid;place-items:center;transition:.2s}
+.subs button:hover{border-color:var(--amber)}
+.subs svg{width:2rem;height:2rem}
+#lkMsg{min-height:3.2em;margin:.8rem 0}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.steps{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;font-family:"Prata",serif;font-size:var(--t-h3)}
+.steps span{padding:.2em .6em;border-radius:8px;transition:.3s}
+.steps span.on{background:var(--amber-l)}
+
+/* 4 условия */
+#curve{width:100%}
+input[type=range]{width:100%;accent-color:var(--green);margin-top:.6rem}
+#tRead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.6rem}
+#tVal{font-family:"Prata",serif;font-size:var(--t-h2);color:var(--green);line-height:1;transition:color .3s}
+#tTxt{text-align:right;max-width:32ch}
+.ph{position:relative;height:2.6rem;border-radius:8px;background:linear-gradient(90deg,#d65a3a,#e39a3a,#e8c84a,#9cc35a,#3d9a74,#3a7ea8,#5b5aa6);margin:2.4rem 0 3rem}
+.ph .m{position:absolute;width:2px;background:var(--ink)}
+.ph .m span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:var(--t-cap);font-weight:600}
+.ph .m.dn{top:-.4rem;height:3.4rem}.ph .m.dn span{top:3.6rem}
+.ph .m.up{top:-.8rem;height:3.4rem}.ph .m.up span{top:-1.5rem}
+.ph .sc{position:absolute;bottom:-1.3rem;font-size:var(--t-cap);color:var(--muted);transform:translateX(-50%)}
+
+/* 5 карточки */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7rem,1.4vw,1.2rem)}
+.flip{perspective:1000px;height:clamp(15rem,40vh,20rem);text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);border:1px solid var(--line);padding:clamp(.9rem,1.5vw,1.3rem);display:flex;flex-direction:column;gap:.5rem}
+.front{background:#fbf8f1;transition:visibility 0s .35s}
+.back{background:var(--green);border-color:var(--green);color:#f3eee2;transform:rotateY(180deg);visibility:hidden;transition:visibility 0s .35s}
+.flip.on .front{visibility:hidden}
+.flip.on .back{visibility:visible}
+.front svg{width:56px;height:56px;margin-bottom:auto}
+.back .cap{color:#bfe0d1}
+
+/* 6 промышленность */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.pane{display:none;grid-template-columns:.8fr 1.2fr;gap:clamp(1rem,3vw,2.6rem);align-items:center}
+.pane.on{display:grid;animation:fade .45s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.pane svg{width:100%;max-height:42vh}
+.rows{display:grid;gap:.7rem}
+.row{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.row:last-child{border:0;padding-bottom:0}
+.row b{color:var(--green)}
+
+/* 7 медицина + хронология */
+.med{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.7rem,1.4vw,1.2rem)}
+.med .card h3{margin:.4rem 0 .3rem}
+.tl{position:relative;display:flex;justify-content:space-between}
+.tl::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.tl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5rem;font-family:"Prata",serif;font-size:var(--t-h3);color:var(--muted)}
+.tl button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--line);transition:.3s}
+.tl button.on{color:var(--green)}
+.tl button.on::before{background:var(--green);border-color:var(--green);transform:scale(1.35)}
+#tlTxt{min-height:4.8em;margin-top:1rem}
+
+/* 8 вывод */
+.end{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,3rem);align-items:start}
+.take{display:grid;gap:1rem;counter-reset:t}
+.take li{list-style:none;display:grid;grid-template-columns:2ch 1fr;gap:.9rem;counter-increment:t}
+.take li::before{content:counter(t);font-family:"Prata",serif;font-size:var(--t-h2);color:var(--green);line-height:1}
+.q{margin-bottom:1rem}
+.q h3{margin-bottom:.5rem}
+.opts{display:flex;gap:.5rem;flex-wrap:wrap}
+.opt{padding:.45em .95em;border:1px solid var(--line);border-radius:10px;background:#fbf8f1;transition:.25s}
+.opt:hover{border-color:var(--green)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#fff}
+.opt.no{background:#f3d9d1;border-color:var(--red);color:var(--red)}
+.q .why{font-size:var(--t-cap);color:var(--muted);margin-top:.4rem;min-height:1.3em}
+#score{font-family:"Prata",serif;font-size:var(--t-h3);color:var(--green)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.seen .reveal{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .cover .inner,.grid2,.lk,.pane.on,.end{grid-template-columns:1fr}
+  .cover svg{max-height:34vh;order:-1}
+  .cover .inner{align-content:center;gap:1rem}
+  .flips{grid-template-columns:1fr 1fr}
+  .flip{height:18rem}
+  .back p{font-size:.88rem;line-height:1.45}
+  .med{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:.2rem}
+  .inner{justify-content:flex-start}
+  .tl button{font-size:.85rem}
+  #tTxt{text-align:left}
+  .pane svg{max-height:22vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<main id="deck">
+
+<!-- 1 -->
+<section class="slide cover" id="slide-1">
+<div class="inner">
+  <div>
+    <p class="cap reveal">Биологические катализаторы</p>
+    <h1 class="reveal">Роль и&nbsp;применение <em>ферментов</em></h1>
+    <p class="lead reveal">Белки, без которых не&nbsp;идёт ни&nbsp;одна реакция в&nbsp;клетке, — и&nbsp;которые человек научился использовать: от&nbsp;сыра до&nbsp;генной инженерии.</p>
+  </div>
+  <svg viewBox="0 0 420 380" aria-hidden="true">
+    <g fill="none" stroke="#d3c9b3" stroke-width="1"><circle cx="210" cy="190" r="170"/><circle cx="210" cy="190" r="120" stroke-dasharray="3 6"/></g>
+    <g class="spin">
+      <path d="M90 240 C70 150 120 85 200 85 C250 85 275 110 280 140 L250 160 L280 195 C300 260 240 300 175 295 C125 290 100 275 90 240Z" fill="#1f7a5c"/>
+      <g fill="#f3eee2" opacity=".18"><circle cx="150" cy="150" r="9"/><circle cx="185" cy="125" r="6"/><circle cx="135" cy="205" r="7"/><circle cx="175" cy="240" r="10"/><circle cx="215" cy="220" r="5"/></g>
+      <g class="sub-in"><path d="M253 160 L290 135 L290 187Z" fill="#d98e2b"/><path d="M290 135 L322 150 L322 180 L290 187Z" fill="#e9b264"/></g>
+    </g>
+    <text x="210" y="372" text-anchor="middle" font-family="Golos Text" font-size="13" fill="#5f6b66">фермент + субстрат → продукт</text>
+  </svg>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="slide-2">
+<div class="inner">
+  <div><p class="num reveal">01 — Что это</p><h2 class="reveal">Ферменты — ускорители реакций</h2>
+  <p class="lead reveal">Ферменты (энзимы) — белки-катализаторы. Они снижают энергию, которую нужно «вложить», чтобы реакция началась, и&nbsp;сами при этом не&nbsp;расходуются.</p></div>
+  <div class="grid2">
+    <div class="facts">
+      <div class="fact reveal"><span class="big">10⁶+</span><p>Во&nbsp;столько раз и&nbsp;больше фермент может ускорить реакцию: то, что шло бы годами, проходит за&nbsp;доли секунды.</p></div>
+      <div class="fact reveal"><span class="big">1:1</span><p><b>Специфичность</b>: каждый фермент узнаёт «свой» субстрат и&nbsp;катализирует определённую реакцию.</p></div>
+      <div class="fact reveal"><span class="big">37°</span><p>Работают в&nbsp;мягких условиях организма — без высоких температур и&nbsp;давления, как на&nbsp;заводе.</p></div>
+    </div>
+    <div class="card reveal">
+      <div class="toggle"><button class="chip" data-e="0">Без фермента</button><button class="chip on" data-e="1">С ферментом</button></div>
+      <svg id="energy" viewBox="0 0 460 280" role="img" aria-label="Энергия реакции с ферментом и без">
+        <line x1="40" y1="20" x2="40" y2="245" stroke="#1c2b29"/><line x1="40" y1="245" x2="445" y2="245" stroke="#1c2b29"/>
+        <text x="14" y="140" transform="rotate(-90 14 140)" text-anchor="middle" font-size="12" fill="#5f6b66">энергия</text>
+        <text x="440" y="265" text-anchor="end" font-size="12" fill="#5f6b66">ход реакции →</text>
+        <path class="curve" id="cNo" d="M50 180 C120 180 150 40 220 40 C290 40 320 215 435 215" stroke="#c4533a" stroke-dasharray="7 6"/>
+        <path class="curve" id="cYes" d="M50 180 C130 180 160 120 220 120 C280 120 320 215 435 215" stroke="#1f7a5c"/>
+        <line x1="50" y1="180" x2="250" y2="180" stroke="#d3c9b3" stroke-dasharray="3 4"/>
+        <line class="bar" id="eaBar" x1="232" y1="180" x2="232" y2="120" stroke="#d98e2b" stroke-width="3"/>
+        <text class="bar" id="eaTxt" x="244" y="156" font-size="14" font-weight="600" fill="#b06d14">барьер ниже</text>
+        <text x="55" y="200" font-size="12" fill="#5f6b66">исходные вещества</text>
+        <text x="435" y="236" text-anchor="end" font-size="12" fill="#5f6b66">продукты</text>
+      </svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="slide-3">
+<div class="inner">
+  <div><p class="num reveal">02 — Как работают</p><h2 class="reveal">Ключ и&nbsp;замок</h2></div>
+  <div class="lk">
+    <div class="card reveal">
+      <svg id="lock" viewBox="0 0 520 300" role="img" aria-label="Фермент и субстраты разной формы">
+        <path d="M40 260 C30 150 70 70 170 60 C250 55 320 80 330 120 L270 150 L330 180 C320 240 230 280 140 280 C90 280 45 280 40 260Z" fill="#1f7a5c"/>
+        <text x="120" y="215" text-anchor="middle" fill="#f3eee2" font-size="16" font-family="Prata">фермент</text>
+        <text x="262" y="155" text-anchor="end" fill="#cfe6db" font-size="13">активный центр →</text>
+        <g id="subst"></g>
+        <g id="prods"></g>
+      </svg>
+    </div>
+    <div>
+      <p class="reveal">У&nbsp;фермента есть <b>активный центр</b> — участок, куда входит только молекула подходящей формы. Эту модель предложил Эмиль Фишер в&nbsp;1894&nbsp;году. Позже Дэниел Кошланд (1958) показал, что центр ещё и&nbsp;слегка «подстраивается» под субстрат.</p>
+      <div class="subs reveal" style="margin-top:1rem">
+        <button data-s="circle" aria-label="Круглая молекула"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#d98e2b"/></svg></button>
+        <button data-s="square" aria-label="Квадратная молекула"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="3" fill="#d98e2b"/></svg></button>
+        <button data-s="tri" aria-label="Клиновидная молекула"><svg viewBox="0 0 40 40"><path d="M4 20 L36 6 L36 34Z" fill="#d98e2b"/></svg></button>
+      </div>
+      <p id="lkMsg" aria-live="polite"></p>
+      <div class="steps reveal" aria-hidden="true"><span data-k="0">Ф + С</span>→<span data-k="1">ФС</span>→<span data-k="2">Ф + П</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="slide-4">
+<div class="inner">
+  <div><p class="num reveal">03 — Условия</p><h2 class="reveal">Температура и&nbsp;кислотность</h2>
+  <p class="lead reveal">Фермент — белок, поэтому его форма хрупкая. При перегреве или «чужой» кислотности активный центр разрушается — это <b>денатурация</b>.</p></div>
+  <div class="grid2">
+    <div class="card reveal">
+      <p class="cap">Активность фермента человека</p>
+      <svg id="curve" viewBox="0 0 460 200" role="img" aria-label="Зависимость активности от температуры">
+        <line x1="30" y1="175" x2="450" y2="175" stroke="#1c2b29"/>
+        <path id="tPath" fill="none" stroke="#1f7a5c" stroke-width="3.5" stroke-linecap="round"/>
+        <g font-size="11" fill="#5f6b66" text-anchor="middle"><text x="30" y="192">0°</text><text x="135" y="192">20°</text><text x="240" y="192">40°</text><text x="345" y="192">60°</text><text x="450" y="192">80°</text></g>
+        <circle id="tDot" r="8" fill="#d98e2b" stroke="#fbf8f1" stroke-width="3"/>
+      </svg>
+      <input id="tIn" type="range" min="0" max="80" value="37" aria-label="Температура">
+      <div id="tRead"><span id="tVal">37°</span><span id="tTxt"></span></div>
+    </div>
+    <div class="reveal">
+      <h3>У каждого фермента — своя среда (pH)</h3>
+      <div class="ph">
+        <span class="sc" style="left:0">0</span><span class="sc" style="left:50%">7</span><span class="sc" style="left:100%">14</span>
+        <div class="m dn" style="left:12.5%"><span>пепсин · 1,5–2</span></div>
+        <div class="m up" style="left:48.5%"><span>амилаза · ~6,8</span></div>
+        <div class="m dn" style="left:57%"><span>трипсин · ~8</span></div>
+      </div>
+      <p>Пепсин работает в&nbsp;кислом желудке, трипсин — в&nbsp;слабощелочном кишечнике. Поэтому пища переваривается по&nbsp;этапам: каждый фермент включается в&nbsp;своём месте.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="slide-5">
+<div class="inner">
+  <div><p class="num reveal">04 — Роль в организме</p><h2 class="reveal">Без них жизнь остановится</h2></div>
+  <div class="flips reveal">
+    <button class="flip"><div class="in">
+      <div class="face front"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#f6e2c2"/><path d="M14 30 Q28 44 42 30" stroke="#d98e2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg><h3>Амилаза</h3><p class="cap">Ротовая полость</p></div>
+      <div class="face back"><p class="cap">Что делает</p><p>Начинает расщеплять крахмал до&nbsp;сахаров. Поэтому хлеб, если долго жевать, кажется сладковатым.</p></div>
+    </div></button>
+    <button class="flip"><div class="in">
+      <div class="face front"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#d6e9df"/><path d="M18 16 C10 30 20 44 32 42 C44 40 44 24 36 18 C30 14 26 22 18 16Z" fill="#1f7a5c"/></svg><h3>Пепсин</h3><p class="cap">Желудок</p></div>
+      <div class="face back"><p class="cap">Что делает</p><p>Расщепляет белки пищи на&nbsp;короткие цепочки. Работает только в&nbsp;сильно кислой среде.</p></div>
+    </div></button>
+    <button class="flip"><div class="in">
+      <div class="face front"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#f6e2c2"/><g fill="#d98e2b"><circle cx="20" cy="22" r="5"/><circle cx="34" cy="18" r="3.5"/><circle cx="36" cy="33" r="6"/><circle cx="22" cy="37" r="3"/></g></svg><h3>Каталаза</h3><p class="cap">Печень и&nbsp;почти все клетки</p></div>
+      <div class="face back"><p class="cap">Что делает</p><p>Разлагает вредную перекись водорода на&nbsp;воду и&nbsp;кислород — миллионы молекул в&nbsp;секунду. Отсюда пена, если налить перекись на&nbsp;ранку.</p></div>
+    </div></button>
+    <button class="flip"><div class="in">
+      <div class="face front"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#d6e9df"/><path d="M20 10 C36 20 20 36 36 46 M36 10 C20 20 36 36 20 46" stroke="#1f7a5c" stroke-width="3" fill="none"/></svg><h3 style="white-space:nowrap">ДНК-полимераза</h3><p class="cap">Ядро клетки</p></div>
+      <div class="face back"><p class="cap">Что делает</p><p>Копирует ДНК перед делением клетки. Без неё не&nbsp;было бы роста, заживления ран и&nbsp;наследственности.</p></div>
+    </div></button>
+  </div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="slide-6">
+<div class="inner">
+  <div><p class="num reveal">05 — Промышленность</p><h2 class="reveal">Ферменты на&nbsp;службе человека</h2></div>
+  <div class="tabs reveal">
+    <button class="chip on" data-t="0">Еда</button><button class="chip" data-t="1">Стирка</button><button class="chip" data-t="2">Ткани и бумага</button><button class="chip" data-t="3">Энергия</button>
+  </div>
+  <div class="reveal">
+    <div class="pane on">
+      <svg viewBox="0 0 300 220" aria-hidden="true"><path d="M30 170 L150 60 L270 170Z" fill="#e9b264"/><path d="M30 170 L270 170 L270 195 L30 195Z" fill="#d98e2b"/><g fill="#f3eee2"><circle cx="120" cy="140" r="12"/><circle cx="175" cy="120" r="8"/><circle cx="200" cy="155" r="10"/><circle cx="150" cy="95" r="6"/></g></svg>
+      <div class="rows">
+        <div class="row"><b>Сыр</b><p>Химозин (сычужный фермент) сворачивает белок молока — с&nbsp;этого начинается сыр.</p></div>
+        <div class="row"><b>Хлеб</b><p>Амилазы превращают крахмал муки в&nbsp;сахар: дрожжам есть чем питаться, тесто лучше поднимается.</p></div>
+        <div class="row"><b>Соки</b><p>Пектиназы делают сок прозрачным и&nbsp;помогают выжать больше из&nbsp;фруктов.</p></div>
+        <div class="row"><b>Безлактозное молоко</b><p>Лактаза заранее расщепляет молочный сахар — для тех, кто его не&nbsp;переносит.</p></div>
+      </div>
+    </div>
+    <div class="pane">
+      <svg viewBox="0 0 300 220" aria-hidden="true"><rect x="60" y="30" width="180" height="170" rx="16" fill="#1f7a5c"/><circle cx="150" cy="120" r="55" fill="#d6e9df"/><circle cx="150" cy="120" r="38" fill="none" stroke="#1f7a5c" stroke-width="3" stroke-dasharray="10 8"/><circle cx="85" cy="50" r="6" fill="#d6e9df"/></svg>
+      <div class="rows">
+        <div class="row"><b>Протеазы</b><p>Убирают белковые пятна: кровь, траву, яйцо.</p></div>
+        <div class="row"><b>Липазы</b><p>Расщепляют жир и&nbsp;масло на&nbsp;ткани.</p></div>
+        <div class="row"><b>Амилазы</b><p>Справляются с&nbsp;пятнами от&nbsp;каши, соусов, шоколада.</p></div>
+        <div class="row"><b>Итог</b><p>Хорошо стирает даже при 30–40&nbsp;°C — меньше тратится электричества.</p></div>
+      </div>
+    </div>
+    <div class="pane">
+      <svg viewBox="0 0 300 220" aria-hidden="true"><path d="M95 25 L205 25 L215 200 L162 200 L150 90 L138 200 L85 200Z" fill="#3a6f8f"/><path d="M95 25 L205 25 L206 45 L94 45Z" fill="#2c5670"/><g fill="#9cc0d6" opacity=".7"><circle cx="120" cy="120" r="9"/><circle cx="185" cy="150" r="12"/><circle cx="110" cy="170" r="6"/><circle cx="190" cy="80" r="7"/></g></svg>
+      <div class="rows">
+        <div class="row"><b>Целлюлазы</b><p>Дают джинсам эффект «варёнки» вместо стирки с&nbsp;пемзой — ткань меньше изнашивается.</p></div>
+        <div class="row"><b>Амилазы</b><p>Снимают крахмальную пропитку с&nbsp;нитей после ткачества.</p></div>
+        <div class="row"><b>Бумага</b><p>Ферменты помогают отбеливать целлюлозу и&nbsp;очищать макулатуру с&nbsp;меньшим количеством химии.</p></div>
+      </div>
+    </div>
+    <div class="pane">
+      <svg viewBox="0 0 300 220" aria-hidden="true"><path d="M150 20 C150 20 70 110 70 150 C70 190 110 205 150 205 C190 205 230 190 230 150 C230 110 150 20 150 20Z" fill="#1f7a5c"/><path d="M160 80 L125 145 L150 145 L138 192 L182 122 L157 122 L172 80Z" fill="#e9b264"/></svg>
+      <div class="rows">
+        <div class="row"><b>Биоэтанол</b><p>Амилазы и&nbsp;целлюлазы превращают кукурузу, солому и&nbsp;древесину в&nbsp;сахар, из&nbsp;которого делают топливо.</p></div>
+        <div class="row"><b>Биогаз</b><p>Ферменты микробов разлагают отходы ферм и&nbsp;пищевых производств до&nbsp;метана.</p></div>
+        <div class="row"><b>Экология</b><p>Найдены ферменты бактерий, которые разлагают пластик ПЭТ, — одно из&nbsp;самых активных направлений науки.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="slide-7">
+<div class="inner">
+  <div><p class="num reveal">06 — Медицина и наука</p><h2 class="reveal">Лечат, проверяют, редактируют</h2></div>
+  <div class="med">
+    <div class="card reveal"><p class="cap">Диагностика</p><h3>Глюкометр</h3><p>В&nbsp;тест-полоске фермент реагирует только с&nbsp;глюкозой, и&nbsp;прибор за&nbsp;секунды показывает сахар в&nbsp;крови.</p></div>
+    <div class="card reveal"><p class="cap">Анализы</p><h3>Ферменты крови</h3><p>Если в&nbsp;крови много АЛТ и&nbsp;АСТ — это сигнал врачу, что клетки печени или сердца повреждены.</p></div>
+    <div class="card reveal"><p class="cap">Лечение</p><h3>Препараты</h3><p>Ферменты поджелудочной в&nbsp;таблетках помогают пищеварению, а&nbsp;тромболитики растворяют тромбы при инфаркте.</p></div>
+  </div>
+  <div class="card reveal">
+    <div class="tl">
+      <button data-y="0">1833</button><button data-y="1">1877</button><button data-y="2">1926</button><button data-y="3">1988</button><button data-y="4">2020</button>
+    </div>
+    <p id="tlTxt" aria-live="polite"></p>
+  </div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="slide-8">
+<div class="inner">
+  <div><p class="num reveal">07 — Вывод</p><h2 class="reveal">Главное о&nbsp;ферментах</h2></div>
+  <div class="end">
+    <ol class="take reveal">
+      <li><p><b>Ферменты — белки-катализаторы.</b> Они ускоряют реакции в&nbsp;миллионы раз и&nbsp;не&nbsp;расходуются.</p></li>
+      <li><p><b>Каждый — для своей реакции.</b> Работают при определённых температуре и&nbsp;кислотности; перегрев их разрушает.</p></li>
+      <li><p><b>Без них нет жизни и&nbsp;многих технологий:</b> пищеварение, защита клеток, сыр, порошки, анализы, ПЦР, редактирование генов.</p></li>
+    </ol>
+    <div class="card reveal">
+      <p class="cap" style="margin-bottom:.8rem">Проверь себя</p>
+      <div class="q"><h3>Какой фермент работает в&nbsp;кислом желудке?</h3><div class="opts"><button class="opt">Амилаза</button><button class="opt" data-ok>Пепсин</button><button class="opt">Лактаза</button></div><p class="why"></p></div>
+      <div class="q"><h3>Что происходит с&nbsp;ферментом при 70&nbsp;°C?</h3><div class="opts"><button class="opt">Работает быстрее</button><button class="opt" data-ok>Денатурирует</button><button class="opt">Ничего</button></div><p class="why"></p></div>
+      <div class="q"><h3>Что убирают протеазы в&nbsp;порошке?</h3><div class="opts"><button class="opt" data-ok>Белковые пятна</button><button class="opt">Жир</button><button class="opt">Крахмал</button></div><p class="why"></p></div>
+      <p id="score" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+<nav class="nav" aria-label="Слайды"><button id="prev" aria-label="Назад">←</button><div id="dots"></div><button id="next" aria-label="Вперёд">→</button></nav>
+
+<script>
+{
+/* навигация */
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+dots.innerHTML=slides.map(()=>'<i></i>').join('');
+const marks=[...dots.children];
+let cur=0;
+const go=(i,now)=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({inline:'start',block:'nearest',behavior:now?'instant':'smooth'});};
+const mark=i=>{cur=i;slides[i].classList.add('seen');marks.forEach((m,k)=>m.classList.toggle('on',k===i));const h='#slide-'+(i+1);if(location.hash!==h)history.replaceState(null,'',h);};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(slides.indexOf(e.target));});},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+const fromHash=()=>{const m=/^#slide-(\d+)$/.exec(location.hash);if(m)go(+m[1]-1,true);};
+window.addEventListener('hashchange',fromHash);
+fromHash();mark(Math.max(0,slides.findIndex(s=>'#'+s.id===location.hash)));
+
+/* 2: энергия */
+const eb=[...document.querySelectorAll('[data-e]')];
+const setE=on=>{eb.forEach(b=>b.classList.toggle('on',+b.dataset.e===on));
+  document.getElementById('cYes').style.opacity=on?1:.12;document.getElementById('cNo').style.opacity=on?.3:1;
+  const bar=document.getElementById('eaBar'),t=document.getElementById('eaTxt');
+  bar.setAttribute('y2',on?120:40);t.setAttribute('y',on?156:110);t.textContent=on?'барьер ниже':'высокий барьер';t.setAttribute('fill',on?'#b06d14':'#c4533a');};
+eb.forEach(b=>b.addEventListener('click',()=>setE(+b.dataset.e)));setE(1);
+
+/* 3: ключ и замок */
+const shapes={circle:'<circle cx="0" cy="0" r="32" fill="#d98e2b"/>',square:'<rect x="-30" y="-30" width="60" height="60" rx="4" fill="#d98e2b"/>',tri:'<path d="M-58 0 L2 -30 L2 30Z" fill="#d98e2b"/><path d="M2 -30 L40 -18 L40 22 L2 30Z" fill="#e9b264"/>'};
+const sub=document.getElementById('subst'),prods=document.getElementById('prods'),msg=document.getElementById('lkMsg');
+const steps=[...document.querySelectorAll('.steps span')];
+const st=k=>steps.forEach((s,i)=>s.classList.toggle('on',i===k));
+const lockSvg=document.getElementById('lock');
+let busy=false;
+const place=(el,x,y,dur)=>{el.style.transition=dur?`transform ${dur}ms cubic-bezier(.5,0,.3,1)`:'none';el.style.transform=`translate(${x}px,${y}px)`;};
+const later=(f,ms)=>setTimeout(f,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms);
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+  if(busy)return;busy=true;prods.innerHTML='';sub.innerHTML=shapes[b.dataset.s];place(sub,450,150,0);st(0);
+  sub.getBoundingClientRect();
+  if(b.dataset.s!=='tri'){
+    place(sub,372,150,500);
+    later(()=>{lockSvg.classList.add('shake');msg.innerHTML='<span style="color:var(--red)"><b>Не подходит.</b></span> Форма не совпадает с активным центром — реакции нет.';},500);
+    later(()=>{lockSvg.classList.remove('shake');place(sub,450,150,500);busy=false;},1150);
+  }else{
+    place(sub,328,150,700);
+    later(()=>{st(1);msg.innerHTML='<span class="g"><b>Подошло!</b></span> Молекула вошла в активный центр — образовался комплекс.';},700);
+    later(()=>{sub.innerHTML='';
+      prods.innerHTML='<g class="p1"><path d="M-30 0 L30 -30 L30 30Z" fill="#d98e2b"/></g><g class="p2"><path d="M0 -30 L38 -18 L38 22 L0 30Z" fill="#e9b264"/></g>';
+      const p1=prods.querySelector('.p1'),p2=prods.querySelector('.p2');
+      place(p1,300,150,0);place(p2,330,150,0);p1.getBoundingClientRect();
+      place(p1,420,70,800);place(p2,440,220,800);
+      st(2);msg.innerHTML='<span class="g"><b>Готово.</b></span> Получились продукты, а фермент свободен и берёт следующую молекулу.';busy=false;},1700);
+  }
+}));
+
+/* 4: температура */
+const act=t=>t<=37?Math.pow(t/37,1.8):(t>=62?0:Math.exp(-Math.pow((t-37)/10,2))*(62-t)/25);
+const X=t=>30+t*420/80,Y=a=>172-a*150;
+let d='';for(let t=0;t<=80;t++)d+=(t?'L':'M')+X(t).toFixed(1)+' '+Y(act(t)).toFixed(1);
+document.getElementById('tPath').setAttribute('d',d);
+const tIn=document.getElementById('tIn'),tDot=document.getElementById('tDot'),tVal=document.getElementById('tVal'),tTxt=document.getElementById('tTxt');
+const setT=()=>{const t=+tIn.value,a=act(t);tDot.setAttribute('cx',X(t));tDot.setAttribute('cy',Y(a));tVal.textContent=t+'°';
+  let txt,c='var(--green)';
+  if(t<15){txt='Холодно: молекулы двигаются медленно, реакция почти стоит.';c='#3a7ea8';}
+  else if(t<32){txt='Тепло: чем выше температура, тем быстрее работает фермент.';}
+  else if(t<=41){txt='Оптимум — как в организме человека. Максимальная скорость.';}
+  else if(t<55){txt='Перегрев: белок начинает терять форму, активность падает.';c='#b06d14';}
+  else{txt='Денатурация: активный центр разрушен, фермент не работает.';c='var(--red)';}
+  tTxt.textContent=txt;tVal.style.color=c;tDot.setAttribute('fill',t>=55?'#c4533a':'#d98e2b');};
+tIn.addEventListener('input',setT);setT();
+
+/* 5: карточки */
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+
+/* 6: вкладки */
+const tabs=[...document.querySelectorAll('[data-t]')],panes=[...document.querySelectorAll('.pane')];
+tabs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.t;tabs.forEach((x,k)=>x.classList.toggle('on',k===i));panes.forEach((p,k)=>p.classList.toggle('on',k===i));}));
+
+/* 7: хронология */
+const TL=[
+ '<b>1833.</b> Французские химики Ансельм Пайен и Жан-Франсуа Персо выделили из солода диастазу — первый открытый фермент. Она расщепляла крахмал.',
+ '<b>1877.</b> Вильгельм Кюне предложил слово «энзим» — по-гречески «в закваске». В русском прижилось и слово «фермент» — от латинского «закваска».',
+ '<b>1926.</b> Джеймс Самнер получил кристаллы фермента уреазы и доказал: ферменты — это белки. В 1946 году он получил за это Нобелевскую премию.',
+ '<b>1988.</b> В ПЦР начали использовать Taq-полимеразу бактерии из горячих источников — она не разрушается при нагреве. Копировать ДНК стало быстро: так работают тесты на инфекции и криминалистика.',
+ '<b>2020.</b> Нобелевская премия по химии — Эмманюэль Шарпантье и Дженнифер Дудна за CRISPR-Cas9: фермент-«ножницы», который разрезает ДНК точно в нужном месте.'];
+const yb=[...document.querySelectorAll('[data-y]')],tlT=document.getElementById('tlTxt');
+const setY=i=>{yb.forEach((b,k)=>b.classList.toggle('on',k===i));tlT.innerHTML=TL[i];};
+yb.forEach(b=>b.addEventListener('click',()=>setY(+b.dataset.y)));setY(0);
+
+/* 8: тест */
+const WHY=['Пепсину нужна кислая среда, pH около 2.','Сильный нагрев разрушает форму белка.','Протеазы расщепляют белки: кровь, траву, яйцо.'];
+const qs=[...document.querySelectorAll('.q')];let right=0,done=0;
+qs.forEach((q,qi)=>{const os=[...q.querySelectorAll('.opt')];os.forEach(o=>o.addEventListener('click',()=>{
+  if(q.dataset.done)return;q.dataset.done=1;done++;
+  const ok=o.hasAttribute('data-ok');if(ok)right++;
+  o.classList.add(ok?'ok':'no');if(!ok)os.find(x=>x.hasAttribute('data-ok')).classList.add('ok');
+  q.querySelector('.why').textContent=WHY[qi];
+  if(done===qs.length)document.getElementById('score').textContent=`${right} из ${qs.length}`+(right===qs.length?' — отлично!':'');
+}));});
+}
+</script>
+</body>
+</html>
